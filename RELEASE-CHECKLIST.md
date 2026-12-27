@@ -5,6 +5,8 @@
 - [x] RC153 165 local checks and full automated external review (100 normal, 100 instrumented, six reference captures), independently revalidated.
 - [x] Exact-build v0.13.0 local and external automated qualification: 165 local, 100 normal, 100 instrumented, six reference captures. Independent evidence validation completed.
 - [ ] Representative real hardware, sustained live/WSS and resource review.
+- [x] W2UI 2.0.0 upstream MIT notice recorded and wired into offline builds. See [dependency review](THIRD-PARTY.md).
+- [ ] Re-run private reference CI with the updated diagnostics. Local tshark 5.0.0 completed all six comparisons, but all returned exit code 2 because the current map contains three unavailable TRDP field names. The OPC UA midstream and S7comm captures also have unresolved field differences. The existing qualification applies to its recorded build and test-suite identity.
 - [ ] Private GitHub staging CI, genuine browser screenshots, exact dependency provenance and distribution rights.
 - [ ] Explicit owner publication approval; create tag v0.13.0 and publish only afterward.
 

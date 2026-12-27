@@ -149,20 +149,29 @@ export function adjudicateReference(reference,sha256,evidence){
  }
  return {unresolved,adjudications};
 }
+function referenceFailure(status,stage,result){
+ return {status,diagnostic:{
+  stage,exitCode:result.status,signal:result.signal,
+  errorCode:result.error?.code,error:result.error?.message,
+  stderr:result.stderr?.trim().slice(0,8192)
+ }};
+}
 function runReference(exe,file,frames,limited){
  const opts={encoding:'utf8',timeout:120000,maxBuffer:128*1024*1024,windowsHide:true};
  const ver=spawnSync(exe,['--version'],opts);
- if(ver.error||ver.status!==0)return {status:'unavailable'};
+ if(ver.error||ver.status!==0)return referenceFailure('unavailable','version',ver);
+ const version=ver.stdout.split(/\r?\n/).find(l=>/TShark.*\d+\.\d+/i.test(l))??ver.stdout.split(/\r?\n/)[0];
  const cat=spawnSync(exe,['-G','fields'],opts);
- if(cat.error||cat.status!==0)return {status:'field-catalog-failed'};
+ if(cat.error||cat.status!==0)return {...referenceFailure('field-catalog-failed','field-catalog',cat),version};
  const catalog=new Map(cat.stdout.split(/\r?\n/).filter(l=>l.startsWith('F\t')).map(l=>{const a=l.split('\t');return [a[2],a[3]]}));const available=new Set(catalog.keys());
  const catalogMap=FIELD_MAP.map(x=>x[0]==='trdp.version'&&catalog.get('trdp.protocolversion')==='FT_BYTES'?[x[0],'trdp.protocolversion','trdp-bytes']:x);
  const map=catalogMap.filter(x=>available.has(x[1])),unsupported=catalogMap.filter(x=>!available.has(x[1])).map(x=>x[1]);
  if(!available.has('frame.number')||!map.length)return {status:'no-supported-fields'};
  const args=['-n','-r',file,...(limited?['-c',String(frames.length)]:[]),'-o','tcp.desegment_tcp_streams:FALSE','-T','fields','-E','separator=/t','-E','occurrence=a','-E','aggregator=,','-e','frame.number',...map.flatMap(x=>['-e',x[1]])];
  if(!frames.length)return {status:'empty-capture'};
- const r=spawnSync(exe,args,opts);if(r.error||r.status!==0)return {status:'reference-run-failed',version:ver.stdout.split(/\r?\n/).find(l=>/TShark.*\d+\.\d+/i.test(l))??ver.stdout.split(/\r?\n/)[0],unsupported};
- return {status:'compared',trdpReferenceField:map.find(x=>x[0]==='trdp.version')?.[1],version:ver.stdout.split(/\r?\n/).find(l=>/TShark.*\d+\.\d+/i.test(l))??ver.stdout.split(/\r?\n/)[0],unsupported,...compareReference(frames,r.stdout.split(/\r?\n/),map)};
+ const r=spawnSync(exe,args,opts);
+ if(r.error||r.status!==0)return {...referenceFailure('reference-run-failed','capture-read',r),version,unsupported};
+ return {status:'compared',trdpReferenceField:map.find(x=>x[0]==='trdp.version')?.[1],version,unsupported,...compareReference(frames,r.stdout.split(/\r?\n/),map)};
 }
 function main(){
  const argv=process.argv.slice(2),file=argv.shift();if(!file||file==='--help'){console.log('Usage: node tools/validate-capture.mjs CAPTURE [--wire-only] [--tshark PATH] [--max-frames N] [--require-reference]');return}
@@ -181,6 +190,10 @@ function main(){
  const remaining=reference.unresolved??reference.totals;
  if(wire.issueCount||remaining?.mismatch||remaining?.frameCountMismatch||remaining?.invalid)process.exitCode=1;
  else if(requireReference&&(reference.status!=='compared'||remaining.referenceOnly||remaining.packetExplorerOnly||remaining.ambiguous||reference.unsupported?.length))process.exitCode=2;
+ if(requireReference&&process.exitCode){
+  const details=reference.diagnostic??{version:reference.version,unsupported:reference.unsupported,remaining,wireIssues:wire.issueCount};
+  console.error(`tshark (${path.basename(absolute)}): ${reference.status} ${JSON.stringify(details)}`);
+ }
 }
 if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.meta.url){
  try{main()}catch(e){console.error('Validation failed:',e.message);process.exitCode=1}

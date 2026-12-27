@@ -1,10 +1,10 @@
 # v0.13.0 dependency review (2026-12-22)
 
 - Project: MIT selected by owner, distinct from third-party licenses.
-- W2UI 2.0.0: referenced via pinned CDN; not vendored in the online release. The upstream release is https://github.com/vitmalina/w2ui/releases/tag/2.0.0. Local test assets contain the 2.0.0 banner. Package metadata previously indicated MIT; the exact upstream license text and asset provenance must be verified via `tools/fetch_w2ui.py` before embedding it. The optional offline builder is not distributed as an already qualified binary.
+- W2UI 2.0.0: the online release loads assets from the pinned CDN. The npm archive declares MIT and omits the license file. [W2UI-NOTICES.txt](W2UI-NOTICES.txt) contains the verbatim license from the [upstream 2.0.0 tag](https://github.com/vitmalina/w2ui/blob/2.0.0/license.txt), Git blob `9801b51d4731801dca9a7b0b9595ce71d6dd2efc`. `tools/fetch_w2ui.py` checks the pinned npm archive and notice digests, records their provenance, and embeds the notice in the offline candidate.
 - Wasmoon 1.16.0: upstream repository https://github.com/ceifa/wasmoon declares MIT; repository package metadata identifies 1.16.0. Exact embedded asset digests are recorded below. Existing `WASMOON-NOTICES.txt` and HTML include Wasmoon and Lua notices.
 - Lua: https://www.lua.org/license.html confirms the upstream MIT license. The bundled Lua-specific notice identifies the 5.4.6 source and its original copyright years.
-- Pending: exact pinned npm distribution license/provenance, bundled toolchain/runtime notices, and any additional rights pertaining to test fixtures and specifications. This is a preliminary review, not a complete license or compliance certification.
+- Pending: bundled toolchain/runtime notices and any additional rights pertaining to test fixtures and specifications.
 
 # Dependency and specification review (draft)
 

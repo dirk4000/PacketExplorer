@@ -28,7 +28,7 @@ def package_paths(root):
         if not p.is_file(): continue
         rel=p.relative_to(root)
         if set(rel.parts)&IGNORE_DIRS or p.suffix in {'.pyc','.log'} or rel.as_posix()==MANIFEST: continue
-        if len(rel.parts)==1 and (p.suffix.lower() not in {'.html','.md','.py','.lua','.txt','.cmd','.json'} and p.name!='.gitignore'): continue
+        if len(rel.parts)==1 and (p.suffix.lower() not in {'.html','.md','.py','.lua','.txt','.cmd','.json'} and p.name not in {'.gitignore','.gitattributes'}): continue
         if len(rel.parts)>1 and rel.parts[0] not in allowed_dirs: continue
         if p.is_symlink() or any(q.is_symlink() for q in p.parents if q!=root and q.is_relative_to(root)): raise ValueError('Symlink in release input: '+str(rel))
         yield p,rel.as_posix()

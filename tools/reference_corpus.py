@@ -17,8 +17,12 @@ if exe:
         try:
             r=subprocess.run(cmd,cwd=ROOT,capture_output=True,timeout=300)
             (out/(name+'.json')).write_bytes(r.stdout)
+            if r.stderr:
+                (out/(name+'.stderr.txt')).write_bytes(r.stderr)
+                print(r.stderr.decode('utf-8',errors='replace').rstrip(),file=sys.stderr,flush=True)
             d=json.loads(r.stdout);ref=d['reference']
             row={'capture':name,'sha256':d['sha256'],'frames':d['frameCount'],'wireIssues':d['wire']['issueCount'],'reference':ref['status'],'totals':ref.get('totals',{}),'unresolved':ref.get('unresolved',{}),'adjudications':len(ref.get('adjudications',[])),'unsupported':ref.get('unsupported',[]),'exit':r.returncode}
+            if 'diagnostic' in ref:row['diagnostic']=ref['diagnostic']
         except Exception as e:row={'capture':name,'exit':1,'error':str(e)}
         report['captures'].append(row);print(name,'exit',row['exit'],flush=True)
     report['status']='PASS' if all(x['exit']==0 for x in report['captures']) else 'FAIL' if any(x['exit']==1 for x in report['captures']) else 'INCOMPLETE'
