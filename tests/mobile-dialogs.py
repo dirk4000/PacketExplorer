@@ -48,8 +48,13 @@ with sync_playwright() as pw:
   count=0
   for did in p.eval_on_selector_all('dialog.peWindow','ds=>ds.map(d=>d.id)'):
    p.evaluate('id=>document.getElementById(id).showModal()',did)
+   if did=='coDialog':
+    L('#coSettingsPanel summary').tap()
+    assert L('#coSettingsPanel').get_attribute('open') is not None
    q=check()
    assert q[2]<=q[1]+1 and not q[-1],q
+   if did=='coDialog':
+    L('#coSettingsPanel summary').tap()
    count+=1
    p.evaluate('id=>document.getElementById(id).close()',did)
   L('#settings').tap();snap('set'+str(w))
