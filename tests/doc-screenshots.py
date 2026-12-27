@@ -39,7 +39,9 @@ with sync_playwright() as pw:
         manifest.append({'file':name+'.png','fixture':str(fixture.relative_to(root)),'caption':caption,'sha256':hashlib.sha256(data).hexdigest()})
     p=page();load(p,capture,440)
     # The actual W2UI table must render visible rows, not just model data.
-    p.locator('#grid tr[recid]:visible, #grid tr[id*="_rec_"]:visible').first.wait_for();p.locator('#grid_packets_rec_1 td[col="1"]').first.click();p.wait_for_function('document.querySelectorAll("#tree tr[recid], #tree tr[id*=\"_rec_\"]").length>0')
+    p.locator('#grid tr[recid]:visible, #grid tr[id*="_rec_"]:visible').first.wait_for()
+    p.locator('#grid_packets_rec_1 td[col="1"]').first.click()
+    p.locator('#tree tr[recid]:visible, #tree tr[id*="_rec_"]:visible').first.wait_for()
     snap(p,'packet-details',capture,'Packet list, native TRDP protocol details and captured bytes.')
     click(p,'#topoOpen');p.wait_for_function('docSmoke.topology?.nodes.size===9&&document.getElementById("topoCount").textContent.includes("11 directed links")');p.locator('#topoSvg g[aria-label="PLC-A"]').click();snap(p,'network-topology-ui',capture,'Observed communication graph, selected PLC-A and actual device detail panel.','#topoDialog');p.locator('#topoClose').click()
     p.evaluate('docSmoke.analysisFilter("trdp")');p.wait_for_function('docSmoke.view.length===416');click(p,'#topoOpen');p.wait_for_function('docSmoke.topology?.nodes.size===7');snap(p,'topology-filtered-ui',capture,'The same capture restricted to TRDP display-filter matches.','#topoDialog');p.locator('#topoClose').click()
