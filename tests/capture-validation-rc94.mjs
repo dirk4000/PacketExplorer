@@ -95,6 +95,10 @@ assert.equal(compareReference([{'trdp.version':256}],['1\t0000'],[['trdp.version
 const old=compareReference([{'trdp.version':256}],['1\t0x0000'],[['trdp.version','trdp.ver']]);old.version='TShark (Wireshark) 4.6.3 (test)';old.trdpReferenceField='trdp.ver';
 const oracle=[{'trdp.version':[{v:256,len:2,off:46,hex:'0100'}]}];
 assert.equal(adjudicateReference(old,'any',oracle).unresolved.mismatch,0);
+const linux464=adjudicateReference({...old,version:'TShark (Wireshark) 4.6.4.'},'any',oracle);
+assert.equal(linux464.unresolved.mismatch,0);
+assert.equal(linux464.adjudications[0].reason,'WIRESHARK_4_6_4_TRDP_ZERO_VALUE');
+assert.equal(adjudicateReference({...old,version:'TShark (Wireshark) 4.6.40.'},'any',oracle).unresolved.mismatch,1);
 assert.equal(adjudicateReference({...old,version:'TShark (Wireshark) 5.0.0'},'any',oracle).unresolved.mismatch,1);
 assert.equal(adjudicateReference({...old,trdpReferenceField:'trdp.protocolversion'},'any',oracle).unresolved.mismatch,1);
 assert.equal(adjudicateReference(old,'any',[{'trdp.version':[{v:257,len:2,off:46,hex:'0101'}]}]).unresolved.mismatch,1);

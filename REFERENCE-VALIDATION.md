@@ -1,3 +1,7 @@
+# v0.13.0 private staging reference comparison
+
+The [Ubuntu CI run with tshark 4.6.4](https://github.com/dirk4000/PacketExplorer/actions/runs/52164539961) read all six synthetic captures from a temporary directory permitted by the runner's AppArmor profile. The raw comparison recorded 1,210 matches and 71 differences. Rechecking the artifact against the independent wire evidence confirmed 63 TRDP zero-version differences, four omitted OPC UA midstream header fields, and four reassembled S7 fields on the physical completion frame. The existing field, fixture and wire predicates apply to the observed 4.6.4 results. Raw differences remain in the reports alongside their adjudications.
+
 # RC135 extension
 
 Independent wire oracle on all 95 bundled captures including archived examples: 42,601 frames parsed, 379,641 independent value/span pairs across 85 captures with applicable fields, no discrepancies. All frames are checked for invalid detail spans and metadata, but the oracle is limited to the supported physical headers described below. External tshark remains pending locally. Windows: `Run-Reference-Tests.cmd` (auto-detect Wireshark) or pass `--tshark "C:\Program Files\Wireshark\tshark.exe"`. Reports contain no raw values.

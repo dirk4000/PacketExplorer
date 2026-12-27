@@ -129,17 +129,18 @@ export function compareReference(frames,lines,map=FIELD_MAP){
 }
 export function adjudicateReference(reference,sha256,evidence){
  const unresolved={...reference.totals},adjudications=[];
- const known=/^TShark \(Wireshark\) 4\.6\.3(?:\s|$)/.test(reference.version??'');
+ const known=/^TShark \(Wireshark\) (4\.6\.[34])(?=\.?\s|\.?$)/.exec(reference.version??'');
  if(!known||!reference.totals)return {unresolved,adjudications};
+ const wiresharkReason='WIRESHARK_'+known[1].replaceAll('.','_');
  const uaFixture='c2c89c95be92c852b0079e8a9e682c7753a64eab8f7dd9cd0b224f6ec60851de';
  const uaKeys=['opcua.message_type','opcua.chunk_type','opcua.message_size','opcua.secure_channel_id'];
  const expectedUA={3:['MSG','F',64,1],4:['MSG','F',99,1]};
  const issues=reference.issues??[];
  for(const issue of issues){
   const {frame,field,kind,actual,reference:r}=issue,wire=evidence[frame-1]?.[field];let reason=null;
-  if(field==='trdp.version'&&reference.trdpReferenceField==='trdp.ver'&&kind==='mismatch'&&r==='0x0000'&&Number.isInteger(actual)&&wire?.length===1&&wire[0].len===2&&wire[0].v===actual&&actual!==0&&parseInt(wire[0].hex,16)===actual)reason='WIRESHARK_4_6_3_TRDP_ZERO_VALUE';
+  if(field==='trdp.version'&&reference.trdpReferenceField==='trdp.ver'&&kind==='mismatch'&&r==='0x0000'&&Number.isInteger(actual)&&wire?.length===1&&wire[0].len===2&&wire[0].v===actual&&actual!==0&&parseInt(wire[0].hex,16)===actual)reason=wiresharkReason+'_TRDP_ZERO_VALUE';
   const i=uaKeys.indexOf(field),expected=expectedUA[frame];
-  if(sha256===uaFixture&&expected&&i>=0&&kind==='packetExplorerOnly'&&r===''&&actual===expected[i]&&wire?.length===1&&wire[0].v===actual&&uaKeys.every(k=>issues.some(q=>q.frame===frame&&q.field===k&&q.kind==='packetExplorerOnly'&&q.reference==='')))reason='WIRESHARK_4_6_3_OPCUA_MIDSTREAM_COMPLETE_HEADER';
+  if(sha256===uaFixture&&expected&&i>=0&&kind==='packetExplorerOnly'&&r===''&&actual===expected[i]&&wire?.length===1&&wire[0].v===actual&&uaKeys.every(k=>issues.some(q=>q.frame===frame&&q.field===k&&q.kind==='packetExplorerOnly'&&q.reference==='')))reason=wiresharkReason+'_OPCUA_MIDSTREAM_COMPLETE_HEADER';
   // A COTP continuation is not an independent physical S7 header. This exact
   // public corpus is separately checked by the S7 reassembly regression.
   const s7Fixture='ccbac56d26487dfde19960a5f1668da50241150fb2fbeb132d8ea5954e07b4a3';
