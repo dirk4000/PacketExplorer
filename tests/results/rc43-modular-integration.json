@@ -1,0 +1,470 @@
+{
+  "frames": 20,
+  "tcp": 10,
+  "udp": 10,
+  "lua": [
+    {
+      "frame": 1,
+      "transport": "udp",
+      "fields": {
+        "kind": 1,
+        "flags": 0,
+        "ready": false,
+        "seq": 100,
+        "value": 10
+      }
+    },
+    {
+      "frame": 2,
+      "transport": "udp",
+      "fields": {
+        "kind": 1,
+        "flags": 1,
+        "ready": true,
+        "seq": 101,
+        "value": 10.5
+      }
+    },
+    {
+      "frame": 3,
+      "transport": "udp",
+      "fields": {
+        "kind": 1,
+        "flags": 0,
+        "ready": false,
+        "seq": 102,
+        "value": 11
+      }
+    },
+    {
+      "frame": 4,
+      "transport": "udp",
+      "fields": {
+        "kind": 1,
+        "flags": 1,
+        "ready": true,
+        "seq": 103,
+        "value": 11.5
+      }
+    },
+    {
+      "frame": 5,
+      "transport": "udp",
+      "fields": {
+        "kind": 1,
+        "flags": 0,
+        "ready": false,
+        "seq": 104,
+        "value": 12
+      }
+    },
+    {
+      "frame": 6,
+      "transport": "udp",
+      "fields": {
+        "kind": 1,
+        "flags": 1,
+        "ready": true,
+        "seq": 105,
+        "value": 12.5
+      }
+    },
+    {
+      "frame": 7,
+      "transport": "udp",
+      "fields": {
+        "kind": 1,
+        "flags": 0,
+        "ready": false,
+        "seq": 106,
+        "value": 13
+      }
+    },
+    {
+      "frame": 8,
+      "transport": "udp",
+      "fields": {
+        "short": "Expected at least 8 bytes"
+      }
+    },
+    {
+      "frame": 9,
+      "transport": "udp",
+      "fields": {
+        "kind": 1,
+        "flags": 0,
+        "ready": false,
+        "seq": 108,
+        "value": 14
+      }
+    },
+    {
+      "frame": 10,
+      "transport": "udp",
+      "fields": {
+        "kind": 1,
+        "flags": 1,
+        "ready": true,
+        "seq": 109,
+        "value": 14.5
+      }
+    },
+    {
+      "frame": 11,
+      "transport": "tcp",
+      "fields": {
+        "kind": 1,
+        "flags": 0,
+        "ready": false,
+        "seq": 100,
+        "value": 10
+      }
+    },
+    {
+      "frame": 12,
+      "transport": "tcp",
+      "fields": {
+        "kind": 1,
+        "flags": 1,
+        "ready": true,
+        "seq": 101,
+        "value": 10.5
+      }
+    },
+    {
+      "frame": 13,
+      "transport": "tcp",
+      "fields": {
+        "kind": 1,
+        "flags": 0,
+        "ready": false,
+        "seq": 102,
+        "value": 11
+      }
+    },
+    {
+      "frame": 14,
+      "transport": "tcp",
+      "fields": {
+        "kind": 1,
+        "flags": 1,
+        "ready": true,
+        "seq": 103,
+        "value": 11.5
+      }
+    },
+    {
+      "frame": 15,
+      "transport": "tcp",
+      "fields": {
+        "kind": 1,
+        "flags": 0,
+        "ready": false,
+        "seq": 104,
+        "value": 12
+      }
+    },
+    {
+      "frame": 16,
+      "transport": "tcp",
+      "fields": {
+        "kind": 1,
+        "flags": 1,
+        "ready": true,
+        "seq": 105,
+        "value": 12.5
+      }
+    },
+    {
+      "frame": 17,
+      "transport": "tcp",
+      "fields": {
+        "kind": 1,
+        "flags": 0,
+        "ready": false,
+        "seq": 106,
+        "value": 13
+      }
+    },
+    {
+      "frame": 18,
+      "transport": "tcp",
+      "fields": {
+        "short": "Expected at least 8 bytes"
+      }
+    },
+    {
+      "frame": 19,
+      "transport": "tcp",
+      "fields": {
+        "kind": 1,
+        "flags": 0,
+        "ready": false,
+        "seq": 108,
+        "value": 14
+      }
+    },
+    {
+      "frame": 20,
+      "transport": "tcp",
+      "fields": {
+        "kind": 1,
+        "flags": 1,
+        "ready": true,
+        "seq": 109,
+        "value": 14.5
+      }
+    }
+  ],
+  "js": [
+    {
+      "frame": 1,
+      "transport": "udp",
+      "fields": {
+        "kind": 1,
+        "flags": 0,
+        "ready": false,
+        "seq": 100,
+        "value": 10
+      }
+    },
+    {
+      "frame": 2,
+      "transport": "udp",
+      "fields": {
+        "kind": 1,
+        "flags": 1,
+        "ready": true,
+        "seq": 101,
+        "value": 10.5
+      }
+    },
+    {
+      "frame": 3,
+      "transport": "udp",
+      "fields": {
+        "kind": 1,
+        "flags": 0,
+        "ready": false,
+        "seq": 102,
+        "value": 11
+      }
+    },
+    {
+      "frame": 4,
+      "transport": "udp",
+      "fields": {
+        "kind": 1,
+        "flags": 1,
+        "ready": true,
+        "seq": 103,
+        "value": 11.5
+      }
+    },
+    {
+      "frame": 5,
+      "transport": "udp",
+      "fields": {
+        "kind": 1,
+        "flags": 0,
+        "ready": false,
+        "seq": 104,
+        "value": 12
+      }
+    },
+    {
+      "frame": 6,
+      "transport": "udp",
+      "fields": {
+        "kind": 1,
+        "flags": 1,
+        "ready": true,
+        "seq": 105,
+        "value": 12.5
+      }
+    },
+    {
+      "frame": 7,
+      "transport": "udp",
+      "fields": {
+        "kind": 1,
+        "flags": 0,
+        "ready": false,
+        "seq": 106,
+        "value": 13
+      }
+    },
+    {
+      "frame": 8,
+      "transport": "udp",
+      "fields": {
+        "short": "Expected at least 8 bytes"
+      }
+    },
+    {
+      "frame": 9,
+      "transport": "udp",
+      "fields": {
+        "kind": 1,
+        "flags": 0,
+        "ready": false,
+        "seq": 108,
+        "value": 14
+      }
+    },
+    {
+      "frame": 10,
+      "transport": "udp",
+      "fields": {
+        "kind": 1,
+        "flags": 1,
+        "ready": true,
+        "seq": 109,
+        "value": 14.5
+      }
+    },
+    {
+      "frame": 11,
+      "transport": "tcp",
+      "fields": {
+        "kind": 1,
+        "flags": 0,
+        "ready": false,
+        "seq": 100,
+        "value": 10
+      }
+    },
+    {
+      "frame": 12,
+      "transport": "tcp",
+      "fields": {
+        "kind": 1,
+        "flags": 1,
+        "ready": true,
+        "seq": 101,
+        "value": 10.5
+      }
+    },
+    {
+      "frame": 13,
+      "transport": "tcp",
+      "fields": {
+        "kind": 1,
+        "flags": 0,
+        "ready": false,
+        "seq": 102,
+        "value": 11
+      }
+    },
+    {
+      "frame": 14,
+      "transport": "tcp",
+      "fields": {
+        "kind": 1,
+        "flags": 1,
+        "ready": true,
+        "seq": 103,
+        "value": 11.5
+      }
+    },
+    {
+      "frame": 15,
+      "transport": "tcp",
+      "fields": {
+        "kind": 1,
+        "flags": 0,
+        "ready": false,
+        "seq": 104,
+        "value": 12
+      }
+    },
+    {
+      "frame": 16,
+      "transport": "tcp",
+      "fields": {
+        "kind": 1,
+        "flags": 1,
+        "ready": true,
+        "seq": 105,
+        "value": 12.5
+      }
+    },
+    {
+      "frame": 17,
+      "transport": "tcp",
+      "fields": {
+        "kind": 1,
+        "flags": 0,
+        "ready": false,
+        "seq": 106,
+        "value": 13
+      }
+    },
+    {
+      "frame": 18,
+      "transport": "tcp",
+      "fields": {
+        "short": "Expected at least 8 bytes"
+      }
+    },
+    {
+      "frame": 19,
+      "transport": "tcp",
+      "fields": {
+        "kind": 1,
+        "flags": 0,
+        "ready": false,
+        "seq": 108,
+        "value": 14
+      }
+    },
+    {
+      "frame": 20,
+      "transport": "tcp",
+      "fields": {
+        "kind": 1,
+        "flags": 1,
+        "ready": true,
+        "seq": 109,
+        "value": 14.5
+      }
+    }
+  ],
+  "routes": [
+    {
+      "kind": "JavaScript",
+      "execution": "JS / UDP Decode Worker eligible",
+      "transport": "udp",
+      "port": 32000,
+      "protocol": "psdemo",
+      "file": "telemetry-modular.js",
+      "matched": 10,
+      "decoded": 10,
+      "noFields": 0,
+      "errors": 0,
+      "notIndexed": 0,
+      "other": 0,
+      "warnings": 0,
+      "firstReason": "",
+      "sampleFrame": null
+    },
+    {
+      "kind": "JavaScript",
+      "execution": "Native JavaScript",
+      "transport": "tcp",
+      "port": 32000,
+      "protocol": "psdemo",
+      "file": "telemetry-modular.js",
+      "matched": 10,
+      "decoded": 10,
+      "noFields": 0,
+      "errors": 0,
+      "notIndexed": 0,
+      "other": 0,
+      "warnings": 0,
+      "firstReason": "",
+      "sampleFrame": null
+    }
+  ],
+  "verified": true
+}

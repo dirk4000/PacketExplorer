@@ -1,0 +1,7 @@
+scoped [{'name': 'preview-a.pcap', 'count': 23, 'scope': None}, {'name': 'preview-b.pcap', 'count': 23, 'scope': None}, {'name': 'preview-http.pcap', 'count': 16, 'scope': 'tcp'}]
+signal range {'corrected': True, 'domain': [1700000001, 1700000003], 'cursors': [1700000001, 1700000003], 'ct': {'scope': 'view', 'group': 'comid', 'traffic': '', 'gap': 30, 'anomalies': True, 'range': [None, None]}}
+roundtrip range {'corrected': True, 'domain': [1700000001, 1700000003], 'cursors': [1700000001, 1700000003], 'ct': {'scope': 'view', 'group': 'comid', 'traffic': '', 'gap': 30, 'anomalies': True, 'range': [None, None]}}
+capture counts [23, 23, 16]
+Analysis workspace: replaces current captures after confirmation. Restore all entries; Lua remains opt-in.
+restore Analysis workspace restored.
+PASS workspace and bidirectional time navigation

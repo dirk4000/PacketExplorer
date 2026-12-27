@@ -1,0 +1,15 @@
+PASS 50 input hardening checks (valid controls and malformed PCAP/PCAPNG, Lua, ZIP)
+PASS HTTP truncations, malformed framing, TP complete / gap / overlap
+PASS TRDP MD multicast, repeated reply, timeout, pending
+PASS HTTP HEAD / chunked bodies, verified WS upgrade, masks, continuation, ping, malformed and truncated frames
+PASS Lua worker bridge (fake engine): metadata, scalar allowlist, wide string, per-packet error
+PASS IR: telemetry parity, module cache/graph, missing/cyclic/dynamic requires, bounds, wide values, recursion, static state and blocked globals
+{"n":10000,"ms":11.135266999999999,"checksum":420000}
+{"n":100000,"ms":87.96019399999997,"checksum":4200000}
+PASS differential comparisons: 4649 optimization sites: { rangeFieldSites: 5, rangeReadSites: 1, constantSites: 0 }
+{"n":100000,"rounds":5,"times":{"generic":[590.864464,684.4996510000003,627.9058660000001,704.7491599999994,649.9174089999997],"optimized":[454.88457700000004,538.3700200000001,464.2211080000002,458.73868600000014,549.0052600000008]},"medianGeneric":649.9174089999997,"medianOptimized":464.2211080000002,"speedup":1.4000169268477112,"checksum":42000000}
+Native layout [{"protocol":"psdemo","engine":"Native fixed layout","layout":[{"op":"length-guard","minLength":8},{"op":"expert","name":"psdemo.short","conditional":true},{"op":"field","name":"psdemo.kind","type":"uint8","offset":0,"length":1,"littleEndian":false,"mask":null,"conditional":false},{"op":"field","name":"psdemo.flags","type":"uint8","offset":1,"length":1,"littleEndian":false,"mask":null,"conditional":false},{"op":"field","name":"psdemo.ready","type":"bool","offset":1,"length":1,"littleEndian":false,"mask":1,"conditional":false},{"op":"field","name":"psdemo.seq","type":"uint16","offset":2,"length":2,"littleEndian":false,"mask":null,"conditional":false},{"op":"field","name":"psdemo.value","type":"float","offset":4,"length":4,"littleEndian":true,"mask":null,"conditional":false}]}]
+PASS native differential cases: 6895 (each compared with generic and optimized IR)
+{"n":100000,"rounds":5,"times":{"generic":[695.2711820000001,814.2452129999997,602.6691700000001,654.3080250000003,610.1144570000006],"optimized":[527.254983,865.5378460000002,505.1436910000002,447.6843879999997,686.8423909999992],"native":[130.09629300000006,153.14098999999987,117.89487499999996,96.26212099999975,141.11197899999934]},"medians":{"generic":654.3080250000003,"optimized":527.254983,"native":130.09629300000006}}
+Lua 5.4: telemetry, bounds, endian, masks, lossless uint64, nested call, preferences, experts, legacy PASS
+ALL NODE AND LUA TESTS PASSED

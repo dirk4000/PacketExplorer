@@ -1,0 +1,1 @@
+PASS browser: generated field, plugin import, bidirectional UDP, no byte range, numeric filter (W2UI testdouble)

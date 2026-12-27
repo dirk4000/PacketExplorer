@@ -1,0 +1,42 @@
+=== offline-build ===
+PASS offline assembly, 17-packet import, no external HTTP(S) requests, Wasmoon blocked (W2UI test double; set_content)
+=== browser ===
+{'NTP': 10, 'PTP': 20, 'SOME/IP': 8, 'DHCP': 2, 'LLDP': 2, 'IGMP': 2, 'ICMP': 2}
+TP [{'frames': [16, 17], 'length': 36, 'bytes': [108, 97, 115, 116]}, {'frames': [39, 40], 'length': 36, 'bytes': [108, 97, 115, 116]}]
+2 usable sources · 0 skipped sources / observations due to limits. Select a source to preview. ptp · 0 · 434c4f434b313233 · 1 · 0	10	8.25	0.25	0	-125	63
+ntp · 10.0.0.1 · 10.0.0.2 · 3	5	8	2	0	-125	59
+comparison [1700000000, 1700000002, 1700000004, 1700000006, 1700000008]
+Shared time [0, 4]
+TLS [{'tls': True, 'tls.handshake.reassembled': True, 'tls.handshake.type': 1, 'tls.handshake.length': 64, 'tls.handshake.record_count': 2, 'tls.handshake.legacy_version': 771, 'tls.handshake.extensions_server_name': 'example.test'}]
+UA [{'opcua': True, 'opcua.message_type': 'MSG', 'opcua.chunk_type': 'F', 'opcua.secure_channel_id': 3, 'opcua.token_id': 4, 'opcua.message.reassembled': True, 'opcua.message.request_id': 77, 'opcua.message.sequence_first': 10, 'opcua.message.sequence_last': 11, 'opcua.message.chunks': 2, 'opcua.message.security_assumption': 'None', 'opcua.message.service_id': 631, 'opcua.message.service_name': 'ReadRequest'}]
+SACK [[10, 10]]
+HTTP/WS [{'kind': 'HTTP Body', 'fields': {'http': True, 'http.body.length': 9, 'http.body.chunked': True, 'http.body.content_encoding': '', 'http.body.transfer_encoding': ''}, 'bytes': [87, 105, 107, 105, 112, 101, 100, 105, 97]}, {'kind': 'WebSocket Message', 'fields': {'websocket': True, 'websocket.opcode': 9, 'websocket.length': 1, 'websocket.fragments': 1, 'websocket.masked': True}, 'bytes': [63]}, {'kind': 'WebSocket Message', 'fields': {'websocket': True, 'websocket.opcode': 1, 'websocket.length': 5, 'websocket.fragments': 2, 'websocket.masked': True, 'websocket.text': 'Hello'}, 'bytes': [72, 101, 108, 108, 111]}, {'kind': 'WebSocket Message', 'fields': {'websocket': True, 'websocket.opcode': 2, 'websocket.length': 2, 'websocket.fragments': 1, 'websocket.masked': False}, 'bytes': [0, 1]}]
+PASS
+=== lua-ir-browser ===
+routes {'udp': [32000], 'tcp': [32000]}
+packets [{'seq': 100, 'value': 10, 'short': None, 'error': None}, {'seq': 101, 'value': 10.5, 'short': None, 'error': None}, {'seq': 102, 'value': 11, 'short': None, 'error': None}, {'seq': 103, 'value': 11.5, 'short': None, 'error': None}, {'seq': 104, 'value': 12, 'short': None, 'error': None}, {'seq': 105, 'value': 12.5, 'short': None, 'error': None}, {'seq': 106, 'value': 13, 'short': None, 'error': None}, {'seq': None, 'value': None, 'short': 'Expected at least 8 bytes', 'error': None}, {'seq': 108, 'value': 14, 'short': None, 'error': None}, {'seq': 109, 'value': 14.5, 'short': None, 'error': None}]
+PASS browser: module UI, binary decode, filters, IR export, ZIP manifest, fail-closed/re-enable, no Wasmoon requests
+=== workspace ===
+scoped [{'name': 'preview-a.pcap', 'count': 23, 'scope': None}, {'name': 'preview-b.pcap', 'count': 23, 'scope': None}, {'name': 'preview-http.pcap', 'count': 16, 'scope': 'tcp'}]
+signal range {'corrected': True, 'domain': [1700000001, 1700000003], 'cursors': [1700000001, 1700000003], 'ct': {'scope': 'view', 'group': 'comid', 'traffic': '', 'gap': 30, 'anomalies': True, 'range': [None, None]}}
+roundtrip range {'corrected': True, 'domain': [1700000001, 1700000003], 'cursors': [1700000001, 1700000003], 'ct': {'scope': 'view', 'group': 'comid', 'traffic': '', 'gap': 30, 'anomalies': True, 'range': [None, None]}}
+capture counts [23, 23, 16]
+Analysis workspace: clear current captures first. Restore all entries; Lua remains opt-in.
+restore Analysis workspace restored.
+PASS workspace and bidirectional time navigation
+=== websocket-source ===
+PCAP: snapshot 5, final 17, byte-exact download
+PCAPNG: 17 packets, mixed endian sections, 2 trailing bytes excluded
+Text rejected; buffer limit enforced
+Manual stop: two complete packets loaded
+One-byte messages and cross-buffer headers passed; no page errors
+=== websocket-append ===
+PCAP live: 5 + 12 packets, no time dialog, display filter retained, byte-exact save
+PCAPNG live: 5 + 6 + 6 packets, two endian sections, IDB 1 with nanosecond timestamps, incomplete tail excluded
+Normal file Time Explorer preserved; zero page errors
+=== websocket-continuous ===
+TRDP [{'comid': 1001, 'ids': [8, 23], 'cycles': {'n': 1, 'min': 15.000104904174805, 'mean': 15.000104904174805, 'p50': 15.000104904174805, 'p95': 15.000104904174805, 'p99': 15.000104904174805, 'max': 15.000104904174805}}]
+Single capture, continuous frames, IPv4/IPv6 completed across chunks, HTTP/WebSocket rebuilt, TRDP cycle, pause/resume, open timeline and byte-exact raw data passed
+=== websocket-live-views ===
+Open signal and dashboard redraw, final flush while paused, live workspace byte-exact and reference/comment restored
+ALL BROWSER TESTS PASSED

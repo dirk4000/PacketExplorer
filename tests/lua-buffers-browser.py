@@ -1,0 +1,27 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+import base64,json,sys
+pdir=Path(__file__).resolve().parent;html=(pdir.parent/'index.html').read_text(encoding='utf-8').replace('</script></body></html>', '\nwindow.testPS={get luaIR(){return luaIR},get plugins(){return plugins},get luaFields(){return [...luaFields]},reloadPlugins,selectPacket,get detailGroups(){return detailGroups},get packets(){return packets},get config(){return config},profile,get tlDomain(){return tlDomain},get tlSeries(){return tlSeries},get dashDomain(){return dashDomain},get ctCursors(){return ctCursors},ctZoomRange,tlOpen,get unified(){return unifiedRows},get igmpRows(){return igmpRows},igmpSelect,unifiedSelect,analysisFilter,compareSamples,discoverSyncSources,get models(){return [...syncModels]},get proposal(){return syncProposal},get pairs(){return syncPairs},syncFit,syncKey,syncCorrection,ctStamp,ctDomain, get ctView(){return ctModel},get view(){return view},get busy(){return busy},get findings(){return anRows},get counts(){return anCounts},get shown(){return anShown},get flagged(){return anFlagged},get ct(){return ctModel},anSelect,anBaseline,anAnalyze,anSample,AN_DEFAULT,registry,coGroup,CO_DEFAULT,get groups(){return coGroups},get coShown(){return coShown},coSelect,get coSettings(){return coSettings}};\n</script></body></html>')
+mock='''export class w2grid {constructor(o){Object.assign(this,o);this.last={};this.sel=[];this.records=o.records||[];this.sortData=[];window.grids??={};window.grids[this.name]=this}render(x){this.box=typeof x==='string'?document.querySelector(x):x}refresh(){}resize(){}destroy(){delete window.grids[this.name]}selectNone(){this.sel=[]}select(x){this.sel=[x]}getSelection(){return this.sel}get(id){return this.records.find(r=>r.recid===id)}scrollIntoView(){}initColumnOnOff(){}localSort(){}}'''
+html=html.replace('<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/w2ui@2.0.0/w2ui-2.0.min.css">','').replace('https://cdn.jsdelivr.net/npm/w2ui@2.0.0/w2ui-2.0.es6.min.js','data:text/javascript;base64,'+base64.b64encode(mock.encode()).decode()).replace('<script id="core">','<script>Object.defineProperty(window,"localStorage",{value:{data:{},getItem(k){return this.data[k]??null},setItem(k,v){this.data[k]=String(v)},removeItem(k){delete this.data[k]}}});</script><script id="core">')
+with sync_playwright() as pw:
+ b=pw.chromium.launch(**({'executable_path':'/usr/bin/chromium'} if Path('/usr/bin/chromium').exists() else {}),args=['--no-sandbox','--disable-dev-shm-usage']);p=b.new_page(accept_downloads=True,viewport={'width':1360,'height':800});p.set_default_timeout(10000);requests=[];p.route('https://**',lambda r:(requests.append(r.request.url),r.abort()));errors=[];p.on('pageerror',lambda e:errors.append(str(e)));p.on('dialog',lambda d:d.accept());p.set_content(html,wait_until='commit',timeout=15000);p.wait_for_function('window.testPS',timeout=12000)
+ d=pdir.parent/'examples/plugins'
+ p.locator('#settings').evaluate('(e)=>e.click()');p.locator('[data-tab="plugins"]').click()
+ p.locator('#luaInput').set_input_files(str(d/'compat-buffers.lua'));p.wait_for_function('!testPS.busy && testPS.plugins.length===1')
+ p.locator('#pluginList .pluginRow').filter(has_text='compat-buffers.lua').locator('input').check();p.wait_for_function('!testPS.busy && testPS.luaIR!==null')
+ p.evaluate('document.getElementById("settingsDialog").close()')
+ p.locator('#captureInput').set_input_files(str(d/'compat-buffers.pcap'));p.wait_for_function('!document.getElementById("scopeLoad").disabled');p.locator('#scopeLoad').click();p.wait_for_function('!testPS.busy && testPS.packets.length===4',timeout=35000)
+ assert p.evaluate('testPS.packets[0].f["bufferdemo.counter"]===4660 && testPS.packets[1].f["bufferdemo.counter"]===2 && testPS.packets[0].f["bufferdemo.state.label"]==="Ready" && testPS.packets[0].f["bufferchild.first"]===52 && !testPS.packets.some(p=>p.luaError)')
+ p.evaluate('testPS.selectPacket(1)');p.wait_for_function('testPS.detailGroups.some(g=>g.fields.some(f=>f.key.includes("Counter") && f.off===43 && f.len===2))')
+ p.evaluate('testPS.analysisFilter("bufferdemo.state == 1")');p.wait_for_function('testPS.view.length===1 && testPS.view[0].id===1')
+ if len(sys.argv)>1:
+  p.locator('#settings').evaluate('(e)=>e.click()');p.locator('[data-tab="plugins"]').click()
+  source=Path(sys.argv[1]);p.locator('#luaInput').set_input_files(str(source));p.wait_for_function('!testPS.busy && testPS.plugins.length===2')
+  p.locator('#pluginList .pluginRow').filter(has_text=source.name).locator('input').check();p.wait_for_function('!testPS.busy && testPS.luaIR.ports.udp.includes(7777)')
+  p.evaluate('document.getElementById("settingsDialog").close()')
+  assert p.evaluate('testPS.packets[3].lua.protocol==="TRIVIAL" && !testPS.packets[3].luaError')
+  p.evaluate('testPS.selectPacket(4)');p.wait_for_function('testPS.detailGroups.some(g=>g.fields.some(f=>f.key.includes("The first two bytes: 258")))')
+  print('PASS original Wiki Trivial Protocol via browser plugin import and packet details',flush=True)
+ p.evaluate('testPS.analysisFilter("bufferchild.first == 52")');p.wait_for_function('testPS.view.length===1 && testPS.view[0].id===1')
+ assert not any('wasmoon' in u for u in requests),requests;assert not errors,errors;print('PASS browser: normal Lua import/activation, bidirectional UDP, numeric filter, tree text and byte highlight, no Wasmoon/page errors (W2UI testdouble)',flush=True);b.close()

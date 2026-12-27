@@ -1,0 +1,287 @@
+[
+  {
+    "case": "none",
+    "n": 380000,
+    "bytes": 199880024,
+    "load": {
+      "packets": 380000,
+      "excluded": 0,
+      "bytes": 199880024,
+      "parallel": {
+        "workers": 2,
+        "batches": 119,
+        "workerCpuMs": 1217.6999999973923,
+        "fallbacks": 0,
+        "warning": ""
+      },
+      "previews": 0,
+      "storage": {
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheIndexBytes": 0,
+        "fingerprintMs": 0,
+        "cacheWarning": "",
+        "mode": "file-backed",
+        "readers": [
+          {
+            "name": "bench.pcap",
+            "fileBytes": 199880024,
+            "readBytes": 199891754,
+            "reads": 47,
+            "cacheHits": 380073,
+            "cacheBytes": 15330648,
+            "peakCacheBytes": 16777216
+          }
+        ]
+      },
+      "decodeAndReadMs": 1885,
+      "pluginMs": 1061.5,
+      "ipAnalysisMs": 0.19999999925494194,
+      "jsAnalysisMs": 0.19999999925494194,
+      "analysisSettings": {
+        "enabled": true,
+        "ip": true,
+        "application": true,
+        "someip": true,
+        "tcp": true,
+        "transactions": true,
+        "trdp": true,
+        "anomaly": true,
+        "correlation": true,
+        "syslog": false,
+        "checksums": false
+      },
+      "totalMs": 3249.5999999996275
+    },
+    "luaStatus": null,
+    "engine": null
+  },
+  {
+    "case": "js_fixed",
+    "n": 380000,
+    "bytes": 199880024,
+    "load": {
+      "packets": 380000,
+      "excluded": 0,
+      "bytes": 199880024,
+      "parallel": {
+        "workers": 2,
+        "batches": 119,
+        "workerCpuMs": 1321.2000000029802,
+        "fallbacks": 0,
+        "warning": ""
+      },
+      "previews": 0,
+      "storage": {
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheIndexBytes": 0,
+        "fingerprintMs": 0,
+        "cacheWarning": "",
+        "mode": "file-backed",
+        "readers": [
+          {
+            "name": "bench.pcap",
+            "fileBytes": 199880024,
+            "readBytes": 399782074,
+            "reads": 93,
+            "cacheHits": 760027,
+            "cacheBytes": 15330648,
+            "peakCacheBytes": 16777216
+          }
+        ]
+      },
+      "decodeAndReadMs": 2176.9000000003725,
+      "pluginMs": 1726.9000000003725,
+      "ipAnalysisMs": 0.2000000011175871,
+      "jsAnalysisMs": 666.5999999996275,
+      "analysisSettings": {
+        "enabled": true,
+        "ip": true,
+        "application": true,
+        "someip": true,
+        "tcp": true,
+        "transactions": true,
+        "trdp": true,
+        "anomaly": true,
+        "correlation": true,
+        "syslog": false,
+        "checksums": false
+      },
+      "totalMs": 4224.300000000745
+    },
+    "luaStatus": null,
+    "engine": "js"
+  },
+  {
+    "case": "lua_fixed",
+    "n": 380000,
+    "bytes": 199880024,
+    "load": {
+      "packets": 380000,
+      "excluded": 0,
+      "bytes": 199880024,
+      "parallel": {
+        "workers": 2,
+        "batches": 119,
+        "workerCpuMs": 1277.4000000059605,
+        "fallbacks": 0,
+        "warning": ""
+      },
+      "previews": 0,
+      "storage": {
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheIndexBytes": 0,
+        "fingerprintMs": 0,
+        "cacheWarning": "",
+        "mode": "file-backed",
+        "readers": [
+          {
+            "name": "bench.pcap",
+            "fileBytes": 199880024,
+            "readBytes": 399782074,
+            "reads": 93,
+            "cacheHits": 760027,
+            "cacheBytes": 15330648,
+            "peakCacheBytes": 16777216
+          }
+        ]
+      },
+      "decodeAndReadMs": 2048.5,
+      "pluginMs": 2813.9000000003725,
+      "ipAnalysisMs": 0.40000000037252903,
+      "jsAnalysisMs": 0,
+      "analysisSettings": {
+        "enabled": true,
+        "ip": true,
+        "application": true,
+        "someip": true,
+        "tcp": true,
+        "transactions": true,
+        "trdp": true,
+        "anomaly": true,
+        "correlation": true,
+        "syslog": false,
+        "checksums": false
+      },
+      "totalMs": 5172.800000000745
+    },
+    "luaStatus": "380,000 matching packets \u00b7 380,000 decoded via Compiled IR \u00b7 0 errors \u00b7 4 registered fields \u00b7 1801 ms \u00b7 IR budget 32,768",
+    "engine": "Native fixed layout"
+  },
+  {
+    "case": "js_loop16",
+    "n": 380000,
+    "bytes": 199880024,
+    "load": {
+      "packets": 380000,
+      "excluded": 0,
+      "bytes": 199880024,
+      "parallel": {
+        "workers": 2,
+        "batches": 119,
+        "workerCpuMs": 1274.300000000745,
+        "fallbacks": 0,
+        "warning": ""
+      },
+      "previews": 0,
+      "storage": {
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheIndexBytes": 0,
+        "fingerprintMs": 0,
+        "cacheWarning": "",
+        "mode": "file-backed",
+        "readers": [
+          {
+            "name": "bench.pcap",
+            "fileBytes": 199880024,
+            "readBytes": 399782074,
+            "reads": 93,
+            "cacheHits": 760027,
+            "cacheBytes": 15330648,
+            "peakCacheBytes": 16777216
+          }
+        ]
+      },
+      "decodeAndReadMs": 2141.5999999996275,
+      "pluginMs": 1712.2999999988824,
+      "ipAnalysisMs": 0.19999999925494194,
+      "jsAnalysisMs": 625.8999999985099,
+      "analysisSettings": {
+        "enabled": true,
+        "ip": true,
+        "application": true,
+        "someip": true,
+        "tcp": true,
+        "transactions": true,
+        "trdp": true,
+        "anomaly": true,
+        "correlation": true,
+        "syslog": false,
+        "checksums": false
+      },
+      "totalMs": 4154.5
+    },
+    "luaStatus": null,
+    "engine": "js"
+  },
+  {
+    "case": "lua_loop16",
+    "n": 380000,
+    "bytes": 199880024,
+    "load": {
+      "packets": 380000,
+      "excluded": 0,
+      "bytes": 199880024,
+      "parallel": {
+        "workers": 2,
+        "batches": 119,
+        "workerCpuMs": 1279.8999999910593,
+        "fallbacks": 0,
+        "warning": ""
+      },
+      "previews": 0,
+      "storage": {
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheIndexBytes": 0,
+        "fingerprintMs": 0,
+        "cacheWarning": "",
+        "mode": "file-backed",
+        "readers": [
+          {
+            "name": "bench.pcap",
+            "fileBytes": 199880024,
+            "readBytes": 399782074,
+            "reads": 93,
+            "cacheHits": 760027,
+            "cacheBytes": 15330648,
+            "peakCacheBytes": 16777216
+          }
+        ]
+      },
+      "decodeAndReadMs": 2063.7000000011176,
+      "pluginMs": 6066.10000000149,
+      "ipAnalysisMs": 0.40000000037252903,
+      "jsAnalysisMs": 0,
+      "analysisSettings": {
+        "enabled": true,
+        "ip": true,
+        "application": true,
+        "someip": true,
+        "tcp": true,
+        "transactions": true,
+        "trdp": true,
+        "anomaly": true,
+        "correlation": true,
+        "syslog": false,
+        "checksums": false
+      },
+      "totalMs": 8478.599999999627
+    },
+    "luaStatus": "380,000 matching packets \u00b7 380,000 decoded via Compiled IR \u00b7 0 errors \u00b7 4 registered fields \u00b7 5052 ms \u00b7 IR budget 32,768",
+    "engine": "Generic/optimized IR"
+  }
+]

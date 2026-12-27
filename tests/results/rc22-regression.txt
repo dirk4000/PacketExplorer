@@ -1,0 +1,25 @@
+=== tests/core.mjs
+PASS HTTP truncations, malformed framing, TP complete / gap / overlap
+=== tests/basic-network.mjs
+PASS syslog RFC5424 and default disabled
+PASS 17 basic protocol frames, field filters, every truncated prefix, bulk worker parity and split TCP DNS
+=== tests/standard-headers.mjs
+PASS PCAPNG interface names in both readers, multi-section IDs, VLAN/DSCP/ECN, TCP flags and raw sequence, stream timing, IPv4/IPv6/TCP/UDP checksum including bad/absent/truncated, filter semantics
+=== tests/industrial.mjs
+PASS industrial protocols, structured values, split Modbus PDU, transaction events, bulk parity, all truncation prefixes and filters
+=== tests/industrial-analysis.mjs
+PASS RC20: PRP and HSR pairing, wraparound, missing/duplicate candidates, capture isolation, PTP correlation/identity/one-step, MRP transitions, LLDP withdrawal and row cap
+=== tests/opcua.mjs
+PASS indexed UA array-of-structures, nested Variant arrays, StatusCode and exact indexed filters
+PASS 20 complete service bodies, all prefix truncations, values, statuses, notification, chunks, security policy
+=== tests/input-hardening.mjs
+PASS 50 input hardening checks (valid controls and malformed PCAP/PCAPNG, Lua, ZIP)
+=== tests/lua-native.mjs
+Native layout [{"protocol":"psdemo","engine":"Native fixed layout","layout":[{"op":"length-guard","minLength":8},{"op":"expert","name":"psdemo.short","conditional":true},{"op":"field","name":"psdemo.kind","type":"uint8","offset":0,"length":1,"littleEndian":false,"mask":null,"conditional":false},{"op":"field","name":"psdemo.flags","type":"uint8","offset":1,"length":1,"littleEndian":false,"mask":null,"conditional":false},{"op":"field","name":"psdemo.ready","type":"bool","offset":1,"length":1,"littleEndian":false,"mask":1,"conditional":false},{"op":"field","name":"psdemo.seq","type":"uint16","offset":2,"length":2,"littleEndian":false,"mask":null,"conditional":false},{"op":"field","name":"psdemo.value","type":"float","offset":4,"length":4,"littleEndian":true,"mask":null,"conditional":false}]}]
+PASS native differential cases: 6895 (each compared with generic and optimized IR)
+{"n":100000,"rounds":5,"times":{"generic":[554.3903290000001,564.5328499999996,594.4483150000001,594.933376,584.6461499999996],"optimized":[448.5670439999999,554.004512,529.0392429999997,435.04695600000014,536.2232919999997],"native":[92.74817400000006,91.15853199999992,91.5335629999995,88.61290100000042,89.62928899999952]},"medians":{"generic":584.6461499999996,"optimized":529.0392429999997,"native":91.15853199999992}}
+=== tests/lua-opt.mjs
+PASS differential comparisons: 4649 optimization sites: { rangeFieldSites: 5, rangeReadSites: 1, constantSites: 0 }
+{"n":100000,"rounds":5,"times":{"generic":[525.388694,559.414994,561.8220500000002,530.9397110000004,591.8635039999999],"optimized":[408.43139400000007,491.501857,406.092619,458.3879629999997,450.91843999999946]},"medianGeneric":559.414994,"medianOptimized":450.91843999999946,"speedup":1.240612368835483,"checksum":42000000}
+=== tests/lua-bitops.mjs
+PASS 32 native bit/integer cases, 4 errors, in 3 compiler modes

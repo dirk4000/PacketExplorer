@@ -1,0 +1,59 @@
+=== tests/basic-network.mjs
+PASS syslog RFC5424 and default disabled
+PASS 17 basic protocol frames, field filters, every truncated prefix, bulk worker parity and split TCP DNS
+=== tests/bulk-udp.mjs
+PASS 30,000 mixed UDP/fragment/native-port rows, dictionary remapping and unaligned bulk append
+=== tests/core.mjs
+PASS HTTP truncations, malformed framing, TP complete / gap / overlap
+=== tests/decode-as.mjs
+PASS Decode As alternate ports, original header ports, directional Modbus, reassembly, explicit Data, rule ordering, validation and bulk parity
+PASS RC25 63 independent source/destination/both matches across 21 protocol/transport combinations, conflicting standard ports, diagnostics and column parity
+PASS RC31 forced UDP 9999: valid PRI, missing/invalid PRI, binary rejection, empty payload, strict default and column parity (21 cases)
+PASS RC31 RFC5424 structured data: 8 cases, multiple elements, repeated params, escapes, NIL, absent MSG, BOM, warnings, filter and column parity
+=== tests/dissector-profile.mjs
+PASS profile disabled, outcomes, stages, worker batch deltas, merge, no double count
+=== tests/filter-rc17.mjs
+PASS 40 filter semantics, 8 invalid expressions
+=== tests/http-websocket.mjs
+PASS HTTP HEAD / chunked bodies, verified WS upgrade, masks, continuation, ping, malformed and truncated frames
+=== tests/industrial-analysis.mjs
+PASS RC20: PRP and HSR pairing, wraparound, missing/duplicate candidates, capture isolation, PTP correlation/identity/one-step, MRP transitions, LLDP withdrawal and row cap
+=== tests/industrial.mjs
+PASS industrial protocols, structured values, split Modbus PDU, transaction events, bulk parity, all truncation prefixes and filters
+=== tests/input-hardening.mjs
+PASS 50 input hardening checks (valid controls and malformed PCAP/PCAPNG, Lua, ZIP)
+=== tests/js-dissectors.mjs
+PASS JS registration, bidirectional dispatch, repeated values, rejection, framing, atomic errors
+=== tests/js-worker.mjs
+PASS 12000 mixed frames / 7273 worker calls: fast + standard/VLAN, fragments, source/destination precedence, metadata, repeated fields, rejection, atomic errors, multi-batch merge
+=== tests/lua-bitops.mjs
+PASS 32 native bit/integer cases, 4 errors, in 3 compiler modes
+=== tests/lua-budget.mjs
+PASS IR selectable budget: legitimate long loops, per-call reset, infinite loops bounded, invalid values rejected (three modes)
+=== tests/lua-buffers.mjs
+PASS 54 buffer, multi-assignment/return, field constructor and nested dissector checks
+=== tests/lua-compat.mjs
+PASS 18 compatibility checks
+=== tests/lua-enum.mjs
+PASS 45 enum mapping checks in native, optimized and generic modes
+=== tests/lua-field-array.mjs
+PASS dynamic ProtoField arrays, computed numeric/string keys, packet-local table assignment, persistent table guard, limits and validation in all 3 compiler modes
+=== tests/lua-for.mjs
+PASS numeric for: dynamic payload bounds, signed steps, scope, nesting, break, return, evaluated-once bounds, overflow edge, budget and security checks; 3 compiler modes
+PASS samples-loop.lua + PCAP fixture (valid, negative values, empty, truncated)
+=== tests/lua-generated.mjs
+PASS 9 generated TreeItem checks (three compiler modes)
+=== tests/lua-gmatch.mjs
+PASS gmatch: 21 semantic + 3 failure cases in 3 modes, repeated packet decode
+=== tests/lua-ipairs.mjs
+PASS ipairs: 13 semantics cases, 7 failure/limit checks, load-time fields and PCAP fixture in 3 compiler modes
+=== tests/lua-ir.mjs
+PASS IR: telemetry parity, module cache/graph, missing/cyclic/dynamic requires, bounds, wide values, recursion, static state and blocked globals
+{"n":10000,"ms":37.333234000000004,"checksum":420000}
+{"n":100000,"ms":159.50611800000001,"checksum":4200000}
+=== tests/lua-native.mjs
+Native layout [{"protocol":"psdemo","engine":"Native fixed layout","layout":[{"op":"length-guard","minLength":8},{"op":"expert","name":"psdemo.short","conditional":true},{"op":"field","name":"psdemo.kind","type":"uint8","offset":0,"length":1,"littleEndian":false,"mask":null,"conditional":false},{"op":"field","name":"psdemo.flags","type":"uint8","offset":1,"length":1,"littleEndian":false,"mask":null,"conditional":false},{"op":"field","name":"psdemo.ready","type":"bool","offset":1,"length":1,"littleEndian":false,"mask":1,"conditional":false},{"op":"field","name":"psdemo.seq","type":"uint16","offset":2,"length":2,"littleEndian":false,"mask":null,"conditional":false},{"op":"field","name":"psdemo.value","type":"float","offset":4,"length":4,"littleEndian":true,"mask":null,"conditional":false}]}]
+PASS native differential cases: 6895 (each compared with generic and optimized IR)
+{"n":100000,"rounds":5,"times":{"generic":[1017.3849570000002,1526.6563589999996,1281.0663009999998,1023.1177900000002,1049.2455819999996],"optimized":[925.6286580000001,1384.8315960000004,934.8012940000008,777.5187760000008,1010.8316620000005],"native":[163.632697,202.09838899999977,171.0952840000009,191.0128509999995,262.91100499999993]},"medians":{"generic":1049.2455819999996,"optimized":934.8012940000008,"native":191.0128509999995}}
+=== tests/lua-opt.mjs
+PASS differential comparisons: 4649 optimization sites: { rangeFieldSites: 5, rangeReadSites: 1, constantSites: 0 }

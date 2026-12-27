@@ -1,0 +1,6 @@
+RC102 external Windows Chromium report 2026-12-21: 17 PASS, 4 FAIL, 0 TIMEOUT, 0 NOT RUN.
+PASS mobile dialogs, Wasmoon TCP/modules/live, JS, expert, navigation, websocket, performance, filters, real W2UI localhost/file.
+FAIL Lua Watch: broad header selector matched new editor Output heading.
+FAIL OPC UA password: late close event cleared reopened Settings draft.
+FAIL detail UI: scroll test could not bring virtualized row into view.
+FAIL plugin editor: Security save/reopen timed out (consistent with Settings close race).

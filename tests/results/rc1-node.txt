@@ -1,0 +1,20 @@
+=== core
+PASS HTTP truncations, malformed framing, TP complete / gap / overlap
+=== multicast
+PASS TRDP MD multicast, repeated reply, timeout, pending
+=== http-websocket
+PASS HTTP HEAD / chunked bodies, verified WS upgrade, masks, continuation, ping, malformed and truncated frames
+=== lua-worker
+PASS Lua worker bridge (fake engine): metadata, scalar allowlist, wide string, per-packet error
+=== lua-ir
+PASS IR: telemetry parity, module cache/graph, missing/cyclic/dynamic requires, bounds, wide values, recursion, static state and blocked globals
+{"n":10000,"ms":13.424090000000007,"checksum":420000}
+{"n":100000,"ms":224.62702000000002,"checksum":4200000}
+=== lua-opt
+PASS differential comparisons: 4649 optimization sites: { rangeFieldSites: 5, rangeReadSites: 1, constantSites: 0 }
+{"n":100000,"rounds":5,"times":{"generic":[803.912143,839.61913,791.2083429999998,909.9638150000001,715.5480119999993],"optimized":[625.21334,573.1762889999998,689.3978959999995,580.6089069999998,595.3835870000003]},"medianGeneric":803.912143,"medianOptimized":595.3835870000003,"speedup":1.350242365683486,"checksum":42000000}
+=== lua-native
+Native layout [{"protocol":"psdemo","engine":"Native fixed layout","layout":[{"op":"length-guard","minLength":8},{"op":"expert","name":"psdemo.short","conditional":true},{"op":"field","name":"psdemo.kind","type":"uint8","offset":0,"length":1,"littleEndian":false,"mask":null,"conditional":false},{"op":"field","name":"psdemo.flags","type":"uint8","offset":1,"length":1,"littleEndian":false,"mask":null,"conditional":false},{"op":"field","name":"psdemo.ready","type":"bool","offset":1,"length":1,"littleEndian":false,"mask":1,"conditional":false},{"op":"field","name":"psdemo.seq","type":"uint16","offset":2,"length":2,"littleEndian":false,"mask":null,"conditional":false},{"op":"field","name":"psdemo.value","type":"float","offset":4,"length":4,"littleEndian":true,"mask":null,"conditional":false}]}]
+PASS native differential cases: 6895 (each compared with generic and optimized IR)
+{"n":100000,"rounds":5,"times":{"generic":[849.9654350000001,754.2421329999997,642.2929689999996,734.3069460000006,759.242671],"optimized":[622.5464130000003,557.1197479999996,494.47086500000023,810.5632969999997,503.2534799999994],"native":[181.35368199999994,197.37600600000042,92.64114900000004,108.39600100000007,98.46132800000032]},"medians":{"generic":754.2421329999997,"optimized":557.1197479999996,"native":108.39600100000007}}
+Lua 5.4: telemetry, bounds, endian, masks, lossless uint64, nested call, preferences, experts, legacy PASS

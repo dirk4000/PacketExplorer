@@ -1,0 +1,13 @@
+PASS intentional TDZ: registration / packet / detail / PDU, exact source lines; 8 real PCAP worker frames, exported diagnostics counters, healthy recovery, valid Lua groups shadowing
+{
+  "registration": "ReferenceError: Cannot access 'groups' before initialization [JS registration · init-failure.js:2:16]",
+  "packet": {
+    "frame": 1,
+    "error": "ReferenceError: Cannot access 'groups' before initialization [packet decode · runtime-failure.js:4:20]"
+  },
+  "matched": 8,
+  "decoded": 1,
+  "errors": 7
+}
+PASS cold-start regression: original order reproduces coGroups TDZ; fixed order completes actual empty-capture indexUnified/reset chain
+PASS actual RC47 startup source reproduces: Plugin startup error: Cannot access 'coGroups' before initialization

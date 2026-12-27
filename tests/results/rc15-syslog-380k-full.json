@@ -1,0 +1,85 @@
+{
+  "bytes": 199880024,
+  "packets": 380000,
+  "fast": false,
+  "direct": true,
+  "elapsed_s": 4.633,
+  "prescan_s": 0,
+  "load": {
+    "packets": 380000,
+    "excluded": 0,
+    "bytes": 199880024,
+    "parallel": {
+      "workers": 2,
+      "batches": 119,
+      "workerCpuMs": 1456.7000000160187,
+      "fallbacks": 0,
+      "warning": ""
+    },
+    "previews": 0,
+    "storage": {
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "cacheIndexBytes": 0,
+      "fingerprintMs": 0,
+      "cacheWarning": "",
+      "mode": "file-backed",
+      "readers": [
+        {
+          "name": "syslog.pcap",
+          "fileBytes": 199880024,
+          "readBytes": 199891754,
+          "reads": 47,
+          "cacheHits": 380073,
+          "cacheBytes": 15330648,
+          "peakCacheBytes": 16777216
+        }
+      ]
+    },
+    "decodeAndReadMs": 2834.5,
+    "pluginMs": 1226.199999999255,
+    "ipAnalysisMs": 0.2999999988824129,
+    "analysisSettings": {
+      "enabled": true,
+      "ip": true,
+      "application": true,
+      "someip": true,
+      "tcp": true,
+      "transactions": true,
+      "trdp": true,
+      "anomaly": true,
+      "correlation": true
+    },
+    "totalMs": 4559.699999999255
+  },
+  "filter": {
+    "packets": 380000,
+    "matches": 380000,
+    "candidates": 380000,
+    "mode": "all",
+    "bitmap": {
+      "hits": 0,
+      "misses": 0,
+      "operations": 0,
+      "cacheEntries": 0,
+      "cacheBytes": 0
+    },
+    "scanMs": 13.400000000372529,
+    "displayedMs": 298.80000000074506,
+    "gridMs": 12.199999999254942,
+    "totalMs": 324.40000000037253
+  },
+  "analysis": {
+    "reset": 0.5,
+    "disabled": [],
+    "transportIndex": 219.2999999988824,
+    "applicationReassembly": 92.70000000111759,
+    "someipTp": 0.5,
+    "registry": 1.599999999627471,
+    "tcpPerformance": 0.900000000372529,
+    "transactions": 0.599999999627471,
+    "trdpAnalysis": 0.19999999925494194,
+    "anomaliesAndCorrelation": 907.8000000007451
+  },
+  "errors": []
+}

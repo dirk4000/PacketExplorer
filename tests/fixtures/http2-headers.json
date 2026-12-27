@@ -1,0 +1,160 @@
+[
+  {
+    "hex": "8287418eac64ea5497cd741ec2d8ba4a84ff048560745738ff7a90d632752a7079ae83d85b1494de536d854085f2b485a4ff9544e3b0b2293d63275524311263d43b3d29dc745a5f",
+    "headers": [
+      [
+        ":method",
+        "GET"
+      ],
+      [
+        ":scheme",
+        "https"
+      ],
+      [
+        ":authority",
+        "packetexplorer.test"
+      ],
+      [
+        ":path",
+        "/alpha"
+      ],
+      [
+        "user-agent",
+        "PacketExplorer fixture"
+      ],
+      [
+        "x-demo",
+        "shared hpack dictionary value"
+      ]
+    ],
+    "dir": "client"
+  },
+  {
+    "hex": "8387c004846232a47fbfbe",
+    "headers": [
+      [
+        ":method",
+        "POST"
+      ],
+      [
+        ":scheme",
+        "https"
+      ],
+      [
+        ":authority",
+        "packetexplorer.test"
+      ],
+      [
+        ":path",
+        "/beta"
+      ],
+      [
+        "user-agent",
+        "PacketExplorer fixture"
+      ],
+      [
+        "x-demo",
+        "shared hpack dictionary value"
+      ]
+    ],
+    "dir": "client"
+  },
+  {
+    "hex": "488208196d94fff8c213ea82ae4423fefed4b0b4415d85a0e393",
+    "headers": [
+      [
+        ":status",
+        "103"
+      ],
+      [
+        "link",
+        "</style.css>; rel=preload"
+      ]
+    ],
+    "dir": "server"
+  },
+  {
+    "hex": "885f87497ca58ae819aa0f0d0231304085f2b485a4ff9544e3b0b2293d63275524311263d43b3d29dc745a5f",
+    "headers": [
+      [
+        ":status",
+        "200"
+      ],
+      [
+        "content-type",
+        "text/plain"
+      ],
+      [
+        "content-length",
+        "10"
+      ],
+      [
+        "x-demo",
+        "shared hpack dictionary value"
+      ]
+    ],
+    "dir": "server"
+  },
+  {
+    "hex": "48821003c00f0d0134bf",
+    "headers": [
+      [
+        ":status",
+        "201"
+      ],
+      [
+        "content-type",
+        "text/plain"
+      ],
+      [
+        "content-length",
+        "4"
+      ],
+      [
+        "x-demo",
+        "shared hpack dictionary value"
+      ]
+    ],
+    "dir": "server"
+  },
+  {
+    "hex": "4087f2b26c19a82d9f8390f517",
+    "headers": [
+      [
+        "x-trailer",
+        "done"
+      ]
+    ],
+    "dir": "server"
+  },
+  {
+    "hex": "8287c0048462c2a0a9bfbe",
+    "headers": [
+      [
+        ":method",
+        "GET"
+      ],
+      [
+        ":scheme",
+        "https"
+      ],
+      [
+        ":authority",
+        "packetexplorer.test"
+      ],
+      [
+        ":path",
+        "/reset"
+      ],
+      [
+        "user-agent",
+        "PacketExplorer fixture"
+      ],
+      [
+        "x-demo",
+        "shared hpack dictionary value"
+      ]
+    ],
+    "dir": "client"
+  }
+]

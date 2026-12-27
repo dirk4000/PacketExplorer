@@ -1,0 +1,3 @@
+PASS 1080 Lua/JS comparisons, Tvb/Range bytes, both hex spellings, Proto properties, alias, bounds and case/separator semantics
+PASS exact generated example, protocol column and nine decoded fields
+PASS 4 actual UDP PCAP frames including rejection and exact Protocol Fields

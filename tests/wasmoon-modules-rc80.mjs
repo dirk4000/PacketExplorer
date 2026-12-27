@@ -1,0 +1,18 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
+const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+for(const id of ['core','luaIR','luaPort','jsDissectorCore'])vm.runInThisContext(html.match(new RegExp('<script id="'+id+'">([\\s\\S]*?)</script>'))[1]);
+const root=new URL('../examples/plugins/folder-wasmoon-demo/',import.meta.url);
+const entries=['main.lua','alarming/operational/init.lua','alarming/binary.lua'].map((name,i)=>({name,code:fs.readFileSync(new URL(name,root),'utf8'),module:i!==0}));
+const ir=psLuaCompile(entries);assert.deepEqual(ir.loadedModules,['alarming.binary','alarming.operational']);
+const decoded=ir.decode({id:1,proto:'udp',sp:1000,dp:32000,bytes:new Uint8Array([1,1,0,42,0,0,32,65])});
+assert.equal(decoded.values['psdemo.seq'],42);assert.equal(decoded.values.info,'Telemetry sequence 42');
+const module=html.split('<script type="module">')[1].split('</script>')[0],grab=(a,b)=>{const i=module.indexOf(a),j=module.indexOf(b,i+1);assert(i>=0&&j>i);return module.slice(i,j)};
+const context=vm.createContext({psLuaParse,psLuaUsesDesegment});
+vm.runInContext(grab('function usesWasmoonUnsupportedFraming(', '\n')+'\n'+grab('function isLuaLibrary(', '\n'),context);
+assert.deepEqual(entries.map(e=>context.isLuaLibrary(e)),[false,true,true]);
+assert.equal(context.usesWasmoonUnsupportedFraming(entries[0]),false);assert.equal(context.usesWasmoonUnsupportedFraming({name:'unsupported.lua',code:'goto skip; pinfo.desegment_len=2; ::skip::'}),false);
+assert.equal(context.usesWasmoonUnsupportedFraming({name:'wrapper.lua',code:'local function f(tvb,pinfo,tree) pinfo.desegment_len=2 end'}),false);
+assert.equal(context.usesWasmoonUnsupportedFraming({code:'p.packetscope_fragment = f'}),true);
+assert.match(module,/else await activateRuntime\(active\)/);
+assert.match(module,/engine==='wasm'\?\{module:!!x.module\}/);
+console.log('PASS RC80 nested project Compiled IR compatibility and actual module/framing gate, Wasmoon project activation and debugger manifest wiring');

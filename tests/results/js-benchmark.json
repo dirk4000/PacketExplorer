@@ -1,0 +1,112 @@
+[
+  {
+    "enabled": false,
+    "n": 380000,
+    "bytes": 199880024,
+    "load": {
+      "packets": 380000,
+      "excluded": 0,
+      "bytes": 199880024,
+      "parallel": {
+        "workers": 2,
+        "batches": 119,
+        "workerCpuMs": 1165.0999999996275,
+        "fallbacks": 0,
+        "warning": ""
+      },
+      "previews": 0,
+      "storage": {
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheIndexBytes": 0,
+        "fingerprintMs": 0,
+        "cacheWarning": "",
+        "mode": "file-backed",
+        "readers": [
+          {
+            "name": "bench.pcap",
+            "fileBytes": 199880024,
+            "readBytes": 199891754,
+            "reads": 47,
+            "cacheHits": 380073,
+            "cacheBytes": 15330648,
+            "peakCacheBytes": 16777216
+          }
+        ]
+      },
+      "decodeAndReadMs": 1788.300000000745,
+      "pluginMs": 1039.800000000745,
+      "ipAnalysisMs": 0.09999999962747097,
+      "jsAnalysisMs": 0.09999999962747097,
+      "analysisSettings": {
+        "enabled": true,
+        "ip": true,
+        "application": true,
+        "someip": true,
+        "tcp": true,
+        "transactions": true,
+        "trdp": true,
+        "anomaly": true,
+        "correlation": true,
+        "syslog": false,
+        "checksums": false
+      },
+      "totalMs": 3121
+    }
+  },
+  {
+    "enabled": true,
+    "n": 380000,
+    "bytes": 199880024,
+    "load": {
+      "packets": 380000,
+      "excluded": 0,
+      "bytes": 199880024,
+      "parallel": {
+        "workers": 2,
+        "batches": 119,
+        "workerCpuMs": 1355.7999999895692,
+        "fallbacks": 0,
+        "warning": ""
+      },
+      "previews": 0,
+      "storage": {
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheIndexBytes": 0,
+        "fingerprintMs": 0,
+        "cacheWarning": "",
+        "mode": "file-backed",
+        "readers": [
+          {
+            "name": "bench.pcap",
+            "fileBytes": 199880024,
+            "readBytes": 399782074,
+            "reads": 93,
+            "cacheHits": 760027,
+            "cacheBytes": 15330648,
+            "peakCacheBytes": 16777216
+          }
+        ]
+      },
+      "decodeAndReadMs": 2463.5999999996275,
+      "pluginMs": 1875,
+      "ipAnalysisMs": 0,
+      "jsAnalysisMs": 714.9000000003725,
+      "analysisSettings": {
+        "enabled": true,
+        "ip": true,
+        "application": true,
+        "someip": true,
+        "tcp": true,
+        "transactions": true,
+        "trdp": true,
+        "anomaly": true,
+        "correlation": true,
+        "syslog": false,
+        "checksums": false
+      },
+      "totalMs": 4670.699999999255
+    }
+  }
+]

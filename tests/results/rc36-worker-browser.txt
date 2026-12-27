@@ -1,0 +1,1 @@
+PASS 20,000 worker-decoded frames across two captures, ordered global frame IDs and both port directions; 10,000 native fallback frames with explicit JS worker error and no main-thread retry

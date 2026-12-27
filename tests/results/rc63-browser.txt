@@ -1,0 +1,8 @@
+PASS 320 640 35 dialog shells, five Settings categories, Help
+PASS 360 740 35 dialog shells, five Settings categories, Help
+PASS 740 360 35 dialog shells, five Settings categories, Help
+PASS selected dbgproto.value preserves offsets 28 and 29 through portrait, landscape and desktop layouts
+PASS Touch: menus, compiled Lua module + entry, capture import and selection, Fields and Bytes panes, six debugger steps, caller inspection, Watch filter and Memory Watch, maximize and restore
+PASS title, header, resize, grid reflow, move, maximize, restore, reopen and reset
+PASS Settings keyboard and pointer resizing, viewport clamp and restore
+PASS Chromium real w2ui

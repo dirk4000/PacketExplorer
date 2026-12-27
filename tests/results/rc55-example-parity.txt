@@ -1,0 +1,2 @@
+PASS 1872 Lua/JS comparisons, screenshot loop shape, static/dynamic bounds, negative steps, block scopes and expression precedence
+PASS 7 UDP capture frames, exact checked-in migration and decoded field/tree values

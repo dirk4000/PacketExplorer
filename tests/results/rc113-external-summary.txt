@@ -1,0 +1,7 @@
+External Chromium report 2026-12-21 (RC113 exact build)
+HTML SHA256 a5612bc76fd463812b76af75fb5430a44eb16d3e95a22ffad115e42476aa6af9
+Browser 23 PASS, 2 FAIL; setup 4 PASS; no timeout/error/not-run.
+FAIL w2ui-real.py --origin file: draft remains tcp.stream == 0 after fill; before reference change.
+FAIL reassembly-rc112-browser.py: IPv4 PASS, IPv6 assertion requires >=2 distinct source frames; observed correct full body provenance in one fragment by independent Node check.
+PASS reassembly-rc113-browser.py, both SDU browser suites, detail UI, WebSocket stability/latency.
+Synthetic 100k frame reported load 435.4 ms; no claim about large or long-lived captures.

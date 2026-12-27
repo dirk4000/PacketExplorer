@@ -1,0 +1,34 @@
+{
+  "fixtures": 20,
+  "frames": 430,
+  "independentWireChecks": 2704,
+  "selectedFrames": 185,
+  "fullAndTruncatedDecodes": 13661,
+  "invalidOpcuaHeaders": 92,
+  "covered": {
+    "ip.len": 353,
+    "ip.id": 353,
+    "ip.proto": 353,
+    "udp.srcport": 130,
+    "udp.dstport": 130,
+    "udp.length": 130,
+    "tcp.srcport": 216,
+    "tcp.dstport": 216,
+    "tcp.seq_raw": 216,
+    "tcp.ack_raw": 216,
+    "trdp.sequence": 63,
+    "trdp.version": 63,
+    "trdp.msgtype": 63,
+    "trdp.comid": 63,
+    "trdp.dataset_length": 63,
+    "opcua.message_type": 10,
+    "opcua.chunk_type": 10,
+    "opcua.message_size": 10,
+    "opcua.secure_channel_id": 10,
+    "s7comm.rosctr": 9,
+    "s7comm.pdu_ref": 9,
+    "s7comm.param_len": 9,
+    "s7comm.data_len": 9
+  }
+}
+PASS independent wire values and exact spans, all selected capture prefixes, invalid OPC UA header consistency, reference comparison normalization and honest coverage

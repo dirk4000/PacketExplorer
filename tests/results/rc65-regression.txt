@@ -1,0 +1,336 @@
+=== node tests/input-hardening.mjs
+PASS 50 input hardening checks (valid controls and malformed PCAP/PCAPNG, Lua, ZIP)
+=== node tests/core.mjs
+PASS HTTP truncations, malformed framing, TP complete / gap / overlap
+=== node tests/industrial-analysis.mjs
+PASS RC20: PRP and HSR pairing, wraparound, missing/duplicate candidates, capture isolation, PTP correlation/identity/one-step, MRP transitions, LLDP withdrawal and row cap
+=== node tests/rc21.mjs
+PASS RC21: handshake RTT, prior-send interval, spurious retransmission, keep-alive and ACK, reused tuple, supervision TLVs, MRP/PD gaps with capture isolation and explicit cycle
+=== node tests/basic-network.mjs
+PASS syslog RFC5424 and default disabled
+PASS 17 basic protocol frames, field filters, every truncated prefix, bulk worker parity and split TCP DNS
+=== node tests/industrial.mjs
+PASS industrial protocols, structured values, split Modbus PDU, transaction events, bulk parity, all truncation prefixes and filters
+=== node tests/standard-headers.mjs
+PASS PCAPNG interface names in both readers, multi-section IDs, VLAN/DSCP/ECN, TCP flags and raw sequence, stream timing, IPv4/IPv6/TCP/UDP checksum including bad/absent/truncated, filter semantics
+=== node tests/filter-rc17.mjs
+PASS 40 filter semantics, 8 invalid expressions
+=== node tests/multicast.mjs
+PASS TRDP MD multicast, repeated reply, timeout, pending
+=== node tests/http-websocket.mjs
+PASS HTTP HEAD / chunked bodies, verified WS upgrade, masks, continuation, ping, malformed and truncated frames
+=== node tests/lua-worker.mjs
+PASS Lua worker bridge (fake engine): metadata, scalar allowlist, wide string, per-packet error
+=== node tests/lua-ir.mjs
+PASS IR: telemetry parity, module cache/graph, missing/cyclic/dynamic requires, bounds, wide values, recursion, static state and blocked globals
+{"n":10000,"ms":32.322085999999956,"checksum":420000}
+{"n":100000,"ms":151.89349599999997,"checksum":4200000}
+=== node tests/lua-opt.mjs
+PASS differential comparisons: 4649 optimization sites: { rangeFieldSites: 5, rangeReadSites: 1, constantSites: 0 }
+{"n":100000,"rounds":5,"times":{"generic":[781.3312430000001,721.5557949999998,805.560536,750.4029460000002,736.4283879999994],"optimized":[545.4847630000002,507.1292659999999,532.1877889999996,537.1687389999997,521.7690590000002]},"medianGeneric":750.4029460000002,"medianOptimized":532.1877889999996,"speedup":1.4100341298886898,"checksum":42000000}
+=== node tests/lua-native.mjs
+Native layout [{"protocol":"psdemo","engine":"Native fixed layout","layout":[{"op":"length-guard","minLength":8},{"op":"expert","name":"psdemo.short","conditional":true},{"op":"field","name":"psdemo.kind","type":"uint8","offset":0,"length":1,"littleEndian":false,"mask":null,"conditional":false},{"op":"field","name":"psdemo.flags","type":"uint8","offset":1,"length":1,"littleEndian":false,"mask":null,"conditional":false},{"op":"field","name":"psdemo.ready","type":"bool","offset":1,"length":1,"littleEndian":false,"mask":1,"conditional":false},{"op":"field","name":"psdemo.seq","type":"uint16","offset":2,"length":2,"littleEndian":false,"mask":null,"conditional":false},{"op":"field","name":"psdemo.value","type":"float","offset":4,"length":4,"littleEndian":true,"mask":null,"conditional":false}]}]
+PASS native differential cases: 6895 (each compared with generic and optimized IR)
+{"n":100000,"rounds":5,"times":{"generic":[802.4985119999999,893.9591010000004,915.620332,782.7713000000003,893.8737289999999],"optimized":[554.0624010000001,654.5208640000001,650.9356459999999,556.2636570000004,584.9392950000001],"native":[107.39193400000022,101.81679900000017,96.16125399999964,103.84688800000004,113.80429999999978]},"medians":{"generic":893.8737289999999,"optimized":584.9392950000001,"native":103.84688800000004}}
+=== node tests/lua-for.mjs
+PASS numeric for: dynamic payload bounds, signed steps, scope, nesting, break, return, evaluated-once bounds, overflow edge, budget and security checks; 3 compiler modes
+PASS samples-loop.lua + PCAP fixture (valid, negative values, empty, truncated)
+=== node tests/lua-field-array.mjs
+PASS dynamic ProtoField arrays, computed numeric/string keys, packet-local table assignment, persistent table guard, limits and validation in all 3 compiler modes
+=== node tests/lua-ipairs.mjs
+PASS ipairs: 13 semantics cases, 7 failure/limit checks, load-time fields and PCAP fixture in 3 compiler modes
+=== node tests/lua-while-repeat.mjs
+PASS while/repeat: 17 semantics cases, 14 failure/limit cases, load-time fields and PCAP fixture in 3 compiler modes
+=== node tests/lua-pairs-length.mjs
+PASS pairs/length: 23 semantics, 8 failure/limit cases, load-time fields and PCAP fixture in 3 compiler modes
+=== node tests/lua-table.mjs
+PASS table library: 29 semantic cases, 22 failure/limit cases, load-time fields and PCAP fixture in 3 compiler modes
+=== node tests/lua-enum.mjs
+PASS 45 enum mapping checks in native, optimized and generic modes
+=== node tests/lua-compat.mjs
+PASS 18 compatibility checks
+=== node tests/lua-buffers.mjs
+PASS 54 buffer, multi-assignment/return, field constructor and nested dissector checks
+=== node tests/lua-gmatch.mjs
+PASS gmatch: 21 semantic + 3 failure cases in 3 modes, repeated packet decode
+=== node tests/lua-generated.mjs
+PASS 9 generated TreeItem checks (three compiler modes)
+=== node tests/lua-budget.mjs
+PASS IR selectable budget: legitimate long loops, per-call reset, infinite loops bounded, invalid values rejected (three modes)
+=== node tests/wasmoon-loader.mjs
+PASS loader routing and staged errors (fake Wasmoon engine)
+=== node tests/js-tree.mjs
+PASS 5 PDU trees, 116 nodes, exact Lua/JS text, depth, range, values and generated flags; direct API setters and no detail allocation return in bulk
+=== node tests/js-dissectors.mjs
+PASS JS registration, bidirectional dispatch, repeated values, rejection, framing, atomic errors
+=== node tests/media-reassembly.mjs
+PASS actual PCAP decoding, column store, indexJs/indexUnified, TCP/UDP reconstruction, completion/source frames, duplicate/loss/conflict, full binary export, nested detail, reindex parity
+UDP framing [given, requested]: [[3,8],[40,78],[148,148]]
+[
+  {
+    "kind": "UDP Message",
+    "frame": 7,
+    "frames": [
+      1,
+      3,
+      4,
+      7
+    ],
+    "length": 148
+  },
+  {
+    "kind": "UDP Message",
+    "frame": 6,
+    "frames": [
+      2,
+      6
+    ],
+    "length": 140
+  },
+  {
+    "kind": "TCP PDU",
+    "frame": 17,
+    "frames": [
+      15,
+      16,
+      17
+    ],
+    "length": 148
+  },
+  {
+    "kind": "TCP PDU",
+    "frame": 17,
+    "frames": [
+      17
+    ],
+    "length": 140
+  }
+]
+=== node tests/message-rows.mjs js
+PASS js 19 physical rows + 4 message rows, distinct MEDIA columns, click handler + actual Protocol Fields records/hex markup, failure fallback, stale selection protection, toggling, sibling filter, exact PCAP reassembly and reindex; framing [[3,8],[40,78],[148,148]]
+[
+  {
+    "id": "msg_2",
+    "columns": [
+      "↳ M2",
+      "MEDIA",
+      "140",
+      "BMP 3x1 | SND 3 samples @ 8000 Hz · 2 frames"
+    ]
+  },
+  {
+    "id": "msg_1",
+    "columns": [
+      "↳ M1",
+      "MEDIA",
+      "148",
+      "BMP 2x2 | SND 5 samples @ 8000 Hz · 4 frames"
+    ]
+  },
+  {
+    "id": "msg_3",
+    "columns": [
+      "↳ M3",
+      "MEDIA",
+      "148",
+      "BMP 2x2 | SND 5 samples @ 8000 Hz · 3 frames"
+    ]
+  },
+  {
+    "id": "msg_4",
+    "columns": [
+      "↳ M4",
+      "MEDIA",
+      "140",
+      "BMP 3x1 | SND 3 samples @ 8000 Hz · 1 frame"
+    ]
+  }
+]
+=== node tests/message-rows.mjs lua
+PASS lua 19 physical rows + 4 message rows, distinct MEDIA columns, click handler + actual Protocol Fields records/hex markup, failure fallback, stale selection protection, toggling, sibling filter, exact PCAP reassembly and reindex; framing [[3,8],[40,78],[148,148]]
+[
+  {
+    "id": "msg_2",
+    "columns": [
+      "↳ M2",
+      "MEDIA",
+      "140",
+      "BMP 3x1 | SND 3 samples @ 8000 Hz · 2 frames"
+    ]
+  },
+  {
+    "id": "msg_1",
+    "columns": [
+      "↳ M1",
+      "MEDIA",
+      "148",
+      "BMP 2x2 | SND 5 samples @ 8000 Hz · 4 frames"
+    ]
+  },
+  {
+    "id": "msg_3",
+    "columns": [
+      "↳ M3",
+      "MEDIA",
+      "148",
+      "BMP 2x2 | SND 5 samples @ 8000 Hz · 3 frames"
+    ]
+  },
+  {
+    "id": "msg_4",
+    "columns": [
+      "↳ M4",
+      "MEDIA",
+      "140",
+      "BMP 3x1 | SND 3 samples @ 8000 Hz · 1 frame"
+    ]
+  }
+]
+=== node tests/message-rows.mjs converted
+PASS converted 19 physical rows + 4 message rows, distinct MEDIA columns, click handler + actual Protocol Fields records/hex markup, failure fallback, stale selection protection, toggling, sibling filter, exact PCAP reassembly and reindex; framing [[3,8],[40,78],[148,148]]
+[
+  {
+    "id": "msg_2",
+    "columns": [
+      "↳ M2",
+      "MEDIA",
+      "140",
+      "BMP 3x1 | SND 3 samples @ 8000 Hz · 2 frames"
+    ]
+  },
+  {
+    "id": "msg_1",
+    "columns": [
+      "↳ M1",
+      "MEDIA",
+      "148",
+      "BMP 2x2 | SND 5 samples @ 8000 Hz · 4 frames"
+    ]
+  },
+  {
+    "id": "msg_3",
+    "columns": [
+      "↳ M3",
+      "MEDIA",
+      "148",
+      "BMP 2x2 | SND 5 samples @ 8000 Hz · 3 frames"
+    ]
+  },
+  {
+    "id": "msg_4",
+    "columns": [
+      "↳ M4",
+      "MEDIA",
+      "140",
+      "BMP 3x1 | SND 3 samples @ 8000 Hz · 1 frame"
+    ]
+  }
+]
+=== node tests/lua-port-rc52.mjs
+PASS 0 conversion issues, exact emitted examples, 1188 framing returns, 44 fragment descriptors, 42 full field/tree/rejection comparisons, renamed DataViews, general helper returns, math and unsupported registration guards
+=== node tests/lua-port-rc54.mjs
+PASS 896 Lua/JS differential comparisons, Tvb aliases, relative ranges, local tree aliases, legitimate shadowing, classic returns, clear diagnostics
+=== node tests/lua-port-rc55.mjs
+PASS 1872 Lua/JS comparisons, screenshot loop shape, static/dynamic bounds, negative steps, block scopes and expression precedence
+PASS 7 UDP capture frames, exact checked-in migration and decoded field/tree values
+=== node tests/lua-port-rc56.mjs
+PASS 1080 Lua/JS comparisons, Tvb/Range bytes, both hex spellings, Proto properties, alias, bounds and case/separator semantics
+PASS exact generated example, protocol column and nine decoded fields
+PASS 4 actual UDP PCAP frames including rejection and exact Protocol Fields
+=== node tests/lua-print-rc57.mjs
+PASS print initialization, packet, helpers, nil/boolean/format/empty, rejected data, frame context, opt-in, limits, worker plan and original decoded fields
+PASS Wasmoon worker structured-detail bridge (fake engine): range validation and selected-only details
+PASS Wasmoon worker print bridge (fake engine): initialization, frame metadata, error and disabled state
+PASS real four-frame UDP example with exact Lua/JS print and Protocol Fields parity
+PASS native TCP prefix probe print output and desegment semantics
+PASS actual diagnostics handlers with DOM stubs: enable, re-decode selected frame, clear, disable
+=== node tests/protocol-filter-rc58.mjs
+PASS lua: real raw IPv4 PCAP with out-of-order IP reassembly, canonical and scoped fields, zero/false, protocol-only accepted result, rejected/incomplete/other port, autocomplete, named filters, columns, reindex and disabled reassembly; virtual row and cross-fragment byte highlighting, physical UDP tree without duplicated fields
+PASS js: real raw IPv4 PCAP with out-of-order IP reassembly, canonical and scoped fields, zero/false, protocol-only accepted result, rejected/incomplete/other port, autocomplete, named filters, columns, reindex and disabled reassembly; virtual row and cross-fragment byte highlighting, physical UDP tree without duplicated fields
+PASS converted: real raw IPv4 PCAP with out-of-order IP reassembly, canonical and scoped fields, zero/false, protocol-only accepted result, rejected/incomplete/other port, autocomplete, named filters, columns, reindex and disabled reassembly; virtual row and cross-fragment byte highlighting, physical UDP tree without duplicated fields
+PASS same-frame TCP sibling isolation, native protocol autocomplete, JS/Designer acceptance and failure semantics
+=== node tests/plugin-tabs-rc58.mjs
+PASS plugin settings: three independent tabs, no duplicated control IDs, expected control placement, click/focus/keyboard, scroll reset, busy-safe status, default General
+=== node tests/lua-debugger-rc59.mjs
+PASS Lua debugger: exact compiled result, actual raw-IP fixture, source files, scopes/shadowing, call depth, TVB offsets, nil/zero/false, breakpoint+step controls, bounded snapshots, early reject and error, selected payload routing and no index mutation
+PASS actual debugger modal controller with DOM adapters: open, route, breakpoints, Continue, Step back, Restart, clear, end, close and disabled unsupported engine
+=== node tests/protocol-catalog-rc60.mjs
+PASS ctelemetry: real compiled activation, PDU values, Settings save/export/import, cold start and workspace restore validation
+PASS cTelemetry: real compiled activation, PDU values, Settings save/export/import, cold start and workspace restore validation
+PASS tree-only accepted/rejected protocol with no fields; legacy catalog and namespaced fields; strict reserved/invalid bare field validation
+=== node tests/lua-memory-watch-rc61.mjs
+PASS memory snapshots: exact selected payload, large paged buffer, range/ByteArray aliases, separate auxiliary memory, shadowing, loop offsets, copy/bounds/limits, actual IP datagram and 4 UDP/TCP messages
+PASS memory dialog controller: default buffer, navigation, offset inputs and invalid bounds, clickable variables, 6-byte highlight, clicked byte, step back/scope, auxiliary watch and close
+=== node tests/lua-stack-rc62.mjs
+PASS RC62 named callbacks, helper module, caller variable snapshots and memory, recursive calls, unwind, trace bound and identical decoder output
+=== node tests/native-desegment.mjs
+PASS native Wireshark TCP Lua-to-JS, 288 prefix/request/root comparisons, positive missing-byte counts, one-more-segment, nonzero offsets, actual message boundaries, gap and incomplete handling, unsupported FIN request
+=== node tests/plugin-diagnostics-rc48.mjs
+PASS intentional TDZ: registration / packet / detail / PDU, exact source lines; 8 real PCAP worker frames, exported diagnostics counters, healthy recovery, valid Lua groups shadowing
+{
+  "registration": "ReferenceError: Cannot access 'groups' before initialization [JS registration · init-failure.js:2:16]",
+  "packet": {
+    "frame": 1,
+    "error": "ReferenceError: Cannot access 'groups' before initialization [packet decode · runtime-failure.js:4:20]"
+  },
+  "matched": 8,
+  "decoded": 1,
+  "errors": 7
+}
+PASS cold-start regression: original order reproduces coGroups TDZ; fixed order completes actual empty-capture indexUnified/reset chain
+=== node tests/js-worker.mjs
+PASS 12000 mixed frames / 7273 worker calls: fast + standard/VLAN, fragments, source/destination precedence, metadata, repeated fields, rejection, atomic errors, multi-batch merge
+=== node tests/dissector-profile.mjs
+PASS profile disabled, outcomes, stages, worker batch deltas, merge, no double count
+=== node tests/lua-port.mjs
+PASS 2565 Lua-to-JS field comparison and incomplete-draft checks
+=== node tests/lua-port-rc40.mjs
+PASS compat-generated 550 cases 4 expected errors 0 presentation notes
+PASS compat-gmatch 550 cases 0 expected errors 0 presentation notes
+PASS compat-simple 550 cases 0 expected errors 0 presentation notes
+PASS diagnostics-9999 550 cases 2 expected errors 0 presentation notes
+PASS enum-mapping 550 cases 0 expected errors 0 presentation notes
+PASS field-array 550 cases 0 expected errors 0 presentation notes
+PASS field-ipairs 550 cases 0 expected errors 0 presentation notes
+PASS field-pairs 550 cases 0 expected errors 0 presentation notes
+PASS field-table 550 cases 0 expected errors 0 presentation notes
+PASS field-while-repeat 550 cases 0 expected errors 0 presentation notes
+PASS samples-loop 550 cases 0 expected errors 0 presentation notes
+PASS helper 550 cases 0 expected errors 0 presentation notes
+PASS 6600 Lua/JS cases; 6 expected errors
+=== node tests/lua-port-rc41.mjs
+PASS 2048 Lua/JS comparisons, TCP framing guard, raw function diagnostic, static multiassignment and forward declaration
+=== node tests/lua-port-rc42.mjs
+PASS canonical TCP framing, fixed/LE variants, bidirectional routes, incomplete segment guard, four unsupported framing patterns rejected
+=== node tests/lua-port-rc43.mjs
+PASS 3072 modular, standalone, and module-derived field comparisons (TCP/UDP, both directions, short packets), missing/cyclic modules rejected
+=== node tests/lua-port-rc45.mjs
+PASS 42 Lua/JS cases; 1020 tree nodes; 67 fields, exact column and range comparison
+=== node tests/lua-port-wide.mjs
+PASS 14 Lua/JS wide-value cases, exact trees, filters and 7 worker packets
+=== node tests/lua-port-rc46.mjs
+PASS 208 Lua/JS packet comparisons, 3292 tree nodes, 18 golden string results, 8 PCAP worker frames, 3 display filters, 3 unsupported guards and 2 runtime errors
+=== node tests/lua-port-rc47.mjs
+PASS 2440 differential string cases, native code shape, static prepared matcher and dynamic fallback
+=== node tests/lua-port-rc49.mjs
+PASS 104 execution comparisons for named and conflicting DataView parameters (bulk/detail, nonzero offsets), PDU callback binding
+=== node tests/bulk-udp.mjs
+PASS 30,000 mixed UDP/fragment/native-port rows, dictionary remapping and unaligned bulk append
+=== node tests/rc39-anomaly.mjs
+PASS empty/reset columns, appended diagnostics, TCP RTT, TRDP cycle/burst/tail, transaction timeout; exact optimized/unoptimized results
+=== node tests/decode-as.mjs
+PASS Decode As alternate ports, original header ports, directional Modbus, reassembly, explicit Data, rule ordering, validation and bulk parity
+PASS RC25 63 independent source/destination/both matches across 21 protocol/transport combinations, conflicting standard ports, diagnostics and column parity
+PASS RC31 forced UDP 9999: valid PRI, missing/invalid PRI, binary rejection, empty payload, strict default and column parity (21 cases)
+PASS RC31 RFC5424 structured data: 8 cases, multiple elements, repeated params, escapes, NIL, absent MSG, BOM, warnings, filter and column parity
+=== node tests/s7comm.mjs
+PASS 2,000 deterministic mutated S7/COTP inputs without decoder exceptions
+PASS S7 TPKT/COTP, split TCP, coalesced PDUs, COTP TSDU, indexed addresses/values, transactions, error/timeout/orphan, filters, Decode As, column parity and truncations
+=== node tests/s7-app.mjs
+PASS actual app indexUnified, physical and virtual grid rows, COTP reconstruction, canonical field, selection and exact highlighted S7 value range
+=== node tests/tls65.mjs
+PASS real OpenSSL TLS 1.2/1.3 MemoryBIO traces, SNI/ALPN/suites/versions, DER subject/SAN, hello correlation, authenticated TLS1.2/1.3 application data and close_notify, corrupt/wrong-key rejection, column parity and truncations
+=== node tests/tls65-app.mjs
+PASS actual app indexUnified/indexTransactions, TLS virtual rows, SNI byte highlighting, authenticated HTTP plaintext and key-clear reindex
+=== node tests/tls65-aes128.mjs
+PASS independent AES-128-GCM TLS 1.2/1.3 producer and 2,000 malformed handshake inputs

@@ -1,0 +1,1 @@
+Not run: Chromium executable is unavailable in this execution environment (/usr/lib/chromium/chromium). Browser UI and interaction remain unverified.

@@ -1,0 +1,31 @@
+{
+  "source": "examples/topology-demo.pcap",
+  "kind": "production SVG graph export, minimal DOM adapter; not a screenshot",
+  "aliases": {
+    "ip|10.77.0.10": "PLC-A",
+    "ip|10.77.0.11": "PLC-B",
+    "ip|10.77.0.20": "Remote I/O",
+    "ip|10.77.0.30": "HMI",
+    "ip|10.77.0.40": "Historian",
+    "ip|10.77.0.50": "Syslog",
+    "ip|10.77.0.60": "Time server",
+    "ip|10.77.0.70": "Engineering",
+    "ip|239.77.0.1": "Process data"
+  },
+  "figures": [
+    {
+      "figure": "network-topology",
+      "packets": 440,
+      "nodes": 9,
+      "directedLinks": 11,
+      "note": "Showing 9 / 9 endpoints and 11 / 11 directed links. Arrow labels show packet counts. Graph is limited to the highest-volume endpoints and 120 links; tables retain all entries."
+    },
+    {
+      "figure": "network-topology-trdp",
+      "packets": 416,
+      "nodes": 7,
+      "directedLinks": 7,
+      "note": "Showing 7 / 7 endpoints and 7 / 7 directed links. Arrow labels show packet counts. Graph is limited to the highest-volume endpoints and 120 links; tables retain all entries."
+    }
+  ]
+}

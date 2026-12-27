@@ -1,0 +1,101 @@
+{
+  "n": 380000,
+  "bytes": 199880024,
+  "load": {
+    "packets": 380000,
+    "excluded": 0,
+    "bytes": 199880024,
+    "parallel": {
+      "workers": 2,
+      "batches": 119,
+      "workerCpuMs": 1767.7000000029802,
+      "jsPackets": 0,
+      "fallbacks": 0,
+      "warning": ""
+    },
+    "previews": 0,
+    "storage": {
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "cacheIndexBytes": 0,
+      "fingerprintMs": 0,
+      "cacheWarning": "",
+      "mode": "file-backed",
+      "readers": [
+        {
+          "name": "bench.pcap",
+          "fileBytes": 199880024,
+          "readBytes": 199891754,
+          "reads": 47,
+          "cacheHits": 380073,
+          "cacheBytes": 15330648,
+          "peakCacheBytes": 16777216
+        }
+      ]
+    },
+    "decodeAndReadMs": 2898.300000000745,
+    "pluginMs": 1091.9000000003725,
+    "ipAnalysisMs": 0.09999999962747097,
+    "jsAnalysisMs": 0.09999999962747097,
+    "analysisSettings": {
+      "enabled": true,
+      "ip": true,
+      "application": true,
+      "someip": true,
+      "tcp": true,
+      "transactions": true,
+      "trdp": true,
+      "anomaly": true,
+      "correlation": true,
+      "syslog": false,
+      "checksums": false
+    },
+    "totalMs": 4282.300000000745
+  },
+  "reindex": [
+    {
+      "workers": 1,
+      "ms": 1025.699999999255,
+      "stats": {
+        "workers": 0,
+        "batches": 0,
+        "packets": 0,
+        "errors": 0,
+        "ms": 0
+      }
+    },
+    {
+      "workers": 2,
+      "ms": 588,
+      "stats": {
+        "workers": 2,
+        "batches": 24,
+        "packets": 380000,
+        "errors": 0,
+        "ms": 543
+      }
+    },
+    {
+      "workers": 2,
+      "ms": 919.1999999992549,
+      "stats": {
+        "workers": 2,
+        "batches": 24,
+        "packets": 380000,
+        "errors": 0,
+        "ms": 867.5
+      }
+    },
+    {
+      "workers": 1,
+      "ms": 739.8000000007451,
+      "stats": {
+        "workers": 0,
+        "batches": 0,
+        "packets": 0,
+        "errors": 0,
+        "ms": 0
+      }
+    }
+  ]
+}

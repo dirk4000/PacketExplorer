@@ -1,0 +1,4 @@
+External RC104 Windows Chromium report 2026-12-21: 19 PASS, 2 FAIL, no timeouts, 4 setup stages passed.
+localhost real W2UI test: draft 'tcp.stream == ' after setting reference was not preserved.
+detail UI: direct detailGrid.copy() invoked without W2UI keyboard event (undefined keyCode); Ctrl+C assertion not reached.
+100000 synthetic packets: 555.7 ms load, 18.85 ms warm filter; real W2UI 30.3–45.1 ms Apply.

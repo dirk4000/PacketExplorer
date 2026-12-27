@@ -1,0 +1,13 @@
+__pycache__/
+.venv/
+node_modules/
+*.log
+.DS_Store
+.chromium-venv/
+.pytest_cache/
+reports/
+upstream-w2ui/
+screenshots/
+site/
+qualification-*/
+PacketExplorer-offline.html

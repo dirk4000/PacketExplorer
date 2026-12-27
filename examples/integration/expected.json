@@ -1,0 +1,99 @@
+[
+  {
+    "txid": 1001,
+    "kind": 1,
+    "frames": [
+      4,
+      5,
+      6
+    ],
+    "length": 42,
+    "chunk.type": [
+      1,
+      2,
+      1,
+      99
+    ],
+    "chunk.index": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "sample.sensor": [
+      7,
+      8,
+      9
+    ],
+    "sample.raw": [
+      40,
+      -12,
+      100
+    ],
+    "sample.value": [
+      10,
+      -3,
+      25
+    ],
+    "chunk.label": "Motor-A",
+    "valid": true,
+    "pdu_hex": "00280101000003e900040100070207280008f4ff0200074d6f746f722d41010004010964006300020102"
+  },
+  {
+    "txid": 1002,
+    "kind": 1,
+    "frames": [
+      6
+    ],
+    "length": 26,
+    "sample.raw": 8,
+    "sample.value": 2,
+    "chunk.label": "Pump-B",
+    "valid": true,
+    "pdu_hex": "00180101000003ea000202000650756d702d4201000401030800"
+  },
+  {
+    "txid": 1001,
+    "kind": 2,
+    "frames": [
+      8,
+      9
+    ],
+    "length": 25,
+    "sample.raw": [
+      44,
+      -16
+    ],
+    "sample.value": [
+      11,
+      -4
+    ],
+    "chunk.label": "OK",
+    "valid": true,
+    "pdu_hex": "00170102000003e900020200024f4b01000702072c0008f0ff"
+  },
+  {
+    "txid": 1003,
+    "kind": 1,
+    "frames": [
+      10
+    ],
+    "length": 17,
+    "malformed": "Invalid sample count",
+    "pdu_hex": "000f0101000003eb000101000402010000"
+  },
+  {
+    "txid": 1004,
+    "kind": 1,
+    "frames": [
+      14,
+      15
+    ],
+    "length": 24,
+    "sample.raw": 400,
+    "sample.value": 100,
+    "chunk.label": "Wrap",
+    "valid": true,
+    "pdu_hex": "00160101000003ec00020100040104900102000457726170"
+  }
+]

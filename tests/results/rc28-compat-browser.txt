@@ -1,0 +1,2 @@
+PASS original Wiki Trivial Protocol via browser plugin import and packet details
+PASS browser: normal Lua import/activation, bidirectional UDP, numeric filter, tree text and byte highlight, no Wasmoon/page errors (W2UI testdouble)

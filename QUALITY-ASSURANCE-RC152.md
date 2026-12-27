@@ -1,0 +1,11 @@
+# RC152 — Follow-up to RC151 Windows reports
+
+All three uploaded reports matched RC151 HTML and suite hashes. Targeted mobile and quick suite independently failed the same mobile assertion: line 227, no Packets fact after tapping the first edge count and opening details. The quick suite passed 35/37. The pinch and pan, prior dialog shells and byte-marking assertions had already passed. The other failure was RC113's requirement that a rebuilt selected message must have a different numeric ID; reported before/after were both ID 6, completion frame 7, request 3.
+
+Topology now provides an explicit rectangular hit target for every count and selects directly on a single touch/pen release rather than relying solely on SVG click delivery. Synthetic click is suppressed after selection/gestures. Pan, pinch and cancellation must not select; desktop mouse and keyboard paths remain. The actual cause of the original tap miss cannot be confirmed without a native browser reproduction here; the fix addresses hit testing and touch event delivery, the two relevant failure modes. The new browser test checks the actual screen-coordinate tap, exact edge key and packets, filter enabled, and actual Packets fact before considering it successful.
+
+RC113's current local production test already verifies completion-order IDs and selection rebind. The browser test is aligned with this invariant: a late PDU completes after the previously selected message, so its ID must remain the same for this fixture. It must still be a new current-snapshot object, with identical frame, request, contributor frames and message bytes; assert exact request ordering and conflict invalidation. No decoder or reassembly change.
+
+Targeted local checks passed. Native Chromium retest is pending; do not approve based on source/test changes alone. The six RC151 external reference captures passed (123 frames, 1,206 matched comparisons, 75 documented adjudications, zero unresolved differences). RC151 timed live 45-s soak passed 22,500 frames, 11,250 filter matches, exact bytes and zero faults. Retain these as prior-build evidence only.
+
+Run Run-Chromium-Retest.cmd (both failed tests) before full release qualification on RC152.

@@ -1,0 +1,15 @@
+=== websocket-source
+PCAP: snapshot 5, final 17, byte-exact download
+PCAPNG: 17 packets, mixed endian sections, 2 trailing bytes excluded
+Text rejected; buffer limit enforced
+Manual stop: two complete packets loaded
+One-byte messages and cross-buffer headers passed; no page errors
+=== websocket-append
+PCAP live: 5 + 12 packets, no time dialog, display filter retained, byte-exact save
+PCAPNG live: 5 + 6 + 6 packets, two endian sections, IDB 1 with nanosecond timestamps, incomplete tail excluded
+Normal file Time Explorer preserved; zero page errors
+=== websocket-continuous
+TRDP [{'comid': 1001, 'ids': [8, 23], 'cycles': {'n': 1, 'min': 15.000104904174805, 'mean': 15.000104904174805, 'p50': 15.000104904174805, 'p95': 15.000104904174805, 'p99': 15.000104904174805, 'max': 15.000104904174805}}]
+Single capture, continuous frames, IPv4/IPv6 completed across chunks, HTTP/WebSocket rebuilt, TRDP cycle, pause/resume, open timeline and byte-exact raw data passed
+=== websocket-live-views
+Open signal and dashboard redraw, final flush while paused, live workspace byte-exact and reference/comment restored

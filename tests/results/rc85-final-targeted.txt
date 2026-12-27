@@ -1,0 +1,21 @@
+PASS IR and JS expert event capture, worker, rejection/error, meta/tree, stage guard, combined filters, exact group filter, CSV, bounds, removal
+PASS production Lua indexer + real ten-frame telemetry PCAP, exactly frame 8 has expert warning
+PASS real Wasmoon/Lua 5.4 WASM, embedded assets SHA-256, runtime self-test, blocked JavaScript diagnosis, retry, real telemetry PCAP (10 frames), byte offsets and malformed short packet, worker cleanup
+PASS actual Lua engine dropdown/reload: no-plugin probe, plugin activation gating, error cleanup and explicit return to IR (DOM/controller adapter)
+PASS real Wasmoon debug.sethook, exact plugin source lines, locals, upvalues, call stack, decode result
+PASS production isolated replay controller, actual Wasmoon and JavaScript worker adapters, returned memory and cleanup
+PASS real Wasmoon trace cap preserves normal decode result
+PASS real Wasmoon legacy ProtoField.bytes, ProtoField.new(ftypes.BYTES), display bases, ByteArray and byte ranges
+PASS actual Wasmoon Field.new/FieldInfo, multi-return native header values, generated range behavior, packet context isolation, IPv6/CHAR and framenum
+PASS actual Wasmoon local project: folder/init.lua and slash module paths, nested dependency, cached object identity and nil export, unused module, 10-frame PCAP parity, module source/call stack, missing/duplicate/cyclic/reserved/path/false/late-load errors
+PASS actual Wasmoon NSTime exact epoch, negative nanosecond arithmetic, mutation, comparison, endian, generated field, and malformed timestamp
+PASS actual Wasmoon Address constructors, pinfo network/data-link, native FieldInfo, byte order, exact byte ranges, Watch, missing link
+PASS actual Wasmoon UInt64/Int64 exact arithmetic, signed and unsigned wrap, shifts, powers, masked ProtoFields, binary codec and Watch
+PASS actual Wasmoon 290 deterministic signed/unsigned arithmetic vectors, division-by-zero
+PASS actual Wasmoon packet comments, expert group/severity, stage guard and rejected packet rollback
+Native layout [{"protocol":"psdemo","engine":"Native fixed layout","layout":[{"op":"length-guard","minLength":8},{"op":"expert","name":"psdemo.short","conditional":true},{"op":"field","name":"psdemo.kind","type":"uint8","offset":0,"length":1,"littleEndian":false,"mask":null,"conditional":false},{"op":"field","name":"psdemo.flags","type":"uint8","offset":1,"length":1,"littleEndian":false,"mask":null,"conditional":false},{"op":"field","name":"psdemo.ready","type":"bool","offset":1,"length":1,"littleEndian":false,"mask":1,"conditional":false},{"op":"field","name":"psdemo.seq","type":"uint16","offset":2,"length":2,"littleEndian":false,"mask":null,"conditional":false},{"op":"field","name":"psdemo.value","type":"float","offset":4,"length":4,"littleEndian":true,"mask":null,"conditional":false}]}]
+PASS native differential cases: 6895 (each compared with generic and optimized IR)
+{"n":100000,"rounds":5,"times":{"generic":[901.4586099999999,905.7722219999996,906.5467420000004,922.2470659999999,895.739587],"optimized":[663.8386110000001,662.7193079999997,628.6938719999998,639.5797869999997,840.0053349999998],"native":[138.84560599999986,167.24245100000007,131.9224519999998,133.1174460000002,216.97248000000036]},"medians":{"generic":905.7722219999996,"optimized":662.7193079999997,"native":138.84560599999986}}
+PASS IR and JS expert event capture, worker, rejection/error, meta/tree, stage guard, combined filters, exact group filter, CSV, bounds, removal
+PASS production Lua indexer + real ten-frame telemetry PCAP, exactly frame 8 has expert warning
+PASS production JS physical indexer and plugin deactivation preserve Lua findings

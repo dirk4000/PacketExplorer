@@ -1,0 +1,7 @@
+PASS lua: real raw IPv4 PCAP with out-of-order IP reassembly, canonical and scoped fields, zero/false, protocol-only accepted result, rejected/incomplete/other port, autocomplete, named filters, columns, reindex and disabled reassembly; virtual row and cross-fragment byte highlighting, physical UDP tree without duplicated fields
+PASS js: real raw IPv4 PCAP with out-of-order IP reassembly, canonical and scoped fields, zero/false, protocol-only accepted result, rejected/incomplete/other port, autocomplete, named filters, columns, reindex and disabled reassembly; virtual row and cross-fragment byte highlighting, physical UDP tree without duplicated fields
+PASS converted: real raw IPv4 PCAP with out-of-order IP reassembly, canonical and scoped fields, zero/false, protocol-only accepted result, rejected/incomplete/other port, autocomplete, named filters, columns, reindex and disabled reassembly; virtual row and cross-fragment byte highlighting, physical UDP tree without duplicated fields
+PASS same-frame TCP sibling isolation, native protocol autocomplete, JS/Designer acceptance and failure semantics
+PASS plugin settings: three independent tabs, no duplicated control IDs, expected control placement, click/focus/keyboard, scroll reset, busy-safe status, default General
+PASS legacy Lua shim: registered name, accepted zero/false, tree-only acceptance and return-0 rejection
+PASS legacy structured detail: nested tree, original Tvb offset through sub-Tvb, generated/hidden, rejection and details-only callbacks

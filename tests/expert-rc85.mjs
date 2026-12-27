@@ -1,0 +1,41 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
+const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+for(const id of ['core','luaIR','jsDissectorCore'])vm.runInThisContext(html.match(new RegExp('<script id="'+id+'">([\\s\\S]*?)</script>'))[1]);
+const lua=fs.readFileSync(new URL('../examples/plugins/packet-comments.lua',import.meta.url),'utf8');
+const js=fs.readFileSync(new URL('../examples/js/packet-comments.js',import.meta.url),'utf8');
+const bytes=Uint8Array.of(0,0),m={id:1,proto:'udp',sp:12345,dp:32000,bytes,stage:'packet'};
+const compile=code=>psLuaCompile([{name:'comments.lua',code}]);const ir=compile(lua);const r=ir.decode(m);assert.equal(r.error,undefined);
+assert.deepEqual(r.experts,[{protocol:'commentdemo',key:'commentdemo.short',message:'Expected at least 8 bytes',group:'MALFORMED',severity:'WARN'}]);
+assert.equal(ir.decode({...m,stage:'pdu'}).experts,undefined);
+const reject=compile(lua.replace("pinfo:add_packet_comment('Malformed telemetry')\n  return","pinfo:add_packet_comment('Malformed telemetry')\n  return 0"));assert.equal(reject.decode(m).experts,undefined);
+const err=compile(lua.replace("pinfo:add_packet_comment('Malformed telemetry')","buf(99,1):uint()"));assert.equal(err.decode(m).experts,undefined);
+const entries=[{name:'comments.js',code:js}],project=psJsProject(entries);assert.equal(project.issues.size,0);
+const run=(p,stage='packet',detail=false)=>{const o={};p.active.get('commentdemo').run(new DataView(bytes.buffer),m,stage,(k,v)=>o[k]=v,detail);return o};
+const jsRaw=run(project)['expert.plugin.raw.js'];assert.equal(JSON.parse(jsRaw)[0].severity,'WARN');assert.equal(run(project,'pdu',true)['expert.plugin.raw.js'],undefined);
+const metadata=psJsProject([{name:'meta.js',code:js.replace("tree?.addExpertInfo('Expected at least 8 bytes', 'MALFORMED', 'WARN');","meta.addExpertInfo('Quoted \\\"message\\\"', 'SECURITY', 'ERROR');")}]);assert.equal(JSON.parse(run(metadata)['expert.plugin.raw.js'])[0].severity,'ERROR');
+const aborted=psJsProject([{name:'bad.js',code:js.replace("meta.addPacketComment('Malformed telemetry');\n      return;","meta.addPacketComment('Malformed telemetry');\n      return false;")}]);assert.equal(run(aborted)['expert.plugin.raw.js'],undefined);
+const store=newPacketStores().fields,worker=psJsWorkerDecoder(psJsWorkerPlan(project,entries),bytes.buffer);
+worker.decode(store,0,{frame:1,ts:1700000000},12345,32000,'10.0.0.1','10.0.0.2',0,2);const f=store.ref(0);assert.equal(f['expert.plugin.raw.js'],jsRaw);psRefreshExpert(f);psSetLuaExpert(f,r.experts);assert.deepEqual(f['expert.plugin.engine'],['Lua','JavaScript']);assert(compileFilter('expert.plugin.severity == "WARN"',new Set(Object.keys(BASE_FIELDS)))(f));assert(compileFilter('expert.plugin.group == "MALFORMED"',new Set(Object.keys(BASE_FIELDS)))(f));
+const module=html.slice(html.indexOf('<script type="module">'));const a=module.indexOf('const rc85Severity='),b=module.indexOf('function rc85ExpertFiltered',a);vm.runInThisContext(module.slice(a,b));
+const capture='test.pcap',p={file:0,id:1,f},g=new Map();for(const engine of ['lua','js'])for(const x of psExpertRead(f,engine)){const e={...x,engine:engine==='lua'?'Lua':'JavaScript'};const row=rc85PluginGroup(e,p,capture);assert(compileFilter(row.expr,new Set(Object.keys(BASE_FIELDS)))(f));rc85ExpertAccumulate(g,row,p);rc85ExpertAccumulate(g,row,{...p,id:8});}
+assert.equal(g.size,2);assert.deepEqual([...g.values()].map(x=>x.frames),[[1,8],[1,8]]);
+assert(rc85ExpertCsv([...g.values()],true).includes('"8"'));assert(rc85ExpertCsv([{...g.values().next().value,label:'=SUM(1,2)'}]).includes("'=SUM"));
+psSetLuaExpert(f,null);assert.deepEqual(f['expert.plugin.engine'],['JavaScript']);store.columns.get('expert.plugin.raw.js').reset();psRefreshExpert(f);assert.equal(f['expert.plugin'],undefined);
+const bounded=[];for(let i=0;i<99;i++)psExpertAdd(bounded,'test','test.a','x'.repeat(600)+i,'DEBUG','NOTE');assert.equal(bounded.length,1);assert.equal(bounded[0].message.length,512);for(let i=0;i<32;i++)psExpertAdd(bounded,'test','test.a','msg'+i,'DEBUG','CHAT');assert.equal(bounded.length,16);
+console.log('PASS IR and JS expert event capture, worker, rejection/error, meta/tree, stage guard, combined filters, exact group filter, CSV, bounds, removal');
+// Exercise production physical Lua indexer with actual telemetry PCAP.
+const cap=fs.readFileSync(new URL('../examples/plugins/telemetry.pcap',import.meta.url));
+const physical=[],payloads=[];
+for(let at=24;at<cap.length;){const n=cap.readUInt32LE(at+8),raw=cap.buffer.slice(cap.byteOffset+at+16,cap.byteOffset+at+16+n),p=decode(raw,{off:0,cap:n,len:n,link:1,ts:123,frame:physical.length+1},false);physical.push({...p,id:physical.length+1,file:physical.length,off:0,ts:123});payloads.push(raw);at+=16+n}
+const start=module.indexOf('async function indexLua(');
+const cx={luaIR:ir,worker:null,packets:physical,captures:payloads,virtualDirty:false,luaFields:new Map(Object.entries(ir.fields)),luaPorts:ir.ports,luaCompileIssues:new Map(),TRDP_LUA_COMPAT:new Set(),fieldHas,fieldSet,psSetLuaExpert,psSetPluginComment,performance,invalidatePluginDebug(){},rawBytes:async(buf,off,len)=>new Uint8Array(buf,off,len),irDecodeBatch:async list=>list.map(x=>ir.decode(x)),fmt:String,$:()=>({}),showLuaDiagnostics:s=>assert(!s,s),selected:null};
+vm.runInNewContext(module.slice(start,module.indexOf('\n',start)),cx);
+await cx.indexLua();assert.deepEqual(physical[7].f['expert.plugin.severity'],['WARN']);assert.equal(physical.filter(p=>p.f['expert.plugin']).length,1);
+console.log('PASS production Lua indexer + real ten-frame telemetry PCAP, exactly frame 8 has expert warning');
+const jsStart=module.indexOf('async function activateJs()'),jsEnd=module.indexOf('function savePlugins()',jsStart);
+const jsStore=newPacketStores();const jp=physical.map((p,i)=>({...p,f:jsStore.fields.row(i,fieldSnapshot(p.f))}));
+const jc={psRuntimeAllowed:()=>true,jsProject:project,jsIndexed:new Set(),packets:jp,packetStores:jsStore,plugins:[],dissectorProfile:{enabled:false},pluginPrintLog:null,config:{knownLua:{}},captures:payloads.map(buf=>({buf})),virtualDirty:false,performance,psJsProject,psJsRoute,psPluginErrorText,fieldSet,psRefreshPluginComment,psRefreshExpert,ipFragmentMeta,invalidatePostings(){},invalidatePluginDebug(){},reindexJsWorkers:async()=>false,tick:async()=>{}};
+vm.runInNewContext(module.slice(jsStart,jsEnd),jc);await jc.indexJs();
+assert.deepEqual(jp[7].f['expert.plugin.engine'],['Lua','JavaScript']);assert.equal(jp.filter(p=>p.f['expert.plugin']).length,1);
+await jc.activateJs();assert.deepEqual(jp[7].f['expert.plugin.engine'],['Lua']);assert.equal(jp[7].f['expert.plugin.raw.js'],undefined);
+console.log('PASS production JS physical indexer and plugin deactivation preserve Lua findings');

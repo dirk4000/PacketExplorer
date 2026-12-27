@@ -1,0 +1,148 @@
+[
+  {
+    "profile": {
+      "format": "packetscope.dissector-performance",
+      "version": 1,
+      "enabled": false,
+      "scope": "Actual calls since reset; repeated decoding is counted; worker elapsed times summed; Wasmoon RPC aggregate; no file IO or framing",
+      "rows": []
+    },
+    "case": "profile_off",
+    "n": 380000,
+    "bytes": 199880024,
+    "load": {
+      "packets": 380000,
+      "excluded": 0,
+      "bytes": 199880024,
+      "parallel": {
+        "workers": 2,
+        "batches": 119,
+        "workerCpuMs": 1623.8000000026077,
+        "jsPackets": 380000,
+        "fallbacks": 0,
+        "warning": ""
+      },
+      "previews": 0,
+      "storage": {
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheIndexBytes": 0,
+        "fingerprintMs": 0,
+        "cacheWarning": "",
+        "mode": "file-backed",
+        "readers": [
+          {
+            "name": "bench.pcap",
+            "fileBytes": 199880024,
+            "readBytes": 199891754,
+            "reads": 47,
+            "cacheHits": 380073,
+            "cacheBytes": 15330648,
+            "peakCacheBytes": 16777216
+          }
+        ]
+      },
+      "decodeAndReadMs": 2116.199999999255,
+      "pluginMs": 1089.2000000011176,
+      "ipAnalysisMs": 0.30000000074505806,
+      "jsAnalysisMs": 46.90000000037253,
+      "analysisSettings": {
+        "enabled": true,
+        "ip": true,
+        "application": true,
+        "someip": true,
+        "tcp": true,
+        "transactions": true,
+        "trdp": true,
+        "anomaly": true,
+        "correlation": true,
+        "syslog": false,
+        "checksums": false
+      },
+      "totalMs": 3484
+    },
+    "luaStatus": null,
+    "engine": "js"
+  },
+  {
+    "profile": {
+      "format": "packetscope.dissector-performance",
+      "version": 1,
+      "enabled": true,
+      "scope": "Actual calls since reset; repeated decoding is counted; worker elapsed times summed; Wasmoon RPC aggregate; no file IO or framing",
+      "rows": [
+        {
+          "engine": "JavaScript / Worker",
+          "file": "worker.js",
+          "protocol": "bench",
+          "stage": "packet",
+          "calls": 380000,
+          "decoded": 380000,
+          "noFields": 0,
+          "rejected": 0,
+          "errors": 0,
+          "budgetErrors": 0,
+          "totalMs": 353.39999999292195,
+          "maxMs": 7.099999999627471,
+          "avgUs": 0.9299999999813735
+        }
+      ]
+    },
+    "case": "profile_on",
+    "n": 380000,
+    "bytes": 199880024,
+    "load": {
+      "packets": 380000,
+      "excluded": 0,
+      "bytes": 199880024,
+      "parallel": {
+        "workers": 2,
+        "batches": 119,
+        "workerCpuMs": 2081.8999999947846,
+        "jsPackets": 380000,
+        "fallbacks": 0,
+        "warning": ""
+      },
+      "previews": 0,
+      "storage": {
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheIndexBytes": 0,
+        "fingerprintMs": 0,
+        "cacheWarning": "",
+        "mode": "file-backed",
+        "readers": [
+          {
+            "name": "bench.pcap",
+            "fileBytes": 199880024,
+            "readBytes": 199891754,
+            "reads": 47,
+            "cacheHits": 380073,
+            "cacheBytes": 15330648,
+            "peakCacheBytes": 16777216
+          }
+        ]
+      },
+      "decodeAndReadMs": 2736.199999999255,
+      "pluginMs": 1077.5999999996275,
+      "ipAnalysisMs": 0.19999999925494194,
+      "jsAnalysisMs": 44.59999999962747,
+      "analysisSettings": {
+        "enabled": true,
+        "ip": true,
+        "application": true,
+        "someip": true,
+        "tcp": true,
+        "transactions": true,
+        "trdp": true,
+        "anomaly": true,
+        "correlation": true,
+        "syslog": false,
+        "checksums": false
+      },
+      "totalMs": 4121.299999998882
+    },
+    "luaStatus": null,
+    "engine": "js"
+  }
+]

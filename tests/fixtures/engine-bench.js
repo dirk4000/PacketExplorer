@@ -1,0 +1,1 @@
+register({id:'bench',transport:'udp',ports:[32074],fields:["sequence","speed","flags","counter"],decode(v,e){if(v.byteLength<12)return false;e(0,v.getUint32(0));e(1,v.getInt16(4));e(2,v.getUint16(6));e(3,v.getInt32(8));}})

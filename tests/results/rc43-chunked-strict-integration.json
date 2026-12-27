@@ -1,0 +1,421 @@
+{
+  "frames": 15,
+  "pdus": 5,
+  "registeredFields": 17,
+  "lua": [
+    {
+      "frame": 6,
+      "frames": [
+        4,
+        5,
+        6
+      ],
+      "length": 42,
+      "fields": {
+        "length": 40,
+        "version": 1,
+        "kind": 1,
+        "kind.label": "Request",
+        "txid": 1001,
+        "chunk.count": 4,
+        "chunk.index": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "chunk.type": [
+          1,
+          2,
+          1,
+          99
+        ],
+        "chunk.type.label": [
+          "Samples",
+          "Label",
+          "Samples",
+          "Unknown"
+        ],
+        "chunk.length": [
+          7,
+          7,
+          4,
+          2
+        ],
+        "sample.count": [
+          2,
+          1
+        ],
+        "sample.sensor": [
+          7,
+          8,
+          9
+        ],
+        "sample.raw": [
+          40,
+          -12,
+          100
+        ],
+        "sample.value": [
+          10,
+          -3,
+          25
+        ],
+        "chunk.label": "Motor-A",
+        "valid": true
+      }
+    },
+    {
+      "frame": 6,
+      "frames": [
+        6
+      ],
+      "length": 26,
+      "fields": {
+        "length": 24,
+        "version": 1,
+        "kind": 1,
+        "kind.label": "Request",
+        "txid": 1002,
+        "chunk.count": 2,
+        "chunk.index": [
+          0,
+          1
+        ],
+        "chunk.type": [
+          2,
+          1
+        ],
+        "chunk.type.label": [
+          "Label",
+          "Samples"
+        ],
+        "chunk.length": [
+          6,
+          4
+        ],
+        "chunk.label": "Pump-B",
+        "sample.count": 1,
+        "sample.sensor": 3,
+        "sample.raw": 8,
+        "sample.value": 2,
+        "valid": true
+      }
+    },
+    {
+      "frame": 10,
+      "frames": [
+        10
+      ],
+      "length": 17,
+      "fields": {
+        "length": 15,
+        "version": 1,
+        "kind": 1,
+        "kind.label": "Request",
+        "txid": 1003,
+        "chunk.count": 1,
+        "chunk.index": 0,
+        "chunk.type": 1,
+        "chunk.type.label": "Samples",
+        "chunk.length": 4,
+        "malformed": "Invalid sample count"
+      }
+    },
+    {
+      "frame": 9,
+      "frames": [
+        8,
+        9
+      ],
+      "length": 25,
+      "fields": {
+        "length": 23,
+        "version": 1,
+        "kind": 2,
+        "kind.label": "Response",
+        "txid": 1001,
+        "chunk.count": 2,
+        "chunk.index": [
+          0,
+          1
+        ],
+        "chunk.type": [
+          2,
+          1
+        ],
+        "chunk.type.label": [
+          "Label",
+          "Samples"
+        ],
+        "chunk.length": [
+          2,
+          7
+        ],
+        "chunk.label": "OK",
+        "sample.count": 2,
+        "sample.sensor": [
+          7,
+          8
+        ],
+        "sample.raw": [
+          44,
+          -16
+        ],
+        "sample.value": [
+          11,
+          -4
+        ],
+        "valid": true
+      }
+    },
+    {
+      "frame": 15,
+      "frames": [
+        14,
+        15
+      ],
+      "length": 24,
+      "fields": {
+        "length": 22,
+        "version": 1,
+        "kind": 1,
+        "kind.label": "Request",
+        "txid": 1004,
+        "chunk.count": 2,
+        "chunk.index": [
+          0,
+          1
+        ],
+        "chunk.type": [
+          1,
+          2
+        ],
+        "chunk.type.label": [
+          "Samples",
+          "Label"
+        ],
+        "chunk.length": [
+          4,
+          4
+        ],
+        "sample.count": 1,
+        "sample.sensor": 4,
+        "sample.raw": 400,
+        "sample.value": 100,
+        "chunk.label": "Wrap",
+        "valid": true
+      }
+    }
+  ],
+  "js": [
+    {
+      "frame": 6,
+      "frames": [
+        4,
+        5,
+        6
+      ],
+      "length": 42,
+      "fields": {
+        "length": 40,
+        "version": 1,
+        "kind": 1,
+        "kind.label": "Request",
+        "txid": 1001,
+        "chunk.count": 4,
+        "chunk.index": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "chunk.type": [
+          1,
+          2,
+          1,
+          99
+        ],
+        "chunk.type.label": [
+          "Samples",
+          "Label",
+          "Samples",
+          "Unknown"
+        ],
+        "chunk.length": [
+          7,
+          7,
+          4,
+          2
+        ],
+        "sample.count": [
+          2,
+          1
+        ],
+        "sample.sensor": [
+          7,
+          8,
+          9
+        ],
+        "sample.raw": [
+          40,
+          -12,
+          100
+        ],
+        "sample.value": [
+          10,
+          -3,
+          25
+        ],
+        "chunk.label": "Motor-A",
+        "valid": true
+      }
+    },
+    {
+      "frame": 6,
+      "frames": [
+        6
+      ],
+      "length": 26,
+      "fields": {
+        "length": 24,
+        "version": 1,
+        "kind": 1,
+        "kind.label": "Request",
+        "txid": 1002,
+        "chunk.count": 2,
+        "chunk.index": [
+          0,
+          1
+        ],
+        "chunk.type": [
+          2,
+          1
+        ],
+        "chunk.type.label": [
+          "Label",
+          "Samples"
+        ],
+        "chunk.length": [
+          6,
+          4
+        ],
+        "chunk.label": "Pump-B",
+        "sample.count": 1,
+        "sample.sensor": 3,
+        "sample.raw": 8,
+        "sample.value": 2,
+        "valid": true
+      }
+    },
+    {
+      "frame": 10,
+      "frames": [
+        10
+      ],
+      "length": 17,
+      "fields": {
+        "length": 15,
+        "version": 1,
+        "kind": 1,
+        "kind.label": "Request",
+        "txid": 1003,
+        "chunk.count": 1,
+        "chunk.index": 0,
+        "chunk.type": 1,
+        "chunk.type.label": "Samples",
+        "chunk.length": 4,
+        "malformed": "Invalid sample count"
+      }
+    },
+    {
+      "frame": 9,
+      "frames": [
+        8,
+        9
+      ],
+      "length": 25,
+      "fields": {
+        "length": 23,
+        "version": 1,
+        "kind": 2,
+        "kind.label": "Response",
+        "txid": 1001,
+        "chunk.count": 2,
+        "chunk.index": [
+          0,
+          1
+        ],
+        "chunk.type": [
+          2,
+          1
+        ],
+        "chunk.type.label": [
+          "Label",
+          "Samples"
+        ],
+        "chunk.length": [
+          2,
+          7
+        ],
+        "chunk.label": "OK",
+        "sample.count": 2,
+        "sample.sensor": [
+          7,
+          8
+        ],
+        "sample.raw": [
+          44,
+          -16
+        ],
+        "sample.value": [
+          11,
+          -4
+        ],
+        "valid": true
+      }
+    },
+    {
+      "frame": 15,
+      "frames": [
+        14,
+        15
+      ],
+      "length": 24,
+      "fields": {
+        "length": 22,
+        "version": 1,
+        "kind": 1,
+        "kind.label": "Request",
+        "txid": 1004,
+        "chunk.count": 2,
+        "chunk.index": [
+          0,
+          1
+        ],
+        "chunk.type": [
+          1,
+          2
+        ],
+        "chunk.type.label": [
+          "Samples",
+          "Label"
+        ],
+        "chunk.length": [
+          4,
+          4
+        ],
+        "sample.count": 1,
+        "sample.sensor": 4,
+        "sample.raw": 400,
+        "sample.value": 100,
+        "chunk.label": "Wrap",
+        "valid": true
+      }
+    }
+  ],
+  "browser": "Chromium with W2UI testdouble",
+  "conversion": "unmodified UI export",
+  "verified": true,
+  "byteExactPduExports": 5
+}

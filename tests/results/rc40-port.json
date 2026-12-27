@@ -1,0 +1,78 @@
+{
+  "cases": 6600,
+  "expectedErrors": 6,
+  "rows": [
+    {
+      "name": "compat-generated",
+      "cases": 550,
+      "expectedErrors": 4,
+      "warnings": 0
+    },
+    {
+      "name": "compat-gmatch",
+      "cases": 550,
+      "expectedErrors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "compat-simple",
+      "cases": 550,
+      "expectedErrors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "diagnostics-9999",
+      "cases": 550,
+      "expectedErrors": 2,
+      "warnings": 0
+    },
+    {
+      "name": "enum-mapping",
+      "cases": 550,
+      "expectedErrors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "field-array",
+      "cases": 550,
+      "expectedErrors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "field-ipairs",
+      "cases": 550,
+      "expectedErrors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "field-pairs",
+      "cases": 550,
+      "expectedErrors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "field-table",
+      "cases": 550,
+      "expectedErrors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "field-while-repeat",
+      "cases": 550,
+      "expectedErrors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "samples-loop",
+      "cases": 550,
+      "expectedErrors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "helper",
+      "cases": 550,
+      "expectedErrors": 0,
+      "warnings": 0
+    }
+  ]
+}

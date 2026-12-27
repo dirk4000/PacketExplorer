@@ -1,0 +1,117 @@
+[
+  {
+    "n": 1000000,
+    "pcap_bytes": 58000024,
+    "load": {
+      "packets": 1000000,
+      "excluded": 0,
+      "bytes": 58000024,
+      "parallel": {
+        "workers": 2,
+        "batches": 245,
+        "workerCpuMs": 11629.800000000134,
+        "fallbacks": 0,
+        "warning": ""
+      },
+      "previews": 0,
+      "storage": {
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheIndexBytes": 0,
+        "fingerprintMs": 0,
+        "cacheWarning": "",
+        "mode": "file-backed",
+        "readers": [
+          {
+            "name": "perf-1000000.pcap",
+            "fileBytes": 58000024,
+            "readBytes": 59425352,
+            "reads": 14,
+            "cacheHits": 1000232,
+            "cacheBytes": 16056984,
+            "peakCacheBytes": 16777216
+          }
+        ]
+      },
+      "decodeAndReadMs": 10196.00000000003,
+      "pluginMs": 4078.7999999999884,
+      "totalMs": 15433.5
+    },
+    "initial_filter": {
+      "packets": 1000000,
+      "matches": 1000000,
+      "candidates": 1000000,
+      "mode": "scan",
+      "bitmap": {
+        "hits": 0,
+        "misses": 0,
+        "operations": 0,
+        "cacheEntries": 0,
+        "cacheBytes": 0
+      },
+      "scanMs": 106.59999999997672,
+      "displayedMs": 604.5,
+      "gridMs": 113.29999999998836,
+      "totalMs": 824.5
+    },
+    "analysis": {
+      "reset": 0,
+      "transportIndex": 1217.3000000000466,
+      "applicationReassembly": 166.69999999995343,
+      "someipTp": 16.79999999998836,
+      "registry": 1.5,
+      "tcpPerformance": 0.6000000000349246,
+      "transactions": 114.39999999996508,
+      "trdpAnalysis": 248,
+      "anomaliesAndCorrelation": 2244.100000000035
+    },
+    "column_store": {
+      "packets": 1000000,
+      "metadata": {
+        "columns": 17,
+        "typedBytes": 88375296,
+        "exceptionValues": 0,
+        "dictionaryValues": 5,
+        "dictionaryChars": 59
+      },
+      "fields": {
+        "columns": 35,
+        "typedBytes": 168624128,
+        "exceptionValues": 0,
+        "dictionaryValues": 8,
+        "dictionaryChars": 67
+      },
+      "typedBytesPerPacket": 256.999424
+    },
+    "cold_filter_ms": [
+      625.1000000000349,
+      564.5
+    ],
+    "warm_filter_ms": 403.54999999998836,
+    "warm_displayed_ms": 364.54999999998836,
+    "all_filter": {
+      "packets": 1000000,
+      "matches": 1000000,
+      "candidates": 1000000,
+      "mode": "scan",
+      "bitmap": {
+        "hits": 0,
+        "misses": 0,
+        "operations": 0,
+        "cacheEntries": 2,
+        "cacheBytes": 250000
+      },
+      "scanMs": 75.5,
+      "displayedMs": 565.5,
+      "gridMs": 13.699999999953434,
+      "totalMs": 654.7999999999884
+    },
+    "timeline": {
+      "lanes": 3,
+      "packets": 1000000,
+      "buildMs": 2009.899999999965,
+      "drawMs": 13.159999999997671
+    },
+    "page_errors": []
+  }
+]

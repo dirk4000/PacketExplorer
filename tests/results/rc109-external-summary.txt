@@ -1,0 +1,8 @@
+RC109 three external Windows Chromium reports, 2026-12-21.
+Exact index hash matched on every report:
+bc892380c26493997f798def81516765f491e8739021915229f5cdd2c2806db7
+20:06:20 standard suite 22 PASS, 1 FAIL (detail-ui line 78 scrollTop>1000), setup 4/4.
+20:10:00 SDU performance PASS (100k and 300k frames; 200k and 600k SDUs).
+20:11:09 focused SDU and OPC UA 2/2 PASS; JavaScript flat [1,2], Lua flat [3,4], scoped matches correct.
+Scroll failure report does not include actual scrollTop/focus. Cause of intermittent failure not demonstrated; W2UI mousedown focus/selection and native scroll anchoring are plausible contributors. RC110 intercepts disclosure mousedown, disables competing browser anchoring and synchronizes scroll; new diagnostics and real browser retest required.
+See PERFORMANCE.md for benchmark metrics; no individual user filesystem paths retained.

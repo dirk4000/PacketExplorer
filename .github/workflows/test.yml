@@ -1,0 +1,258 @@
+name: PacketExplorer smoke tests
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tools/render-doc-figures.mjs --check
+      - run: node tests/release-soak-rc129.mjs
+      - run: node tests/lua-replay-rc128.mjs
+      - run: node tests/row-navigation-rc127.mjs
+      - run: node tests/sdu-context-rc131.mjs
+      - run: node tests/trdp-detail-rc132.mjs
+      - run: node tests/qa-detail-corpus-rc133.mjs
+      - run: node tests/qa-analysis-corpus-rc134.mjs
+      - run: node tests/qa-row-correlation-rc134.mjs
+      - run: node tests/qa-wire-corpus-rc135.mjs
+      - run: node tests/coverage-mapper-rc135.mjs
+      - run: node tests/qa-storage-failures-rc136.mjs
+      - run: node tests/qa-malformed-capture-rc136.mjs
+      - run: node tests/qa-filter-failures-rc136.mjs
+      - run: node tests/qa-tcp-permutations-rc136.mjs
+      - run: node tests/qa-stream-stress-rc136.mjs
+      - run: node tests/qa-workspace-rc137.mjs
+      - run: node tests/qa-dns-rc137.mjs
+      - run: node tests/resources-rc126.mjs
+      - run: node tests/live-replay-rc126.mjs
+      - run: node tests/live-cache-soak-rc125.mjs
+      - run: node tests/js-replay-rc124.mjs
+      - run: node tests/transaction-replay-rc123.mjs
+      - run: node tests/native-pdu-replay-rc122.mjs
+      - run: node tests/ua-service-replay-rc121.mjs
+      - run: node tests/transport-append-rc120.mjs
+      - run: node tests/tcp-replay-rc118.mjs
+      - run: node tests/row-type-rc116.mjs
+      - run: node tests/detail-toggle-rc110.mjs
+      - run: node tests/sdu-legacy-lua-rc109.mjs
+      - run: node tests/sdu-ua-performance-rc108.mjs
+      - run: node tests/sdu-bitmap-rc108.mjs
+      - run: node tests/sdu-compact-rc108.mjs
+      - run: node tests/sdu-rc107.mjs
+      - run: node tests/detail-copy-focus-rc106.mjs
+      - run: node tests/opcua-sdu-rc105.mjs
+      - run: node tests/ui-rc92.mjs
+      - run: node tests/capture-validation-rc94.mjs
+      - run: node tests/numeric-bitmap-rc95.mjs
+      - run: node tests/plugin-hardening-rc96.mjs
+      - run: node tests/ui-rc93.mjs
+      - run: node tests/input-hardening.mjs
+      - run: node tests/release-audit-rc78.mjs
+      - run: node tests/lua-fields-rc79.mjs
+      - run: node tests/wasmoon-modules-rc80.mjs
+      - run: node tests/lua-time-rc81.mjs
+      - run: node tests/lua-address-rc82.mjs
+      - run: node tests/lua-wide-rc83.mjs
+      - run: node tests/plugin-comments-rc84.mjs
+      - run: node tests/expert-rc85.mjs
+      - run: node tests/reconstructed-events-rc88.mjs
+      - run: node tests/packet-fields-rc86.mjs
+      - run: node tests/core.mjs
+      - run: node tests/industrial-analysis.mjs
+      - run: node tests/rc21.mjs
+      - run: node tests/basic-network.mjs
+      - run: node tests/industrial.mjs
+      - run: node tests/standard-headers.mjs
+      - run: node tests/filter-rc17.mjs
+      - run: node tests/multicast.mjs
+      - run: node tests/http-websocket.mjs
+      - run: node tests/lua-worker.mjs
+      - run: node tests/lua-ir.mjs
+      - run: node tests/lua-opt.mjs
+      - run: node tests/lua-native.mjs
+      - run: node tests/lua-for.mjs
+      - run: node tests/lua-field-array.mjs
+      - run: node tests/lua-ipairs.mjs
+      - run: node tests/lua-while-repeat.mjs
+      - run: node tests/lua-pairs-length.mjs
+      - run: node tests/lua-table.mjs
+      - run: node tests/lua-enum.mjs
+      - run: node tests/lua-compat.mjs
+      - run: node tests/lua-buffers.mjs
+      - run: node tests/lua-gmatch.mjs
+      - run: node tests/lua-generated.mjs
+      - run: node tests/lua-budget.mjs
+      - run: node tests/wasmoon-loader.mjs
+      - run: node tests/wasmoon-real.mjs
+      - run: node tests/js-debug-rc71.mjs
+      - run: node tests/js-tree.mjs
+      - run: node tests/js-dissectors.mjs
+      - run: node tests/media-reassembly.mjs
+      - run: node tests/reassembly-rc111.mjs
+      - run: node tests/reassembly-rc112.mjs
+      - run: node tests/reassembly-rc113.mjs
+      - run: node tests/stream-focus-rc114.mjs
+      - run: node tests/ip-live-rc115.mjs
+      - run: node tests/tcp-ack-rc115.mjs
+      - run: node tests/message-rows.mjs js
+      - run: node tests/message-rows.mjs lua
+      - run: node tests/message-rows.mjs converted
+      - run: node tests/lua-port-rc52.mjs
+      - run: node tests/lua-port-rc54.mjs
+      - run: node tests/lua-port-rc55.mjs
+      - run: node tests/lua-port-rc56.mjs
+      - run: node tests/lua-print-rc57.mjs
+      - run: node tests/protocol-filter-rc58.mjs
+      - run: node tests/plugin-tabs-rc58.mjs
+      - run: node tests/lua-debugger-rc59.mjs
+      - run: node tests/protocol-catalog-rc60.mjs
+      - run: node tests/lua-memory-watch-rc61.mjs
+      - run: node tests/lua-stack-rc62.mjs
+      - run: node tests/native-desegment.mjs
+      - run: node tests/plugin-diagnostics-rc48.mjs
+      - run: node tests/js-worker.mjs
+      - run: node tests/dissector-profile.mjs
+      - run: node tests/lua-port.mjs
+      - run: node tests/lua-port-rc40.mjs
+      - run: node tests/lua-port-rc41.mjs
+      - run: node tests/lua-port-rc42.mjs
+      - run: node tests/lua-port-rc43.mjs
+      - run: node tests/lua-port-rc45.mjs
+      - run: node tests/lua-port-wide.mjs
+      - run: node tests/lua-port-rc46.mjs
+      - run: node tests/lua-port-rc47.mjs
+      - run: node tests/lua-port-rc49.mjs
+      - run: node tests/bulk-udp.mjs
+      - run: node tests/rc39-anomaly.mjs
+      - run: node tests/decode-as.mjs
+      - run: node tests/s7comm.mjs
+      - run: node tests/s7-app.mjs
+      - run: node tests/tls65.mjs
+      - run: node tests/tls65-app.mjs
+      - run: node tests/tls65-aes128.mjs
+      - run: node tests/http2.mjs
+      - run: node tests/http2-app.mjs
+      - run: node tests/industrial-rc67.mjs
+      - run: node tests/quic68.mjs
+      - run: node tests/quic68-app.mjs
+      - run: node tests/industrial-timing.mjs
+      - run: node tests/industrial-timing-app.mjs
+      - run: node tests/opcua.mjs
+      - run: node tests/opcua-midstream-app.mjs
+      - run: node tests/frame-navigation-rc72.mjs
+      - run: node tests/field-ranges-rc73.mjs
+      - run: node tests/lua-protofield-bytes-rc73.mjs
+      - run: node tests/columns-rc74.mjs
+      - run: node tests/dialogs-rc75.mjs
+      - run: node tests/opcua-password-rc76.mjs
+      - run: node tests/live-filter-rc77.mjs
+      - run: node tests/live-stability-rc89.mjs
+      - run: node tests/live-latency-rc90.mjs
+      - run: node tests/detail-ui-rc97.mjs
+      - run: node tests/plugin-editor-rc102.mjs
+      - run: node tests/opcua-batch-rc100.mjs
+      - run: node tests/mobile-detail-rc100.mjs
+      - run: node tests/opcua-value-rc101.mjs
+      - run: node tests/detail-model-rc103.mjs
+      - run: node tests/lua-globals-rc104.mjs
+      - run: sudo apt-get update && sudo apt-get install -y liblua5.4-0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tests/release-integrity-rc129.py
+      - run: python tests/qa-gate-rc133.py
+      - run: python tests/qa-gate-rc134.py
+      - run: python tests/qa-live-gate-rc136.py
+      - run: python3 tests/qa-release-review-rc139.py
+      - run: python tests/lua-shim.py
+      - run: python tests/syslog-text-native-lua.py
+      - run: python -m pip install -r tests/requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          mkdir -p /tmp/pe-w2ui
+          curl --fail --silent --show-error https://cdn.jsdelivr.net/npm/w2ui@2.0.0/w2ui-2.0.es6.min.js -o /tmp/pe-w2ui/w2ui-2.0.es6.min.js
+          curl --fail --silent --show-error https://cdn.jsdelivr.net/npm/w2ui@2.0.0/w2ui-2.0.min.css -o /tmp/pe-w2ui/w2ui-2.0.min.css
+          python tests/plugin-editor-rc102-browser.py --assets /tmp/pe-w2ui
+          python tests/reassembly-rc112-browser.py --assets /tmp/pe-w2ui
+          python tests/reassembly-rc113-browser.py --assets /tmp/pe-w2ui
+          python tests/ip-live-rc115-browser.py --assets /tmp/pe-w2ui
+          python tests/qa-analysis-workflow-rc134-browser.py --assets /tmp/pe-w2ui
+          python tests/qa-live-soak-rc136-browser.py --assets /tmp/pe-w2ui
+      - run: python tests/offline-build.py
+      - run: python tests/browser.py
+      - run: python tests/analysis-settings.py
+      - run: python tests/basic-network-browser.py
+      - run: python tests/industrial-browser.py
+      - run: python tests/s7-browser.py
+      - run: python tests/tls65-browser.py
+      - run: python tests/http2-browser.py
+      - run: python tests/industrial-rc67-browser.py
+      - run: python tests/quic68-browser.py
+      - run: python tests/industrial-timing-browser.py
+      - run: python tests/frame-navigation-rc72-browser.py
+      - run: python tests/columns-rc74-browser.py
+      - run: python tests/dialogs-rc75-browser.py
+      - run: python tests/opcua-password-rc76-browser.py
+      - run: python tests/industrial-analysis-browser.py
+      - run: python tests/rc21-browser.py
+      - run: python tests/standard-headers-browser.py
+      - run: python tests/websocket-wrapper.py
+      - run: python tests/live-stability.py
+      - run: python tests/websocket-live-controls.py
+      - run: python tests/websocket-live-filter-rc77.py
+      - run: python tests/websocket-stability-rc89-browser.py
+      - run: python tests/websocket-latency-rc90-browser.py
+      - run: python tests/rc22-browser.py
+      - run: python tests/decode-as-browser.py
+      - run: python tests/decoder-diagnostics-browser.py
+      - run: python tests/trdp-pdu-browser.py
+      - run: python tests/websocket-source.py
+      - run: python tests/websocket-append.py
+      - run: python tests/websocket-continuous.py
+      - run: python tests/websocket-live-views.py
+      - run: python tests/workspace.py
+      - run: python tests/lua-ir-browser.py
+      - run: python tests/lua-fields-rc79-browser.py
+      - run: python tests/wasmoon-live.py
+      - run: python tests/wasmoon-modules-rc80-browser.py
+      - run: python tests/lua-time-rc81-browser.py
+      - run: python tests/lua-address-rc82-browser.py
+      - run: python tests/lua-wide-rc83-browser.py
+      - run: python tests/expert-rc85-browser.py
+      - run: python tests/reconstructed-events-rc88-browser.py
+      - run: python tests/packet-fields-rc86-browser.py
+      - run: python tests/wasmoon-desegment-rc87-browser.py
+      - run: python tests/lua-enum-browser.py
+      - run: python tests/lua-compat-browser.py
+      - run: python tests/lua-buffers-browser.py
+      - run: python tests/lua-gmatch-browser.py
+      - run: python tests/lua-generated-browser.py
+      - run: python tests/lua-budget-browser.py
+      - run: python tests/js-dissectors-browser.py
+      - run: python tests/media-reassembly-browser.py
+      - run: python tests/message-rows-browser.py js
+      - run: python tests/message-rows-browser.py lua
+      - run: python tests/message-rows-browser.py converted
+      - run: python tests/ip-udp-message-browser.py
+      - run: python tests/plugin-cold-start-browser.py
+      - run: python tests/js-worker-browser.py
+      - run: python tests/rc38-browser.py
+      - run: python tests/rc38-tcp.py
+      - run: python tests/dissector-profile-browser.py
+      - run: python tests/dissector-profile-lua-browser.py
+      - run: python tests/dissector-profile-pdu-browser.py
+      - run: python tests/lua-port-browser.py
+      - run: python tests/chunked-tree-browser.py
+      - run: python tests/js-tree-browser.py
+      - run: python tests/chunked-integration-browser.py
+      - run: python tests/chunked-strict-integration-browser.py
+      - run: python tests/chunked-engine-browser.py
+      - run: python tests/telemetry-modular-integration-browser.py
+      - run: python tests/attribute-wide-browser.py
+      - run: python tests/syslog-text-browser.py
+      - run: python tests/plugin-layout-rc40.py
+      - run: python tests/performance.py --counts 10000 100000
+      - run: python tests/performance.py --counts 10000 --ports 80 --check-virtuals

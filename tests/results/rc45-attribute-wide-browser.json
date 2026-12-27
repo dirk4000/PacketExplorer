@@ -1,0 +1,684 @@
+{
+  "frames": 14,
+  "lua": [
+    {
+      "frame": 1,
+      "columns": [
+        "WIDE",
+        "Counter 0"
+      ],
+      "fields": {
+        "widevalues.count": "0",
+        "widevalues.signed": "0",
+        "widevalues.lecount": "18446744073709551615",
+        "widevalues.lesigned": "9223372036854775807",
+        "widevalues.mirror": "0",
+        "widevalues.enum": "0",
+        "widevalues.enum.label": "Unknown"
+      }
+    },
+    {
+      "frame": 2,
+      "columns": [
+        "WIDE",
+        "Counter 1"
+      ],
+      "fields": {
+        "widevalues.count": "1",
+        "widevalues.signed": "1",
+        "widevalues.lecount": "9223372036854775808",
+        "widevalues.lesigned": "-9223372036854775808",
+        "widevalues.mirror": "1",
+        "widevalues.enum": "1",
+        "widevalues.enum.label": "One"
+      }
+    },
+    {
+      "frame": 3,
+      "columns": [
+        "WIDE",
+        "Counter 9007199254740991"
+      ],
+      "fields": {
+        "widevalues.count": "9007199254740991",
+        "widevalues.signed": "-1",
+        "widevalues.lecount": "9007199254740993",
+        "widevalues.lesigned": "-9007199254740993",
+        "widevalues.mirror": "9007199254740991",
+        "widevalues.enum": "9007199254740991",
+        "widevalues.enum.label": "Unknown"
+      }
+    },
+    {
+      "frame": 4,
+      "columns": [
+        "WIDE",
+        "Counter 9007199254740992"
+      ],
+      "fields": {
+        "widevalues.count": "9007199254740992",
+        "widevalues.signed": "9007199254740993",
+        "widevalues.lecount": "9007199254740992",
+        "widevalues.lesigned": "9007199254740993",
+        "widevalues.mirror": "9007199254740992",
+        "widevalues.enum": "9007199254740992",
+        "widevalues.enum.label": "Unknown"
+      }
+    },
+    {
+      "frame": 5,
+      "columns": [
+        "WIDE",
+        "Counter 9007199254740993"
+      ],
+      "fields": {
+        "widevalues.count": "9007199254740993",
+        "widevalues.signed": "-9007199254740993",
+        "widevalues.lecount": "9007199254740991",
+        "widevalues.lesigned": "-1",
+        "widevalues.mirror": "9007199254740993",
+        "widevalues.enum": "9007199254740993",
+        "widevalues.enum.label": "Unknown"
+      }
+    },
+    {
+      "frame": 6,
+      "columns": [
+        "WIDE",
+        "Counter 9223372036854775808"
+      ],
+      "fields": {
+        "widevalues.count": "9223372036854775808",
+        "widevalues.signed": "-9223372036854775808",
+        "widevalues.lecount": "1",
+        "widevalues.lesigned": "1",
+        "widevalues.mirror": "9223372036854775808",
+        "widevalues.enum": "9223372036854775808",
+        "widevalues.enum.label": "Unknown"
+      }
+    },
+    {
+      "frame": 7,
+      "columns": [
+        "WIDE",
+        "Counter 18446744073709551615"
+      ],
+      "fields": {
+        "widevalues.count": "18446744073709551615",
+        "widevalues.signed": "9223372036854775807",
+        "widevalues.lecount": "0",
+        "widevalues.lesigned": "0",
+        "widevalues.mirror": "18446744073709551615",
+        "widevalues.enum": "18446744073709551615",
+        "widevalues.enum.label": "Unknown"
+      }
+    },
+    {
+      "frame": 8,
+      "columns": [
+        "ATTR",
+        "RX Message 0001 (0 attributes)!"
+      ],
+      "fields": {
+        "attrmsg.id": 1,
+        "attrmsg.count": 0,
+        "attrmsg.calculated": 0
+      }
+    },
+    {
+      "frame": 9,
+      "columns": [
+        "ATTR",
+        "RX Message 0002 (1 attributes)!"
+      ],
+      "fields": {
+        "attrmsg.id": 2,
+        "attrmsg.count": 1,
+        "attrmsg.calculated": 2,
+        "attrmsg.attr_01": 24189
+      }
+    },
+    {
+      "frame": 10,
+      "columns": [
+        "ATTR",
+        "RX Message 0003 (2 attributes)!"
+      ],
+      "fields": {
+        "attrmsg.id": 3,
+        "attrmsg.count": 2,
+        "attrmsg.calculated": 4,
+        "attrmsg.attr_01": 24446,
+        "attrmsg.attr_02": 40380
+      }
+    },
+    {
+      "frame": 11,
+      "columns": [
+        "ATTR",
+        "RX Message 0004 (16 attributes)!"
+      ],
+      "fields": {
+        "attrmsg.id": 4,
+        "attrmsg.count": 16,
+        "attrmsg.calculated": 32,
+        "attrmsg.attr_01": 28044,
+        "attrmsg.attr_02": 43978,
+        "attrmsg.attr_03": 59656,
+        "attrmsg.attr_04": 10054,
+        "attrmsg.attr_05": 25988,
+        "attrmsg.attr_06": 41922,
+        "attrmsg.attr_07": 57600,
+        "attrmsg.attr_08": 7998,
+        "attrmsg.attr_09": 23932,
+        "attrmsg.attr_10": 39866,
+        "attrmsg.attr_11": 55800,
+        "attrmsg.attr_12": 5942,
+        "attrmsg.attr_13": 21876,
+        "attrmsg.attr_14": 37810,
+        "attrmsg.attr_15": 53744,
+        "attrmsg.attr_16": 3886
+      }
+    },
+    {
+      "frame": 12,
+      "columns": [
+        "ATTR",
+        "RX Message 0005 (63 attributes)!"
+      ],
+      "fields": {
+        "attrmsg.id": 5,
+        "attrmsg.count": 63,
+        "attrmsg.calculated": 126,
+        "attrmsg.attr_01": 40123,
+        "attrmsg.attr_02": 56057,
+        "attrmsg.attr_03": 6199,
+        "attrmsg.attr_04": 22133,
+        "attrmsg.attr_05": 38067,
+        "attrmsg.attr_06": 54001,
+        "attrmsg.attr_07": 4143,
+        "attrmsg.attr_08": 20077,
+        "attrmsg.attr_09": 36011,
+        "attrmsg.attr_10": 51945,
+        "attrmsg.attr_11": 2087,
+        "attrmsg.attr_12": 18021,
+        "attrmsg.attr_13": 33955,
+        "attrmsg.attr_14": 49889,
+        "attrmsg.attr_15": 31,
+        "attrmsg.attr_16": 15965,
+        "attrmsg.attr_17": 31899,
+        "attrmsg.attr_18": 47833,
+        "attrmsg.attr_19": 63511,
+        "attrmsg.attr_20": 13909,
+        "attrmsg.attr_21": 29843,
+        "attrmsg.attr_22": 45777,
+        "attrmsg.attr_23": 61455,
+        "attrmsg.attr_24": 11853,
+        "attrmsg.attr_25": 27787,
+        "attrmsg.attr_26": 43721,
+        "attrmsg.attr_27": 59399,
+        "attrmsg.attr_28": 9797,
+        "attrmsg.attr_29": 25731,
+        "attrmsg.attr_30": 41665,
+        "attrmsg.attr_31": 57599,
+        "attrmsg.attr_32": 7741,
+        "attrmsg.attr_33": 23675,
+        "attrmsg.attr_34": 39609,
+        "attrmsg.attr_35": 55543,
+        "attrmsg.attr_36": 5685,
+        "attrmsg.attr_37": 21619,
+        "attrmsg.attr_38": 37553,
+        "attrmsg.attr_39": 53487,
+        "attrmsg.attr_40": 3629,
+        "attrmsg.attr_41": 19563,
+        "attrmsg.attr_42": 35497,
+        "attrmsg.attr_43": 51431,
+        "attrmsg.attr_44": 1573,
+        "attrmsg.attr_45": 17507,
+        "attrmsg.attr_46": 33441,
+        "attrmsg.attr_47": 49375,
+        "attrmsg.attr_48": 65053,
+        "attrmsg.attr_49": 15451,
+        "attrmsg.attr_50": 31385,
+        "attrmsg.attr_51": 47319,
+        "attrmsg.attr_52": 62997,
+        "attrmsg.attr_53": 13395,
+        "attrmsg.attr_54": 29329,
+        "attrmsg.attr_55": 45263,
+        "attrmsg.attr_56": 60941,
+        "attrmsg.attr_57": 11339,
+        "attrmsg.attr_58": 27273,
+        "attrmsg.attr_59": 43207,
+        "attrmsg.attr_60": 58885,
+        "attrmsg.attr_61": 9283,
+        "attrmsg.attr_62": 25217,
+        "attrmsg.attr_63": 41151
+      }
+    },
+    {
+      "frame": 13,
+      "columns": [
+        "ATTR",
+        "RX Message 0006 (64 attributes)!"
+      ],
+      "fields": {
+        "attrmsg.id": 6,
+        "attrmsg.count": 64,
+        "attrmsg.calculated": 128,
+        "attrmsg.attr_01": 40380,
+        "attrmsg.attr_02": 56314,
+        "attrmsg.attr_03": 6456,
+        "attrmsg.attr_04": 22390,
+        "attrmsg.attr_05": 38324,
+        "attrmsg.attr_06": 54258,
+        "attrmsg.attr_07": 4400,
+        "attrmsg.attr_08": 20334,
+        "attrmsg.attr_09": 36268,
+        "attrmsg.attr_10": 52202,
+        "attrmsg.attr_11": 2344,
+        "attrmsg.attr_12": 18278,
+        "attrmsg.attr_13": 34212,
+        "attrmsg.attr_14": 50146,
+        "attrmsg.attr_15": 288,
+        "attrmsg.attr_16": 16222,
+        "attrmsg.attr_17": 32156,
+        "attrmsg.attr_18": 48090,
+        "attrmsg.attr_19": 63768,
+        "attrmsg.attr_20": 14166,
+        "attrmsg.attr_21": 30100,
+        "attrmsg.attr_22": 46034,
+        "attrmsg.attr_23": 61712,
+        "attrmsg.attr_24": 12110,
+        "attrmsg.attr_25": 28044,
+        "attrmsg.attr_26": 43978,
+        "attrmsg.attr_27": 59656,
+        "attrmsg.attr_28": 10054,
+        "attrmsg.attr_29": 25988,
+        "attrmsg.attr_30": 41922,
+        "attrmsg.attr_31": 57600,
+        "attrmsg.attr_32": 7998,
+        "attrmsg.attr_33": 23932,
+        "attrmsg.attr_34": 39866,
+        "attrmsg.attr_35": 55800,
+        "attrmsg.attr_36": 5942,
+        "attrmsg.attr_37": 21876,
+        "attrmsg.attr_38": 37810,
+        "attrmsg.attr_39": 53744,
+        "attrmsg.attr_40": 3886,
+        "attrmsg.attr_41": 19820,
+        "attrmsg.attr_42": 35754,
+        "attrmsg.attr_43": 51688,
+        "attrmsg.attr_44": 1830,
+        "attrmsg.attr_45": 17764,
+        "attrmsg.attr_46": 33698,
+        "attrmsg.attr_47": 49632,
+        "attrmsg.attr_48": 65310,
+        "attrmsg.attr_49": 15708,
+        "attrmsg.attr_50": 31642,
+        "attrmsg.attr_51": 47576,
+        "attrmsg.attr_52": 63254,
+        "attrmsg.attr_53": 13652,
+        "attrmsg.attr_54": 29586,
+        "attrmsg.attr_55": 45520,
+        "attrmsg.attr_56": 61198,
+        "attrmsg.attr_57": 11596,
+        "attrmsg.attr_58": 27530,
+        "attrmsg.attr_59": 43464,
+        "attrmsg.attr_60": 59142,
+        "attrmsg.attr_61": 9540,
+        "attrmsg.attr_62": 25474,
+        "attrmsg.attr_63": 41408,
+        "attrmsg.attr_64": 57342
+      }
+    },
+    {
+      "frame": 14,
+      "columns": [
+        "UDP",
+        "44444 \u2192 32145  Len=133"
+      ],
+      "fields": {}
+    }
+  ],
+  "js": [
+    {
+      "frame": 1,
+      "columns": [
+        "WIDE",
+        "Counter 0"
+      ],
+      "fields": {
+        "widevalues.count": "0",
+        "widevalues.signed": "0",
+        "widevalues.lecount": "18446744073709551615",
+        "widevalues.lesigned": "9223372036854775807",
+        "widevalues.mirror": "0",
+        "widevalues.enum": "0",
+        "widevalues.enum.label": "Unknown"
+      }
+    },
+    {
+      "frame": 2,
+      "columns": [
+        "WIDE",
+        "Counter 1"
+      ],
+      "fields": {
+        "widevalues.count": "1",
+        "widevalues.signed": "1",
+        "widevalues.lecount": "9223372036854775808",
+        "widevalues.lesigned": "-9223372036854775808",
+        "widevalues.mirror": "1",
+        "widevalues.enum": "1",
+        "widevalues.enum.label": "One"
+      }
+    },
+    {
+      "frame": 3,
+      "columns": [
+        "WIDE",
+        "Counter 9007199254740991"
+      ],
+      "fields": {
+        "widevalues.count": "9007199254740991",
+        "widevalues.signed": "-1",
+        "widevalues.lecount": "9007199254740993",
+        "widevalues.lesigned": "-9007199254740993",
+        "widevalues.mirror": "9007199254740991",
+        "widevalues.enum": "9007199254740991",
+        "widevalues.enum.label": "Unknown"
+      }
+    },
+    {
+      "frame": 4,
+      "columns": [
+        "WIDE",
+        "Counter 9007199254740992"
+      ],
+      "fields": {
+        "widevalues.count": "9007199254740992",
+        "widevalues.signed": "9007199254740993",
+        "widevalues.lecount": "9007199254740992",
+        "widevalues.lesigned": "9007199254740993",
+        "widevalues.mirror": "9007199254740992",
+        "widevalues.enum": "9007199254740992",
+        "widevalues.enum.label": "Unknown"
+      }
+    },
+    {
+      "frame": 5,
+      "columns": [
+        "WIDE",
+        "Counter 9007199254740993"
+      ],
+      "fields": {
+        "widevalues.count": "9007199254740993",
+        "widevalues.signed": "-9007199254740993",
+        "widevalues.lecount": "9007199254740991",
+        "widevalues.lesigned": "-1",
+        "widevalues.mirror": "9007199254740993",
+        "widevalues.enum": "9007199254740993",
+        "widevalues.enum.label": "Unknown"
+      }
+    },
+    {
+      "frame": 6,
+      "columns": [
+        "WIDE",
+        "Counter 9223372036854775808"
+      ],
+      "fields": {
+        "widevalues.count": "9223372036854775808",
+        "widevalues.signed": "-9223372036854775808",
+        "widevalues.lecount": "1",
+        "widevalues.lesigned": "1",
+        "widevalues.mirror": "9223372036854775808",
+        "widevalues.enum": "9223372036854775808",
+        "widevalues.enum.label": "Unknown"
+      }
+    },
+    {
+      "frame": 7,
+      "columns": [
+        "WIDE",
+        "Counter 18446744073709551615"
+      ],
+      "fields": {
+        "widevalues.count": "18446744073709551615",
+        "widevalues.signed": "9223372036854775807",
+        "widevalues.lecount": "0",
+        "widevalues.lesigned": "0",
+        "widevalues.mirror": "18446744073709551615",
+        "widevalues.enum": "18446744073709551615",
+        "widevalues.enum.label": "Unknown"
+      }
+    },
+    {
+      "frame": 8,
+      "columns": [
+        "ATTR",
+        "RX Message 0001 (0 attributes)!"
+      ],
+      "fields": {
+        "attrmsg.id": 1,
+        "attrmsg.count": 0,
+        "attrmsg.calculated": 0
+      }
+    },
+    {
+      "frame": 9,
+      "columns": [
+        "ATTR",
+        "RX Message 0002 (1 attributes)!"
+      ],
+      "fields": {
+        "attrmsg.id": 2,
+        "attrmsg.count": 1,
+        "attrmsg.calculated": 2,
+        "attrmsg.attr_01": 24189
+      }
+    },
+    {
+      "frame": 10,
+      "columns": [
+        "ATTR",
+        "RX Message 0003 (2 attributes)!"
+      ],
+      "fields": {
+        "attrmsg.id": 3,
+        "attrmsg.count": 2,
+        "attrmsg.calculated": 4,
+        "attrmsg.attr_01": 24446,
+        "attrmsg.attr_02": 40380
+      }
+    },
+    {
+      "frame": 11,
+      "columns": [
+        "ATTR",
+        "RX Message 0004 (16 attributes)!"
+      ],
+      "fields": {
+        "attrmsg.id": 4,
+        "attrmsg.count": 16,
+        "attrmsg.calculated": 32,
+        "attrmsg.attr_01": 28044,
+        "attrmsg.attr_02": 43978,
+        "attrmsg.attr_03": 59656,
+        "attrmsg.attr_04": 10054,
+        "attrmsg.attr_05": 25988,
+        "attrmsg.attr_06": 41922,
+        "attrmsg.attr_07": 57600,
+        "attrmsg.attr_08": 7998,
+        "attrmsg.attr_09": 23932,
+        "attrmsg.attr_10": 39866,
+        "attrmsg.attr_11": 55800,
+        "attrmsg.attr_12": 5942,
+        "attrmsg.attr_13": 21876,
+        "attrmsg.attr_14": 37810,
+        "attrmsg.attr_15": 53744,
+        "attrmsg.attr_16": 3886
+      }
+    },
+    {
+      "frame": 12,
+      "columns": [
+        "ATTR",
+        "RX Message 0005 (63 attributes)!"
+      ],
+      "fields": {
+        "attrmsg.id": 5,
+        "attrmsg.count": 63,
+        "attrmsg.calculated": 126,
+        "attrmsg.attr_01": 40123,
+        "attrmsg.attr_02": 56057,
+        "attrmsg.attr_03": 6199,
+        "attrmsg.attr_04": 22133,
+        "attrmsg.attr_05": 38067,
+        "attrmsg.attr_06": 54001,
+        "attrmsg.attr_07": 4143,
+        "attrmsg.attr_08": 20077,
+        "attrmsg.attr_09": 36011,
+        "attrmsg.attr_10": 51945,
+        "attrmsg.attr_11": 2087,
+        "attrmsg.attr_12": 18021,
+        "attrmsg.attr_13": 33955,
+        "attrmsg.attr_14": 49889,
+        "attrmsg.attr_15": 31,
+        "attrmsg.attr_16": 15965,
+        "attrmsg.attr_17": 31899,
+        "attrmsg.attr_18": 47833,
+        "attrmsg.attr_19": 63511,
+        "attrmsg.attr_20": 13909,
+        "attrmsg.attr_21": 29843,
+        "attrmsg.attr_22": 45777,
+        "attrmsg.attr_23": 61455,
+        "attrmsg.attr_24": 11853,
+        "attrmsg.attr_25": 27787,
+        "attrmsg.attr_26": 43721,
+        "attrmsg.attr_27": 59399,
+        "attrmsg.attr_28": 9797,
+        "attrmsg.attr_29": 25731,
+        "attrmsg.attr_30": 41665,
+        "attrmsg.attr_31": 57599,
+        "attrmsg.attr_32": 7741,
+        "attrmsg.attr_33": 23675,
+        "attrmsg.attr_34": 39609,
+        "attrmsg.attr_35": 55543,
+        "attrmsg.attr_36": 5685,
+        "attrmsg.attr_37": 21619,
+        "attrmsg.attr_38": 37553,
+        "attrmsg.attr_39": 53487,
+        "attrmsg.attr_40": 3629,
+        "attrmsg.attr_41": 19563,
+        "attrmsg.attr_42": 35497,
+        "attrmsg.attr_43": 51431,
+        "attrmsg.attr_44": 1573,
+        "attrmsg.attr_45": 17507,
+        "attrmsg.attr_46": 33441,
+        "attrmsg.attr_47": 49375,
+        "attrmsg.attr_48": 65053,
+        "attrmsg.attr_49": 15451,
+        "attrmsg.attr_50": 31385,
+        "attrmsg.attr_51": 47319,
+        "attrmsg.attr_52": 62997,
+        "attrmsg.attr_53": 13395,
+        "attrmsg.attr_54": 29329,
+        "attrmsg.attr_55": 45263,
+        "attrmsg.attr_56": 60941,
+        "attrmsg.attr_57": 11339,
+        "attrmsg.attr_58": 27273,
+        "attrmsg.attr_59": 43207,
+        "attrmsg.attr_60": 58885,
+        "attrmsg.attr_61": 9283,
+        "attrmsg.attr_62": 25217,
+        "attrmsg.attr_63": 41151
+      }
+    },
+    {
+      "frame": 13,
+      "columns": [
+        "ATTR",
+        "RX Message 0006 (64 attributes)!"
+      ],
+      "fields": {
+        "attrmsg.id": 6,
+        "attrmsg.count": 64,
+        "attrmsg.calculated": 128,
+        "attrmsg.attr_01": 40380,
+        "attrmsg.attr_02": 56314,
+        "attrmsg.attr_03": 6456,
+        "attrmsg.attr_04": 22390,
+        "attrmsg.attr_05": 38324,
+        "attrmsg.attr_06": 54258,
+        "attrmsg.attr_07": 4400,
+        "attrmsg.attr_08": 20334,
+        "attrmsg.attr_09": 36268,
+        "attrmsg.attr_10": 52202,
+        "attrmsg.attr_11": 2344,
+        "attrmsg.attr_12": 18278,
+        "attrmsg.attr_13": 34212,
+        "attrmsg.attr_14": 50146,
+        "attrmsg.attr_15": 288,
+        "attrmsg.attr_16": 16222,
+        "attrmsg.attr_17": 32156,
+        "attrmsg.attr_18": 48090,
+        "attrmsg.attr_19": 63768,
+        "attrmsg.attr_20": 14166,
+        "attrmsg.attr_21": 30100,
+        "attrmsg.attr_22": 46034,
+        "attrmsg.attr_23": 61712,
+        "attrmsg.attr_24": 12110,
+        "attrmsg.attr_25": 28044,
+        "attrmsg.attr_26": 43978,
+        "attrmsg.attr_27": 59656,
+        "attrmsg.attr_28": 10054,
+        "attrmsg.attr_29": 25988,
+        "attrmsg.attr_30": 41922,
+        "attrmsg.attr_31": 57600,
+        "attrmsg.attr_32": 7998,
+        "attrmsg.attr_33": 23932,
+        "attrmsg.attr_34": 39866,
+        "attrmsg.attr_35": 55800,
+        "attrmsg.attr_36": 5942,
+        "attrmsg.attr_37": 21876,
+        "attrmsg.attr_38": 37810,
+        "attrmsg.attr_39": 53744,
+        "attrmsg.attr_40": 3886,
+        "attrmsg.attr_41": 19820,
+        "attrmsg.attr_42": 35754,
+        "attrmsg.attr_43": 51688,
+        "attrmsg.attr_44": 1830,
+        "attrmsg.attr_45": 17764,
+        "attrmsg.attr_46": 33698,
+        "attrmsg.attr_47": 49632,
+        "attrmsg.attr_48": 65310,
+        "attrmsg.attr_49": 15708,
+        "attrmsg.attr_50": 31642,
+        "attrmsg.attr_51": 47576,
+        "attrmsg.attr_52": 63254,
+        "attrmsg.attr_53": 13652,
+        "attrmsg.attr_54": 29586,
+        "attrmsg.attr_55": 45520,
+        "attrmsg.attr_56": 61198,
+        "attrmsg.attr_57": 11596,
+        "attrmsg.attr_58": 27530,
+        "attrmsg.attr_59": 43464,
+        "attrmsg.attr_60": 59142,
+        "attrmsg.attr_61": 9540,
+        "attrmsg.attr_62": 25474,
+        "attrmsg.attr_63": 41408,
+        "attrmsg.attr_64": 57342
+      }
+    },
+    {
+      "frame": 14,
+      "columns": [
+        "UDP",
+        "44444 \u2192 32145  Len=133"
+      ],
+      "fields": {}
+    }
+  ],
+  "verified": true
+}

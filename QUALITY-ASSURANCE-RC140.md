@@ -1,0 +1,7 @@
+# RC140 – release evidence correction (2026-12-23)
+
+Internal candidate, not authorized for publication. RC139 archive verified against all 880 manifest entries. The supplied normal and coverage reports each contain 100 passed commands; their suite identities differ. Browser tests write generated JSON under tests/results, previously included in the source digest. RC140 excludes only this generated results subtree from suite identity; source tests, tools and fixtures remain hashed. Regression checks verify that changing a result does not change the digest, but changing a test does.
+
+Reference comparison now records actual and reference values and invalid frame rows, and searches the version output for the TShark version line. No reference mismatch or ambiguity is suppressed. The RC139 reference output lacked actual values and contained unexpected version text ('register'); the cause of the TRDP and frame-row differences is not yet verified. S7comm and OPC UA differences remain open. No installed tshark in this environment. No fresh full browser run performed.
+
+Passed locally: tests/release-integrity-rc129.py, tests/capture-validation-rc94.mjs, tests/qa-release-review-rc139.py. Run Run-Release-Qualification.cmd from a fresh extraction and return the new review ZIP. MIT selected previously; copyright holder and distribution rights still need confirmation. Historical RC139 evidence remains historical, not RC140 evidence.

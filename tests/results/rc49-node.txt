@@ -1,0 +1,77 @@
+=== lua-port ===
+PASS 2566 Lua-to-JS field comparison and incomplete-draft checks
+=== lua-port-rc40 ===
+PASS compat-generated 550 cases 4 expected errors 0 presentation notes
+PASS compat-gmatch 550 cases 0 expected errors 0 presentation notes
+PASS compat-simple 550 cases 0 expected errors 0 presentation notes
+PASS diagnostics-9999 550 cases 2 expected errors 0 presentation notes
+PASS enum-mapping 550 cases 0 expected errors 0 presentation notes
+PASS field-array 550 cases 0 expected errors 0 presentation notes
+PASS field-ipairs 550 cases 0 expected errors 0 presentation notes
+PASS field-pairs 550 cases 0 expected errors 0 presentation notes
+PASS field-table 550 cases 0 expected errors 0 presentation notes
+PASS field-while-repeat 550 cases 0 expected errors 0 presentation notes
+PASS samples-loop 550 cases 0 expected errors 0 presentation notes
+PASS helper 550 cases 0 expected errors 0 presentation notes
+PASS 6600 Lua/JS cases; 6 expected errors
+=== lua-port-rc41 ===
+PASS 2048 Lua/JS comparisons, TCP framing guard, raw function diagnostic, static multiassignment and forward declaration
+=== lua-port-rc42 ===
+PASS canonical TCP framing, fixed/LE variants, bidirectional routes, incomplete segment guard, four unsupported framing patterns rejected
+=== lua-port-rc43 ===
+PASS 3072 modular, standalone, and module-derived field comparisons (TCP/UDP, both directions, short packets), missing/cyclic modules rejected
+=== lua-port-rc45 ===
+PASS 42 Lua/JS cases; 1020 tree nodes; 67 fields, exact column and range comparison
+=== lua-port-wide ===
+PASS 14 Lua/JS wide-value cases, exact trees, filters and 7 worker packets
+=== lua-port-rc46 ===
+PASS 208 Lua/JS packet comparisons, 3292 tree nodes, 18 golden string results, 8 PCAP worker frames, 3 display filters, 3 unsupported guards and 2 runtime errors
+=== lua-port-rc47 ===
+PASS 2440 differential string cases, native code shape, static prepared matcher and dynamic fallback
+=== lua-port-rc49 ===
+PASS 104 execution comparisons for named and conflicting DataView parameters (bulk/detail, nonzero offsets), PDU callback binding
+=== js-tree ===
+PASS 5 PDU trees, 116 nodes, exact Lua/JS text, depth, range, values and generated flags; direct API setters and no detail allocation return in bulk
+=== js-dissectors ===
+PASS JS registration, bidirectional dispatch, repeated values, rejection, framing, atomic errors
+=== js-worker ===
+PASS 12000 mixed frames / 7273 worker calls: fast + standard/VLAN, fragments, source/destination precedence, metadata, repeated fields, rejection, atomic errors, multi-batch merge
+=== dissector-profile ===
+PASS profile disabled, outcomes, stages, worker batch deltas, merge, no double count
+=== lua-ir ===
+PASS IR: telemetry parity, module cache/graph, missing/cyclic/dynamic requires, bounds, wide values, recursion, static state and blocked globals
+{"n":10000,"ms":17.652822,"checksum":420000}
+{"n":100000,"ms":97.052652,"checksum":4200000}
+=== lua-native ===
+Native layout [{"protocol":"psdemo","engine":"Native fixed layout","layout":[{"op":"length-guard","minLength":8},{"op":"expert","name":"psdemo.short","conditional":true},{"op":"field","name":"psdemo.kind","type":"uint8","offset":0,"length":1,"littleEndian":false,"mask":null,"conditional":false},{"op":"field","name":"psdemo.flags","type":"uint8","offset":1,"length":1,"littleEndian":false,"mask":null,"conditional":false},{"op":"field","name":"psdemo.ready","type":"bool","offset":1,"length":1,"littleEndian":false,"mask":1,"conditional":false},{"op":"field","name":"psdemo.seq","type":"uint16","offset":2,"length":2,"littleEndian":false,"mask":null,"conditional":false},{"op":"field","name":"psdemo.value","type":"float","offset":4,"length":4,"littleEndian":true,"mask":null,"conditional":false}]}]
+PASS native differential cases: 6895 (each compared with generic and optimized IR)
+{"n":100000,"rounds":5,"times":{"generic":[655.033979,665.4636690000002,665.3967580000003,664.5801890000002,658.7595619999993],"optimized":[463.8998960000001,493.0496119999998,465.54329899999993,464.84122300000035,482.60027400000035],"native":[118.46406000000002,98.473074,119.27936399999999,94.28215100000034,98.04124799999954]},"medians":{"generic":664.5801890000002,"optimized":465.54329899999993,"native":98.473074}}
+=== lua-buffers ===
+PASS 54 buffer, multi-assignment/return, field constructor and nested dissector checks
+=== lua-string ===
+PASS string library: 58 semantic cases and 18 failure/limit cases in 3 compiler modes
+PASS field-string.lua + PCAP fixture (mixed endian, text, short packet) in 3 compiler modes
+=== lua-gmatch ===
+PASS gmatch: 21 semantic + 3 failure cases in 3 modes, repeated packet decode
+=== lua-generated ===
+PASS 9 generated TreeItem checks (three compiler modes)
+=== lua-compat ===
+PASS 18 compatibility checks
+=== core ===
+PASS HTTP truncations, malformed framing, TP complete / gap / overlap
+=== bulk-udp ===
+PASS 30,000 mixed UDP/fragment/native-port rows, dictionary remapping and unaligned bulk append
+=== plugin-diagnostics-rc48 ===
+PASS intentional TDZ: registration / packet / detail / PDU, exact source lines; 8 real PCAP worker frames, exported diagnostics counters, healthy recovery, valid Lua groups shadowing
+{
+  "registration": "ReferenceError: Cannot access 'groups' before initialization [JS registration · init-failure.js:2:16]",
+  "packet": {
+    "frame": 1,
+    "error": "ReferenceError: Cannot access 'groups' before initialization [packet decode · runtime-failure.js:4:20]"
+  },
+  "matched": 8,
+  "decoded": 1,
+  "errors": 7
+}
+PASS cold-start regression: original order reproduces coGroups TDZ; fixed order completes actual empty-capture indexUnified/reset chain
+PASS actual RC47 startup source reproduces: Plugin startup error: Cannot access 'coGroups' before initialization

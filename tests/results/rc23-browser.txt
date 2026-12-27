@@ -1,0 +1,22 @@
+=== websocket-append
+PCAP live: 5 + 12 packets, no time dialog, display filter retained, byte-exact save
+PCAPNG live: 5 + 6 + 6 packets, two endian sections, IDB 1 with nanosecond timestamps, incomplete tail excluded
+Normal file Time Explorer preserved; zero page errors
+=== websocket-continuous
+TRDP [{'comid': 1001, 'ids': [8, 23], 'cycles': {'n': 1, 'min': 15.000104904174805, 'mean': 15.000104904174805, 'p50': 15.000104904174805, 'p95': 15.000104904174805, 'p99': 15.000104904174805, 'max': 15.000104904174805}}]
+Single capture, continuous frames, IPv4/IPv6 completed across chunks, HTTP/WebSocket rebuilt, TRDP cycle, pause/resume, open timeline and byte-exact raw data passed
+=== websocket-live-controls
+PASS: stable Open/Apply during live imports, connected/disconnected LED, auto-scroll toggle, horizontal/vertical position, one bulk refresh per chunk, ordinary busy styling unchanged
+=== websocket-live-views
+Open signal and dashboard redraw, final flush while paused, live workspace byte-exact and reference/comment restored
+=== rc22-browser
+17 loaded packets scanned · 54 available rules · snapshot, Refresh after live changes
+Severity	Protocol	Finding	Capture	Count	First frame	Action
+Error	TRDP	Unresolved sequence gap	communication-analysis.pcap	1	16	Apply filter
+Warning	TCP	retransmission	communication-analysis.pcap	2	5	Apply filter
+Warning	TCP	rtt ambiguous	communication-analysis.pcap	1	6	Apply filter
+Warning	TCP	spurious retransmission	communication-analysis.pcap	1	7	Apply filter
+Warning	TCP	reused ports	communication-analysis.pcap	1	10	Apply filter
+Note	TCP	keep alive	communication-analysis.pcap	1	8	Apply filter
+Note	TCP	keep alive ack	communication-analysis.pcap	1	9	Apply filter
+PASS RC22 filter reference, search, insertion, suggestions, expert grouping and context filter

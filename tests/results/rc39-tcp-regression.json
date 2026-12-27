@@ -1,0 +1,123 @@
+{
+  "frames": 16094,
+  "pdus": 8000,
+  "bytes": 5240140,
+  "runs": [
+    {
+      "ms": 278.40000000037253,
+      "analysis": {
+        "reset": 0.2000000011175871,
+        "trdpPdus": 0,
+        "disabled": [
+          "syslog",
+          "checksums"
+        ],
+        "checksums": 0,
+        "transportIndex": 38.40000000037253,
+        "tcpWorkers": {
+          "workers": 0,
+          "jobs": 0,
+          "pdus": 0,
+          "fallbacks": 0,
+          "workerMs": 0
+        },
+        "applicationReassembly": 125.19999999925494,
+        "syslog": 0,
+        "someipTp": 0.19999999925494194,
+        "registry": 0.8000000007450581,
+        "tcpPerformance": 83.09999999962747,
+        "transactions": 14.700000001117587,
+        "trdpAnalysis": 0.3999999985098839,
+        "anomaliesAndCorrelation": 15.400000000372529
+      },
+      "workers": 1
+    },
+    {
+      "ms": 365.5,
+      "analysis": {
+        "reset": 0.09999999962747097,
+        "trdpPdus": 0,
+        "disabled": [
+          "syslog",
+          "checksums"
+        ],
+        "checksums": 0.09999999962747097,
+        "transportIndex": 31.199999999254942,
+        "tcpWorkers": {
+          "workers": 2,
+          "jobs": 10,
+          "pdus": 8000,
+          "fallbacks": 0,
+          "workerMs": 132.40000000037253
+        },
+        "applicationReassembly": 241,
+        "syslog": 0,
+        "someipTp": 0.30000000074505806,
+        "registry": 1.5,
+        "tcpPerformance": 58.90000000037253,
+        "transactions": 15.699999999254942,
+        "trdpAnalysis": 0.09999999962747097,
+        "anomaliesAndCorrelation": 16.600000001490116
+      },
+      "workers": 2
+    },
+    {
+      "ms": 255.59999999962747,
+      "analysis": {
+        "reset": 0.09999999962747097,
+        "trdpPdus": 0,
+        "disabled": [
+          "syslog",
+          "checksums"
+        ],
+        "checksums": 0,
+        "transportIndex": 18.09999999962747,
+        "tcpWorkers": {
+          "workers": 2,
+          "jobs": 10,
+          "pdus": 8000,
+          "fallbacks": 0,
+          "workerMs": 123.59999999776483
+        },
+        "applicationReassembly": 161.40000000037253,
+        "syslog": 0,
+        "someipTp": 0.09999999962747097,
+        "registry": 2.100000001490116,
+        "tcpPerformance": 56.29999999888241,
+        "transactions": 8.900000000372529,
+        "trdpAnalysis": 0,
+        "anomaliesAndCorrelation": 8.599999999627471
+      },
+      "workers": 2
+    },
+    {
+      "ms": 168.5,
+      "analysis": {
+        "reset": 0.09999999962747097,
+        "trdpPdus": 0,
+        "disabled": [
+          "syslog",
+          "checksums"
+        ],
+        "checksums": 0,
+        "transportIndex": 32,
+        "tcpWorkers": {
+          "workers": 0,
+          "jobs": 0,
+          "pdus": 0,
+          "fallbacks": 0,
+          "workerMs": 0
+        },
+        "applicationReassembly": 89.60000000149012,
+        "syslog": 0,
+        "someipTp": 0.09999999962747097,
+        "registry": 0.5,
+        "tcpPerformance": 32.5,
+        "transactions": 5.799999998882413,
+        "trdpAnalysis": 0.2000000011175871,
+        "anomaliesAndCorrelation": 7.699999999254942
+      },
+      "workers": 1
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+name: Reference dissector comparison (manual)
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: sudo apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y tshark
+      - run: tshark --version
+      - name: Validate bundled synthetic captures
+        shell: bash
+        run: |
+          mkdir -p reference-results
+          result=0
+          for file in opcua-services.pcap opcua-midstream.pcap continuous-trdp.pcap s7comm.pcap communication-analysis.pcap industrial-timing.pcap; do
+            node tools/validate-capture.mjs "tests/fixtures/$file" --require-reference >"reference-results/$file.json" || result=1
+          done
+          exit "$result"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reference-comparison-review
+          path: reference-results/

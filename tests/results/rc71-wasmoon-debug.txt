@@ -1,0 +1,5 @@
+PASS real Wasmoon/Lua 5.4 WASM, embedded assets SHA-256, runtime self-test, blocked JavaScript diagnosis, retry, real telemetry PCAP (10 frames), byte offsets and malformed short packet, worker cleanup
+PASS actual Lua engine dropdown/reload: no-plugin probe, plugin activation gating, error cleanup and explicit return to IR (DOM/controller adapter)
+PASS real Wasmoon debug.sethook, exact plugin source lines, locals, upvalues, call stack, decode result
+PASS production isolated replay controller, actual Wasmoon and JavaScript worker adapters, returned memory and cleanup
+PASS real Wasmoon trace cap preserves normal decode result

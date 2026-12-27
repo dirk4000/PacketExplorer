@@ -1,0 +1,7 @@
+PASS ctelemetry: real compiled activation, PDU values, Settings save/export/import, cold start and workspace restore validation
+PASS cTelemetry: real compiled activation, PDU values, Settings save/export/import, cold start and workspace restore validation
+PASS tree-only accepted/rejected protocol with no fields; legacy catalog and namespaced fields; strict reserved/invalid bare field validation
+PASS lua: real raw IPv4 PCAP with out-of-order IP reassembly, canonical and scoped fields, zero/false, protocol-only accepted result, rejected/incomplete/other port, autocomplete, named filters, columns, reindex and disabled reassembly; virtual row and cross-fragment byte highlighting, physical UDP tree without duplicated fields
+PASS js: real raw IPv4 PCAP with out-of-order IP reassembly, canonical and scoped fields, zero/false, protocol-only accepted result, rejected/incomplete/other port, autocomplete, named filters, columns, reindex and disabled reassembly; virtual row and cross-fragment byte highlighting, physical UDP tree without duplicated fields
+PASS converted: real raw IPv4 PCAP with out-of-order IP reassembly, canonical and scoped fields, zero/false, protocol-only accepted result, rejected/incomplete/other port, autocomplete, named filters, columns, reindex and disabled reassembly; virtual row and cross-fragment byte highlighting, physical UDP tree without duplicated fields
+PASS same-frame TCP sibling isolation, native protocol autocomplete, JS/Designer acceptance and failure semantics

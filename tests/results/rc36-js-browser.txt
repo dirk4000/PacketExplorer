@@ -1,0 +1,18 @@
+Plugin	Role	Status	Registered routes	Reason
+telemetry.js	JavaScript	Accepted	UDP 32070 (telemetry)	—
+length-framed.js	JavaScript	Accepted	TCP 32071 (control)	—
+custom-framing.js	JavaScript	Accepted	TCP 32072 (variable)	—
+[{'id': 1, 'udp': 'decoded', 'speed': 42.300000000000004, 'tcp': None, 'pdu': None, 'variable': None}, {'id': 2, 'udp': 'decoded', 'speed': -10, 'tcp': None, 'pdu': None, 'variable': None}, {'id': 3, 'udp': 'rejected', 'speed': None, 'tcp': None, 'pdu': None, 'variable': None}, {'id': 4, 'udp': None, 'speed': None, 'tcp': None, 'pdu': None, 'variable': None}, {'id': 5, 'udp': None, 'speed': None, 'tcp': 'no_payload', 'pdu': None, 'variable': None}, {'id': 6, 'udp': None, 'speed': None, 'tcp': 'awaiting_pdu', 'pdu': None, 'variable': None}, {'id': 7, 'udp': None, 'speed': None, 'tcp': 'awaiting_pdu', 'pdu': [7, 8], 'variable': None}, {'id': 8, 'udp': None, 'speed': None, 'tcp': 'no_payload', 'pdu': None, 'variable': None}, {'id': 9, 'udp': None, 'speed': None, 'tcp': 'awaiting_pdu', 'pdu': 7, 'variable': None}, {'id': 10, 'udp': None, 'speed': None, 'tcp': None, 'pdu': None, 'variable': None}, {'id': 11, 'udp': None, 'speed': None, 'tcp': None, 'pdu': None, 'variable': None}, {'id': 12, 'udp': None, 'speed': None, 'tcp': None, 'pdu': None, 'variable': 123}]
+[{'kind': 'TCP PDU', 'protocol': 'JS control', 'frames': [6, 7], 'fields': {'js.control.type': 1, 'js.control.request_id': 7, 'js.control.value': [42, -7], 'js.control.response': False, 'js.control.status': 'decoded'}}, {'kind': 'TCP PDU', 'protocol': 'JS control', 'frames': [7], 'fields': {'js.control.type': 2, 'js.control.request_id': 8, 'js.control.value': 99, 'js.control.response': False, 'js.control.status': 'decoded'}}, {'kind': 'TCP PDU', 'protocol': 'JS control', 'frames': [9], 'fields': {'js.control.type': 129, 'js.control.request_id': 7, 'js.control.value': 0, 'js.control.response': True, 'js.control.status': 'decoded'}}, {'kind': 'TCP PDU', 'protocol': 'JS variable', 'frames': [11, 12], 'fields': {'js.variable.flags': 1, 'js.variable.timestamp': 123, 'js.variable.body_length': 3, 'js.variable.first_byte': 120, 'js.variable.status': 'decoded'}}]
+PASS js.telemetry.speed > 0
+PASS js.telemetry.sample == -45
+PASS js.telemetry.status == "rejected"
+PASS pdu.js.control.request_id == 7
+PASS pdu.js.control.value == 99
+PASS pdu.js.variable.timestamp == 123
+PASS pdu.js.control.response == 1
+Engine / plugin	Route	Protocol	Matched	Decoded with fields	No fields	Rejected / errors	Other / pending	Warnings	First reason / frame
+JavaScript / telemetry.js	UDP 32070	telemetry	3	2	0	1	0	0	—
+JavaScript / length-framed.js	TCP 32071	control	5	2	0	0	3	0	—
+JavaScript / custom-framing.js	TCP 32072	variable	3	1	0	0	2	0	—
+PASS JS browser: trust opt-in, import, TCP PDU reassembly, filters, registration, disable

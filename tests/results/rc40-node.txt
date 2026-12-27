@@ -1,0 +1,100 @@
+--- tests/basic-network.mjs
+PASS syslog RFC5424 and default disabled
+PASS 17 basic protocol frames, field filters, every truncated prefix, bulk worker parity and split TCP DNS
+--- tests/bulk-udp.mjs
+PASS 30,000 mixed UDP/fragment/native-port rows, dictionary remapping and unaligned bulk append
+--- tests/core.mjs
+PASS HTTP truncations, malformed framing, TP complete / gap / overlap
+--- tests/decode-as.mjs
+PASS Decode As alternate ports, original header ports, directional Modbus, reassembly, explicit Data, rule ordering, validation and bulk parity
+PASS RC25 63 independent source/destination/both matches across 21 protocol/transport combinations, conflicting standard ports, diagnostics and column parity
+PASS RC31 forced UDP 9999: valid PRI, missing/invalid PRI, binary rejection, empty payload, strict default and column parity (21 cases)
+PASS RC31 RFC5424 structured data: 8 cases, multiple elements, repeated params, escapes, NIL, absent MSG, BOM, warnings, filter and column parity
+--- tests/dissector-profile.mjs
+PASS profile disabled, outcomes, stages, worker batch deltas, merge, no double count
+--- tests/filter-rc17.mjs
+PASS 40 filter semantics, 8 invalid expressions
+--- tests/http-websocket.mjs
+PASS HTTP HEAD / chunked bodies, verified WS upgrade, masks, continuation, ping, malformed and truncated frames
+--- tests/industrial-analysis.mjs
+PASS RC20: PRP and HSR pairing, wraparound, missing/duplicate candidates, capture isolation, PTP correlation/identity/one-step, MRP transitions, LLDP withdrawal and row cap
+--- tests/industrial.mjs
+PASS industrial protocols, structured values, split Modbus PDU, transaction events, bulk parity, all truncation prefixes and filters
+--- tests/input-hardening.mjs
+PASS 50 input hardening checks (valid controls and malformed PCAP/PCAPNG, Lua, ZIP)
+--- tests/js-dissectors.mjs
+PASS JS registration, bidirectional dispatch, repeated values, rejection, framing, atomic errors
+--- tests/js-worker.mjs
+PASS 12000 mixed frames / 7273 worker calls: fast + standard/VLAN, fragments, source/destination precedence, metadata, repeated fields, rejection, atomic errors, multi-batch merge
+--- tests/lua-bitops.mjs
+PASS 32 native bit/integer cases, 4 errors, in 3 compiler modes
+--- tests/lua-budget.mjs
+PASS IR selectable budget: legitimate long loops, per-call reset, infinite loops bounded, invalid values rejected (three modes)
+--- tests/lua-buffers.mjs
+PASS 54 buffer, multi-assignment/return, field constructor and nested dissector checks
+--- tests/lua-compat.mjs
+PASS 18 compatibility checks
+--- tests/lua-enum.mjs
+PASS 45 enum mapping checks in native, optimized and generic modes
+--- tests/lua-field-array.mjs
+PASS dynamic ProtoField arrays, computed numeric/string keys, packet-local table assignment, persistent table guard, limits and validation in all 3 compiler modes
+--- tests/lua-for.mjs
+PASS numeric for: dynamic payload bounds, signed steps, scope, nesting, break, return, evaluated-once bounds, overflow edge, budget and security checks; 3 compiler modes
+PASS samples-loop.lua + PCAP fixture (valid, negative values, empty, truncated)
+--- tests/lua-generated.mjs
+PASS 9 generated TreeItem checks (three compiler modes)
+--- tests/lua-gmatch.mjs
+PASS gmatch: 21 semantic + 3 failure cases in 3 modes, repeated packet decode
+--- tests/lua-ipairs.mjs
+PASS ipairs: 13 semantics cases, 7 failure/limit checks, load-time fields and PCAP fixture in 3 compiler modes
+--- tests/lua-ir.mjs
+PASS IR: telemetry parity, module cache/graph, missing/cyclic/dynamic requires, bounds, wide values, recursion, static state and blocked globals
+{"n":10000,"ms":16.48151800000001,"checksum":420000}
+{"n":100000,"ms":107.476182,"checksum":4200000}
+--- tests/lua-native.mjs
+Native layout [{"protocol":"psdemo","engine":"Native fixed layout","layout":[{"op":"length-guard","minLength":8},{"op":"expert","name":"psdemo.short","conditional":true},{"op":"field","name":"psdemo.kind","type":"uint8","offset":0,"length":1,"littleEndian":false,"mask":null,"conditional":false},{"op":"field","name":"psdemo.flags","type":"uint8","offset":1,"length":1,"littleEndian":false,"mask":null,"conditional":false},{"op":"field","name":"psdemo.ready","type":"bool","offset":1,"length":1,"littleEndian":false,"mask":1,"conditional":false},{"op":"field","name":"psdemo.seq","type":"uint16","offset":2,"length":2,"littleEndian":false,"mask":null,"conditional":false},{"op":"field","name":"psdemo.value","type":"float","offset":4,"length":4,"littleEndian":true,"mask":null,"conditional":false}]}]
+PASS native differential cases: 6895 (each compared with generic and optimized IR)
+{"n":100000,"rounds":5,"times":{"generic":[743.902065,740.4832390000001,744.4177679999998,720.677968,724.0605189999997],"optimized":[521.0792739999999,547.8337449999999,553.66896,533.5581629999997,553.9266179999995],"native":[111.13856800000008,110.64851399999998,109.42291700000078,109.15598200000022,107.96527699999933]},"medians":{"generic":740.4832390000001,"optimized":547.8337449999999,"native":109.42291700000078}}
+--- tests/lua-opt.mjs
+PASS differential comparisons: 4649 optimization sites: { rangeFieldSites: 5, rangeReadSites: 1, constantSites: 0 }
+{"n":100000,"rounds":5,"times":{"generic":[732.777091,771.0988509999997,723.8706659999998,711.6015579999994,698.5312020000001],"optimized":[532.136456,524.473395,510.4150199999999,512.7339309999998,506.38034700000026]},"medianGeneric":723.8706659999998,"medianOptimized":512.7339309999998,"speedup":1.4117861569805104,"checksum":42000000}
+--- tests/lua-pairs-length.mjs
+PASS pairs/length: 23 semantics, 8 failure/limit cases, load-time fields and PCAP fixture in 3 compiler modes
+--- tests/lua-port-rc40.mjs
+PASS compat-generated 550 cases 4 expected errors 5 presentation notes
+PASS compat-gmatch 550 cases 0 expected errors 1 presentation notes
+PASS compat-simple 550 cases 0 expected errors 9 presentation notes
+PASS diagnostics-9999 550 cases 2 expected errors 0 presentation notes
+PASS enum-mapping 550 cases 0 expected errors 0 presentation notes
+PASS field-array 550 cases 0 expected errors 1 presentation notes
+PASS field-ipairs 550 cases 0 expected errors 1 presentation notes
+PASS field-pairs 550 cases 0 expected errors 1 presentation notes
+PASS field-table 550 cases 0 expected errors 1 presentation notes
+PASS field-while-repeat 550 cases 0 expected errors 1 presentation notes
+PASS samples-loop 550 cases 0 expected errors 3 presentation notes
+PASS helper 550 cases 0 expected errors 0 presentation notes
+PASS 6600 Lua/JS cases; 6 expected errors
+--- tests/lua-port.mjs
+PASS 2566 Lua-to-JS field comparison and incomplete-draft checks
+--- tests/lua-string.mjs
+PASS string library: 58 semantic cases and 18 failure/limit cases in 3 compiler modes
+PASS field-string.lua + PCAP fixture (mixed endian, text, short packet) in 3 compiler modes
+--- tests/lua-table.mjs
+PASS table library: 29 semantic cases, 22 failure/limit cases, load-time fields and PCAP fixture in 3 compiler modes
+--- tests/lua-while-repeat.mjs
+PASS while/repeat: 17 semantics cases, 14 failure/limit cases, load-time fields and PCAP fixture in 3 compiler modes
+--- tests/lua-worker.mjs
+PASS Lua worker bridge (fake engine): metadata, scalar allowlist, wide string, per-packet error
+--- tests/multicast.mjs
+PASS TRDP MD multicast, repeated reply, timeout, pending
+--- tests/opcua.mjs
+PASS indexed UA array-of-structures, nested Variant arrays, StatusCode and exact indexed filters
+PASS 20 complete service bodies, all prefix truncations, values, statuses, notification, chunks, security policy
+--- tests/rc21.mjs
+PASS RC21: handshake RTT, prior-send interval, spurious retransmission, keep-alive and ACK, reused tuple, supervision TLVs, MRP/PD gaps with capture isolation and explicit cycle
+--- tests/rc39-anomaly.mjs
+PASS empty/reset columns, appended diagnostics, TCP RTT, TRDP cycle/burst/tail, transaction timeout; exact optimized/unoptimized results
+--- tests/standard-headers.mjs
+PASS PCAPNG interface names in both readers, multi-section IDs, VLAN/DSCP/ECN, TCP flags and raw sequence, stream timing, IPv4/IPv6/TCP/UDP checksum including bad/absent/truncated, filter semantics
+--- tests/wasmoon-loader.mjs
+PASS loader routing and staged errors (fake Wasmoon engine)

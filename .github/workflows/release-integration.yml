@@ -1,0 +1,59 @@
+name: Real dependency release gates (manual)
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  real-libraries:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            browser: chromium
+          - os: windows-latest
+            browser: chrome
+          - os: windows-latest
+            browser: msedge
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -r tests/requirements.txt
+      - if: runner.os == 'Linux'
+        run: python -m playwright install --with-deps chromium
+      - if: runner.os == 'Windows'
+        run: python -m playwright install chromium ${{ matrix.browser }}
+      - run: python tools/fetch_w2ui.py --assets upstream-w2ui --out PacketExplorer-offline.html
+      - run: python tests/lua-watch-browser.py upstream-w2ui/w2ui-2.0.es6.min.js upstream-w2ui/w2ui-2.0.min.css
+      - run: python tests/mobile-dialogs.py upstream-w2ui/w2ui-2.0.es6.min.js upstream-w2ui/w2ui-2.0.min.css
+      - run: python tests/w2ui-real.py --browser ${{ matrix.browser }} --origin localhost --screenshot screenshots/online.png
+      - run: python tests/w2ui-real.py --browser ${{ matrix.browser }} --origin file
+      - run: python tests/w2ui-real.py --browser ${{ matrix.browser }} --origin localhost --offline-html PacketExplorer-offline.html --screenshot screenshots/offline.png
+      - run: python tests/w2ui-real.py --browser ${{ matrix.browser }} --origin file --offline-html PacketExplorer-offline.html
+      - run: python tests/message-rows-browser.py lua --real --browser ${{ matrix.browser }}
+      - run: python tests/message-rows-browser.py converted --offline-html PacketExplorer-offline.html --browser ${{ matrix.browser }}
+      - run: python tests/trdp-detail-rc132-browser.py --assets upstream-w2ui
+      - run: python tests/qa-detail-corpus-rc133-browser.py --assets upstream-w2ui
+      - run: python tests/qa-analysis-workflow-rc134-browser.py --assets upstream-w2ui
+      - run: python tests/qa-live-soak-rc136-browser.py --assets upstream-w2ui
+      - run: python tests/wasmoon-live.py
+      - if: runner.os == 'Linux'
+        run: python tests/doc-screenshots.py --assets upstream-w2ui --out screenshots/gallery
+      - if: runner.os == 'Linux'
+        run: python tests/analysis-dialogs-rc93-browser.py --assets upstream-w2ui --out screenshots/analysis-dialogs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dependency-validation-${{ matrix.browser }}
+          path: |
+            screenshots/
+            upstream-w2ui/provenance.json
+            upstream-w2ui/LICENSE.txt
+          if-no-files-found: warn

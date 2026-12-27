@@ -1,0 +1,6 @@
+IP_WIRE_CACHE {"groups":4096,"cold":{"ms":55.310795000000326,"reads":12288,"bytesRead":212992},"warm":{"ms":27.981685000000653,"reads":0,"bytesRead":0},"cache":{"entries":4096,"estimatedBytes":1261568,"limitBytes":8388608,"maxEntries":16384,"hits":4096,"misses":4096,"evictions":0}}
+PASS affected fragment group replay, full replay parity, ID reuse, timeout, conflict, no-fragment append, overlapping-cursor fallback, bounded immutable byte cache
+LATE_FRAGMENT_BENCH {"n":20002,"incremental":{"ms":4.110779000000093,"reads":3,"bytesRead":52,"mode":"append","appendedPackets":1,"newFragments":1,"resumedGroups":1,"reusedGroups":10000,"analyzedFragments":2},"full":{"ms":312.81500200000005,"reads":30003,"bytesRead":520052}}
+APPEND_WITHOUT_FRAGMENT {"n":20011,"incremental":{"ms":0.6676680000000488,"reads":0,"bytesRead":0,"mode":"append","appendedPackets":1,"newFragments":0,"resumedGroups":0,"reusedGroups":10005,"analyzedFragments":0},"full":{"ms":312.8396280000002,"reads":30013,"bytesRead":520212}}
+PASS every-prefix incremental/full parity for real IPv4/IPv6 overlap, invalid, missing and atomic-fragment cases
+PASS zero-payload TCP segments do not read capture bytes; {"ackCount":100000,"reads":1,"ms":17.94812600000023}

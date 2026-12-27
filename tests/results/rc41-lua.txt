@@ -1,0 +1,61 @@
+--- tests/lua-bitops.mjs
+PASS 32 native bit/integer cases, 4 errors, in 3 compiler modes
+--- tests/lua-budget.mjs
+PASS IR selectable budget: legitimate long loops, per-call reset, infinite loops bounded, invalid values rejected (three modes)
+--- tests/lua-buffers.mjs
+PASS 54 buffer, multi-assignment/return, field constructor and nested dissector checks
+--- tests/lua-compat.mjs
+PASS 18 compatibility checks
+--- tests/lua-enum.mjs
+PASS 45 enum mapping checks in native, optimized and generic modes
+--- tests/lua-field-array.mjs
+PASS dynamic ProtoField arrays, computed numeric/string keys, packet-local table assignment, persistent table guard, limits and validation in all 3 compiler modes
+--- tests/lua-for.mjs
+PASS numeric for: dynamic payload bounds, signed steps, scope, nesting, break, return, evaluated-once bounds, overflow edge, budget and security checks; 3 compiler modes
+PASS samples-loop.lua + PCAP fixture (valid, negative values, empty, truncated)
+--- tests/lua-generated.mjs
+PASS 9 generated TreeItem checks (three compiler modes)
+--- tests/lua-gmatch.mjs
+PASS gmatch: 21 semantic + 3 failure cases in 3 modes, repeated packet decode
+--- tests/lua-ipairs.mjs
+PASS ipairs: 13 semantics cases, 7 failure/limit checks, load-time fields and PCAP fixture in 3 compiler modes
+--- tests/lua-ir.mjs
+PASS IR: telemetry parity, module cache/graph, missing/cyclic/dynamic requires, bounds, wide values, recursion, static state and blocked globals
+{"n":10000,"ms":14.382310999999987,"checksum":420000}
+{"n":100000,"ms":110.749282,"checksum":4200000}
+--- tests/lua-native.mjs
+Native layout [{"protocol":"psdemo","engine":"Native fixed layout","layout":[{"op":"length-guard","minLength":8},{"op":"expert","name":"psdemo.short","conditional":true},{"op":"field","name":"psdemo.kind","type":"uint8","offset":0,"length":1,"littleEndian":false,"mask":null,"conditional":false},{"op":"field","name":"psdemo.flags","type":"uint8","offset":1,"length":1,"littleEndian":false,"mask":null,"conditional":false},{"op":"field","name":"psdemo.ready","type":"bool","offset":1,"length":1,"littleEndian":false,"mask":1,"conditional":false},{"op":"field","name":"psdemo.seq","type":"uint16","offset":2,"length":2,"littleEndian":false,"mask":null,"conditional":false},{"op":"field","name":"psdemo.value","type":"float","offset":4,"length":4,"littleEndian":true,"mask":null,"conditional":false}]}]
+PASS native differential cases: 6895 (each compared with generic and optimized IR)
+{"n":100000,"rounds":5,"times":{"generic":[788.1001470000001,737.9018140000003,725.6350240000002,758.0721149999999,753.0533510000005],"optimized":[533.500133,528.814805,522.7950490000003,523.1091189999997,522.7828060000002],"native":[118.99015099999974,111.87530700000025,120.04896000000008,110.72587300000032,114.0586600000006]},"medians":{"generic":753.0533510000005,"optimized":523.1091189999997,"native":114.0586600000006}}
+--- tests/lua-opt.mjs
+PASS differential comparisons: 4649 optimization sites: { rangeFieldSites: 5, rangeReadSites: 1, constantSites: 0 }
+{"n":100000,"rounds":5,"times":{"generic":[811.3453069999999,712.7503000000002,702.0002370000002,741.589543,670.981315],"optimized":[527.876123,535.6992859999998,513.8142429999998,646.0194470000006,485.84585700000025]},"medianGeneric":712.7503000000002,"medianOptimized":527.876123,"speedup":1.3502226544162146,"checksum":42000000}
+--- tests/lua-pairs-length.mjs
+PASS pairs/length: 23 semantics, 8 failure/limit cases, load-time fields and PCAP fixture in 3 compiler modes
+--- tests/lua-port-rc40.mjs
+PASS compat-generated 550 cases 4 expected errors 5 presentation notes
+PASS compat-gmatch 550 cases 0 expected errors 1 presentation notes
+PASS compat-simple 550 cases 0 expected errors 9 presentation notes
+PASS diagnostics-9999 550 cases 2 expected errors 0 presentation notes
+PASS enum-mapping 550 cases 0 expected errors 0 presentation notes
+PASS field-array 550 cases 0 expected errors 1 presentation notes
+PASS field-ipairs 550 cases 0 expected errors 1 presentation notes
+PASS field-pairs 550 cases 0 expected errors 1 presentation notes
+PASS field-table 550 cases 0 expected errors 1 presentation notes
+PASS field-while-repeat 550 cases 0 expected errors 1 presentation notes
+PASS samples-loop 550 cases 0 expected errors 3 presentation notes
+PASS helper 550 cases 0 expected errors 0 presentation notes
+PASS 6600 Lua/JS cases; 6 expected errors
+--- tests/lua-port-rc41.mjs
+PASS 2048 Lua/JS comparisons, TCP framing guard, raw function diagnostic, static multiassignment and forward declaration
+--- tests/lua-port.mjs
+PASS 2566 Lua-to-JS field comparison and incomplete-draft checks
+--- tests/lua-string.mjs
+PASS string library: 58 semantic cases and 18 failure/limit cases in 3 compiler modes
+PASS field-string.lua + PCAP fixture (mixed endian, text, short packet) in 3 compiler modes
+--- tests/lua-table.mjs
+PASS table library: 29 semantic cases, 22 failure/limit cases, load-time fields and PCAP fixture in 3 compiler modes
+--- tests/lua-while-repeat.mjs
+PASS while/repeat: 17 semantics cases, 14 failure/limit cases, load-time fields and PCAP fixture in 3 compiler modes
+--- tests/lua-worker.mjs
+PASS Lua worker bridge (fake engine): metadata, scalar allowlist, wide string, per-packet error

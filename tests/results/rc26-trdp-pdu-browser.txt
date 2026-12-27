@@ -1,0 +1,3 @@
+PASS demo TRDP XML: identical frame IDs, scaled/raw values, numeric and existence filters: 42
+PASS complete UDP and reconstructed IPv4 completion frame; truncated and first fragment excluded
+PASS plugin disable/re-enable and fast mode: only complete unfragmented UDP PD remains

@@ -1,0 +1,28 @@
+{
+  "build": "0.13.0-rc.94",
+  "sha256": "e755ee0e91013a3c350facba951307716c8402208dde1ae3dea9da0c053a6270",
+  "frameCount": 50,
+  "scope": "physical frames parsed",
+  "wire": {
+    "checked": 550,
+    "countByField": {
+      "ip.len": 50,
+      "ip.id": 50,
+      "ip.proto": 50,
+      "udp.srcport": 50,
+      "udp.dstport": 50,
+      "udp.length": 50,
+      "trdp.sequence": 50,
+      "trdp.version": 50,
+      "trdp.msgtype": 50,
+      "trdp.comid": 50,
+      "trdp.dataset_length": 50
+    },
+    "issueCount": 0,
+    "issues": [],
+    "limited": false
+  },
+  "reference": {
+    "status": "unavailable"
+  }
+}

@@ -1,0 +1,46 @@
+=== tests/lua-pairs-length.mjs
+PASS pairs/length: 23 semantics, 8 failure/limit cases, load-time fields and PCAP fixture in 3 compiler modes
+=== tests/lua-port-rc40.mjs
+PASS compat-generated 550 cases 4 expected errors 5 presentation notes
+PASS compat-gmatch 550 cases 0 expected errors 1 presentation notes
+PASS compat-simple 550 cases 0 expected errors 9 presentation notes
+PASS diagnostics-9999 550 cases 2 expected errors 0 presentation notes
+PASS enum-mapping 550 cases 0 expected errors 0 presentation notes
+PASS field-array 550 cases 0 expected errors 1 presentation notes
+PASS field-ipairs 550 cases 0 expected errors 1 presentation notes
+PASS field-pairs 550 cases 0 expected errors 1 presentation notes
+PASS field-table 550 cases 0 expected errors 1 presentation notes
+PASS field-while-repeat 550 cases 0 expected errors 1 presentation notes
+PASS samples-loop 550 cases 0 expected errors 3 presentation notes
+PASS helper 550 cases 0 expected errors 0 presentation notes
+PASS 6600 Lua/JS cases; 6 expected errors
+=== tests/lua-port-rc41.mjs
+PASS 2048 Lua/JS comparisons, TCP framing guard, raw function diagnostic, static multiassignment and forward declaration
+=== tests/lua-port-rc42.mjs
+PASS canonical TCP framing, fixed/LE variants, bidirectional routes, incomplete segment guard, four unsupported framing patterns rejected
+=== tests/lua-port-rc43.mjs
+PASS 3072 modular, standalone, and module-derived field comparisons (TCP/UDP, both directions, short packets), missing/cyclic modules rejected
+=== tests/lua-port.mjs
+PASS 2566 Lua-to-JS field comparison and incomplete-draft checks
+=== tests/lua-string.mjs
+PASS string library: 58 semantic cases and 18 failure/limit cases in 3 compiler modes
+PASS field-string.lua + PCAP fixture (mixed endian, text, short packet) in 3 compiler modes
+=== tests/lua-table.mjs
+PASS table library: 29 semantic cases, 22 failure/limit cases, load-time fields and PCAP fixture in 3 compiler modes
+=== tests/lua-while-repeat.mjs
+PASS while/repeat: 17 semantics cases, 14 failure/limit cases, load-time fields and PCAP fixture in 3 compiler modes
+=== tests/lua-worker.mjs
+PASS Lua worker bridge (fake engine): metadata, scalar allowlist, wide string, per-packet error
+=== tests/multicast.mjs
+PASS TRDP MD multicast, repeated reply, timeout, pending
+=== tests/opcua.mjs
+PASS indexed UA array-of-structures, nested Variant arrays, StatusCode and exact indexed filters
+PASS 20 complete service bodies, all prefix truncations, values, statuses, notification, chunks, security policy
+=== tests/rc21.mjs
+PASS RC21: handshake RTT, prior-send interval, spurious retransmission, keep-alive and ACK, reused tuple, supervision TLVs, MRP/PD gaps with capture isolation and explicit cycle
+=== tests/rc39-anomaly.mjs
+PASS empty/reset columns, appended diagnostics, TCP RTT, TRDP cycle/burst/tail, transaction timeout; exact optimized/unoptimized results
+=== tests/standard-headers.mjs
+PASS PCAPNG interface names in both readers, multi-section IDs, VLAN/DSCP/ECN, TCP flags and raw sequence, stream timing, IPv4/IPv6/TCP/UDP checksum including bad/absent/truncated, filter semantics
+=== tests/wasmoon-loader.mjs
+PASS loader routing and staged errors (fake Wasmoon engine)

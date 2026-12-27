@@ -1,0 +1,8 @@
+RC108 external Windows Chromium report 2026-12-21 (user-provided ZIP)
+index SHA-256 verified: 6f75fb39474f3982951b7afbb5e8a48a9b8ea8a6185a731ff5d98ebdaeb72907
+4/4 setup PASS, 22/23 browser PASS, 0 timeout/error/not-run within standard suite
+FAIL tests/sdu-rc107-browser.py: line 45, legacy-mode expected [bad,frame]
+Log did not report actual frame IDs or prefix. Independent Node reproduction: Lua IR flat values last occurrence only in RC107 and RC108; JS worker flat matches as expected. Corrected for SDU-opted-in Lua IR in RC109.
+100k simple synthetic UDP packets: import total 428.1 ms; warm ordinary filter median 17.95 ms (performance.py uses grid stub); actual W2UI filter-interaction test on 100k: warm apply 27.1–29.6 ms approx; 50k matches.
+Live WebSocket: 3 browser-side timing samples, avg 76.4ms, p95/max 109ms; not remote or browser paint latency.
+The separate 100k/300k SDU benchmark was not requested/executed.

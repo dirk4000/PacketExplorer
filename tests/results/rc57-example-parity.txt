@@ -1,0 +1,5 @@
+PASS print initialization, packet, helpers, nil/boolean/format/empty, rejected data, frame context, opt-in, limits, worker plan and original decoded fields
+PASS Wasmoon worker print bridge (fake engine): initialization, frame metadata, error and disabled state
+PASS real four-frame UDP example with exact Lua/JS print and Protocol Fields parity
+PASS native TCP prefix probe print output and desegment semantics
+PASS actual diagnostics handlers with DOM stubs: enable, re-decode selected frame, clear, disable

@@ -1,0 +1,10 @@
+PASS Field/FieldInfo callable and properties, native header snapshot, repeated/missing fields, real PCAP native decoder, no stale data, no imaginary offsets, trace, framed-stage exclusion, framenum constructors, JS migration/rejection
+PASS GUID network/little endian, exact highlighted width, truncated rejection
+PASS production Lua indexer with decoded telemetry PCAP: native field inputs and indexed output
+PASS real Wasmoon/Lua 5.4 WASM, embedded assets SHA-256, runtime self-test, blocked JavaScript diagnosis, retry, real telemetry PCAP (10 frames), byte offsets and malformed short packet, worker cleanup
+PASS actual Lua engine dropdown/reload: no-plugin probe, plugin activation gating, error cleanup and explicit return to IR (DOM/controller adapter)
+PASS real Wasmoon debug.sethook, exact plugin source lines, locals, upvalues, call stack, decode result
+PASS production isolated replay controller, actual Wasmoon and JavaScript worker adapters, returned memory and cleanup
+PASS real Wasmoon trace cap preserves normal decode result
+PASS real Wasmoon legacy ProtoField.bytes, ProtoField.new(ftypes.BYTES), display bases, ByteArray and byte ranges
+PASS actual Wasmoon Field.new/FieldInfo, multi-return native header values, generated range behavior, packet context isolation, IPv6/CHAR and framenum

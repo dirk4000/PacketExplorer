@@ -1,0 +1,11 @@
+External RC96 Windows Chromium report — sanitized summary
+Setup: 4 PASS; browser: 10 PASS, 8 FAIL, 0 TIMEOUT, 0 ERROR; 0 NOT RUN.
+005/006 w2ui-real HTTP/file: clicked frozen table placeholder intercepted by data pane.
+007 analysis-dialogs: clicked spacer col=start, intercepted by actual data cell.
+008 mobile-dialogs / 009 lua-watch: Python Windows cp1252 failed decoding UTF-8 HTML (byte 0x81).
+010 wasmoon-desegment: first IR stage produced four segment-sized empty PDUs instead of two messages.
+014 reconstructed-events: first IR stage had no projected NOTE severity.
+016 js-tree: outdated name "JavaScript protocol tree"; current UI uses "JavaScript · …".
+RC98: normalize inherited/column-backed metadata for native TCP probe, reject missing response, use packed metadata in real PCAP integration. Before-fix RC97 integration with packed metadata fails; RC98 passes for IR/Wasmoon/JS.
+RC96 performance: 100k synthetic packets app import total 427 ms; six W2UI filter interactions grid return 26.4–35.4 ms, foreground frame opportunity 31.3–41.4 ms. Not physical screen latency.
+All actual RC98 browser checks need external confirmation.

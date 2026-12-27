@@ -1,0 +1,10 @@
+17 loaded packets scanned · 54 available rules · snapshot, Refresh after live changes
+Severity	Protocol	Finding	Capture	Count	First frame	Action
+Error	TRDP	Unresolved sequence gap	communication-analysis.pcap	1	16	Apply filter
+Warning	TCP	retransmission	communication-analysis.pcap	2	5	Apply filter
+Warning	TCP	rtt ambiguous	communication-analysis.pcap	1	6	Apply filter
+Warning	TCP	spurious retransmission	communication-analysis.pcap	1	7	Apply filter
+Warning	TCP	reused ports	communication-analysis.pcap	1	10	Apply filter
+Note	TCP	keep alive	communication-analysis.pcap	1	8	Apply filter
+Note	TCP	keep alive ack	communication-analysis.pcap	1	9	Apply filter
+PASS RC22 filter reference, search, insertion, suggestions, expert grouping and context filter

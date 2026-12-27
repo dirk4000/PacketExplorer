@@ -1,0 +1,1042 @@
+[
+  {
+    "bytes": 199880024,
+    "packets": 380000,
+    "fast": false,
+    "direct": false,
+    "elapsed_s": 3.789,
+    "prescan_s": 0.38,
+    "load": {
+      "packets": 380000,
+      "excluded": 0,
+      "bytes": 199880024,
+      "parallel": {
+        "workers": 2,
+        "batches": 119,
+        "workerCpuMs": 1245.6000000033528,
+        "jsPackets": 0,
+        "fallbacks": 0,
+        "warning": ""
+      },
+      "previews": 0,
+      "storage": {
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheIndexBytes": 0,
+        "fingerprintMs": 0,
+        "cacheWarning": "",
+        "mode": "file-backed",
+        "readers": [
+          {
+            "name": "syslog.pcap",
+            "fileBytes": 199880024,
+            "readBytes": 199891754,
+            "reads": 47,
+            "cacheHits": 380073,
+            "cacheBytes": 15330648,
+            "peakCacheBytes": 16777216
+          }
+        ]
+      },
+      "decodeAndReadMs": 2036.3999999985099,
+      "pluginMs": 1022.5,
+      "ipAnalysisMs": 0.19999999925494194,
+      "jsAnalysisMs": 0.30000000074505806,
+      "analysisSettings": {
+        "enabled": true,
+        "ip": true,
+        "application": true,
+        "someip": true,
+        "tcp": true,
+        "transactions": true,
+        "trdp": true,
+        "anomaly": true,
+        "correlation": true,
+        "syslog": false,
+        "checksums": false
+      },
+      "totalMs": 3364.2999999988824
+    },
+    "filter": {
+      "packets": 380000,
+      "matches": 380000,
+      "candidates": 380000,
+      "mode": "all",
+      "bitmap": {
+        "hits": 0,
+        "misses": 0,
+        "operations": 0,
+        "cacheEntries": 0,
+        "cacheBytes": 0
+      },
+      "scanMs": 3.799999998882413,
+      "displayedMs": 202.2000000011176,
+      "gridMs": 6.199999999254942,
+      "totalMs": 212.19999999925494
+    },
+    "analysis": {
+      "reset": 0.40000000037252903,
+      "trdpPdus": 0.09999999962747097,
+      "disabled": [
+        "syslog",
+        "checksums"
+      ],
+      "checksums": 0.09999999962747097,
+      "transportIndex": 145.40000000037253,
+      "tcpWorkers": {
+        "workers": 0,
+        "jobs": 0,
+        "pdus": 0,
+        "fallbacks": 0,
+        "workerMs": 0
+      },
+      "applicationReassembly": 59.70000000111759,
+      "syslog": 0,
+      "someipTp": 0.19999999925494194,
+      "registry": 1.800000000745058,
+      "tcpPerformance": 0.7999999988824129,
+      "transactions": 0.8000000007450581,
+      "trdpAnalysis": 0.09999999962747097,
+      "anomaliesAndCorrelation": 811.3000000007451
+    },
+    "errors": [],
+    "version": "RC38",
+    "run": 1
+  },
+  {
+    "bytes": 199880024,
+    "packets": 380000,
+    "fast": false,
+    "direct": false,
+    "elapsed_s": 3.352,
+    "prescan_s": 0.66,
+    "load": {
+      "packets": 380000,
+      "excluded": 0,
+      "bytes": 199880024,
+      "parallel": {
+        "workers": 2,
+        "batches": 119,
+        "workerCpuMs": 1308.1000000145286,
+        "jsPackets": 0,
+        "fallbacks": 0,
+        "warning": ""
+      },
+      "previews": 0,
+      "storage": {
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheIndexBytes": 0,
+        "fingerprintMs": 0,
+        "cacheWarning": "",
+        "mode": "file-backed",
+        "readers": [
+          {
+            "name": "syslog.pcap",
+            "fileBytes": 199880024,
+            "readBytes": 199891754,
+            "reads": 47,
+            "cacheHits": 380073,
+            "cacheBytes": 15330648,
+            "peakCacheBytes": 16777216
+          }
+        ]
+      },
+      "decodeAndReadMs": 2119.199999999255,
+      "pluginMs": 191.09999999962747,
+      "ipAnalysisMs": 0.09999999962747097,
+      "jsAnalysisMs": 0.30000000074505806,
+      "analysisSettings": {
+        "enabled": true,
+        "ip": true,
+        "application": true,
+        "someip": true,
+        "tcp": true,
+        "transactions": true,
+        "trdp": true,
+        "anomaly": true,
+        "correlation": true,
+        "syslog": false,
+        "checksums": false
+      },
+      "totalMs": 2646.5
+    },
+    "filter": {
+      "packets": 380000,
+      "matches": 380000,
+      "candidates": 380000,
+      "mode": "all",
+      "bitmap": {
+        "hits": 0,
+        "misses": 0,
+        "operations": 0,
+        "cacheEntries": 0,
+        "cacheBytes": 0
+      },
+      "scanMs": 3.299999998882413,
+      "displayedMs": 219.2000000011176,
+      "gridMs": 16.5,
+      "totalMs": 239
+    },
+    "analysis": {
+      "reset": 0.30000000074505806,
+      "trdpPdus": 0,
+      "disabled": [
+        "syslog",
+        "checksums"
+      ],
+      "checksums": 0.19999999925494194,
+      "transportIndex": 160.7000000011176,
+      "tcpWorkers": {
+        "workers": 0,
+        "jobs": 0,
+        "pdus": 0,
+        "fallbacks": 0,
+        "workerMs": 0
+      },
+      "applicationReassembly": 11.400000000372529,
+      "syslog": 0,
+      "someipTp": 0.19999999925494194,
+      "registry": 1.300000000745058,
+      "tcpPerformance": 0.900000000372529,
+      "transactions": 0.6999999992549419,
+      "trdpAnalysis": 0.09999999962747097,
+      "anomaliesAndCorrelation": 10.200000001117587
+    },
+    "errors": [],
+    "version": "RC39",
+    "run": 1
+  },
+  {
+    "bytes": 199880024,
+    "packets": 380000,
+    "fast": false,
+    "direct": false,
+    "elapsed_s": 3.485,
+    "prescan_s": 0.572,
+    "load": {
+      "packets": 380000,
+      "excluded": 0,
+      "bytes": 199880024,
+      "parallel": {
+        "workers": 2,
+        "batches": 119,
+        "workerCpuMs": 1462.5000000130385,
+        "jsPackets": 0,
+        "fallbacks": 0,
+        "warning": ""
+      },
+      "previews": 0,
+      "storage": {
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheIndexBytes": 0,
+        "fingerprintMs": 0,
+        "cacheWarning": "",
+        "mode": "file-backed",
+        "readers": [
+          {
+            "name": "syslog.pcap",
+            "fileBytes": 199880024,
+            "readBytes": 199891754,
+            "reads": 47,
+            "cacheHits": 380073,
+            "cacheBytes": 15330648,
+            "peakCacheBytes": 16777216
+          }
+        ]
+      },
+      "decodeAndReadMs": 2371.300000000745,
+      "pluginMs": 195.09999999962747,
+      "ipAnalysisMs": 0.09999999962747097,
+      "jsAnalysisMs": 0.2000000011175871,
+      "analysisSettings": {
+        "enabled": true,
+        "ip": true,
+        "application": true,
+        "someip": true,
+        "tcp": true,
+        "transactions": true,
+        "trdp": true,
+        "anomaly": true,
+        "correlation": true,
+        "syslog": false,
+        "checksums": false
+      },
+      "totalMs": 2872.699999999255
+    },
+    "filter": {
+      "packets": 380000,
+      "matches": 380000,
+      "candidates": 380000,
+      "mode": "all",
+      "bitmap": {
+        "hits": 0,
+        "misses": 0,
+        "operations": 0,
+        "cacheEntries": 0,
+        "cacheBytes": 0
+      },
+      "scanMs": 3.299999998882413,
+      "displayedMs": 189.10000000149012,
+      "gridMs": 7.699999999254942,
+      "totalMs": 200.19999999925494
+    },
+    "analysis": {
+      "reset": 0.2000000011175871,
+      "trdpPdus": 0.09999999962747097,
+      "disabled": [
+        "syslog",
+        "checksums"
+      ],
+      "checksums": 0.19999999925494194,
+      "transportIndex": 162.90000000037253,
+      "tcpWorkers": {
+        "workers": 0,
+        "jobs": 0,
+        "pdus": 0,
+        "fallbacks": 0,
+        "workerMs": 0
+      },
+      "applicationReassembly": 16.09999999962747,
+      "syslog": 0,
+      "someipTp": 0.30000000074505806,
+      "registry": 1.5,
+      "tcpPerformance": 0.900000000372529,
+      "transactions": 0.6999999992549419,
+      "trdpAnalysis": 0.09999999962747097,
+      "anomaliesAndCorrelation": 10.600000001490116
+    },
+    "errors": [],
+    "version": "RC39",
+    "run": 2
+  },
+  {
+    "bytes": 199880024,
+    "packets": 380000,
+    "fast": false,
+    "direct": false,
+    "elapsed_s": 4.603,
+    "prescan_s": 0.59,
+    "load": {
+      "packets": 380000,
+      "excluded": 0,
+      "bytes": 199880024,
+      "parallel": {
+        "workers": 2,
+        "batches": 119,
+        "workerCpuMs": 1460.4999999925494,
+        "jsPackets": 0,
+        "fallbacks": 0,
+        "warning": ""
+      },
+      "previews": 0,
+      "storage": {
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheIndexBytes": 0,
+        "fingerprintMs": 0,
+        "cacheWarning": "",
+        "mode": "file-backed",
+        "readers": [
+          {
+            "name": "syslog.pcap",
+            "fileBytes": 199880024,
+            "readBytes": 199891754,
+            "reads": 47,
+            "cacheHits": 380073,
+            "cacheBytes": 15330648,
+            "peakCacheBytes": 16777216
+          }
+        ]
+      },
+      "decodeAndReadMs": 2487.9000000003725,
+      "pluginMs": 1083.699999999255,
+      "ipAnalysisMs": 0.09999999962747097,
+      "jsAnalysisMs": 0.19999999925494194,
+      "analysisSettings": {
+        "enabled": true,
+        "ip": true,
+        "application": true,
+        "someip": true,
+        "tcp": true,
+        "transactions": true,
+        "trdp": true,
+        "anomaly": true,
+        "correlation": true,
+        "syslog": false,
+        "checksums": false
+      },
+      "totalMs": 3964.0999999996275
+    },
+    "filter": {
+      "packets": 380000,
+      "matches": 380000,
+      "candidates": 380000,
+      "mode": "all",
+      "bitmap": {
+        "hits": 0,
+        "misses": 0,
+        "operations": 0,
+        "cacheEntries": 0,
+        "cacheBytes": 0
+      },
+      "scanMs": 7.5,
+      "displayedMs": 263.7000000011176,
+      "gridMs": 7.399999998509884,
+      "totalMs": 278.59999999962747
+    },
+    "analysis": {
+      "reset": 0.09999999962747097,
+      "trdpPdus": 0.19999999925494194,
+      "disabled": [
+        "syslog",
+        "checksums"
+      ],
+      "checksums": 0,
+      "transportIndex": 147,
+      "tcpWorkers": {
+        "workers": 0,
+        "jobs": 0,
+        "pdus": 0,
+        "fallbacks": 0,
+        "workerMs": 0
+      },
+      "applicationReassembly": 61,
+      "syslog": 0,
+      "someipTp": 0.40000000037252903,
+      "registry": 1.700000001117587,
+      "tcpPerformance": 0.7999999988824129,
+      "transactions": 0.900000000372529,
+      "trdpAnalysis": 0.09999999962747097,
+      "anomaliesAndCorrelation": 870.4000000003725
+    },
+    "errors": [],
+    "version": "RC38",
+    "run": 2
+  },
+  {
+    "bytes": 199880024,
+    "packets": 380000,
+    "fast": false,
+    "direct": false,
+    "elapsed_s": 4.958,
+    "prescan_s": 0.611,
+    "load": {
+      "packets": 380000,
+      "excluded": 0,
+      "bytes": 199880024,
+      "parallel": {
+        "workers": 2,
+        "batches": 119,
+        "workerCpuMs": 1605.5,
+        "jsPackets": 0,
+        "fallbacks": 0,
+        "warning": ""
+      },
+      "previews": 0,
+      "storage": {
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheIndexBytes": 0,
+        "fingerprintMs": 0,
+        "cacheWarning": "",
+        "mode": "file-backed",
+        "readers": [
+          {
+            "name": "syslog.pcap",
+            "fileBytes": 199880024,
+            "readBytes": 199891754,
+            "reads": 47,
+            "cacheHits": 380073,
+            "cacheBytes": 15330648,
+            "peakCacheBytes": 16777216
+          }
+        ]
+      },
+      "decodeAndReadMs": 2877,
+      "pluginMs": 1084.9000000003725,
+      "ipAnalysisMs": 0.2000000011175871,
+      "jsAnalysisMs": 0.2999999988824129,
+      "analysisSettings": {
+        "enabled": true,
+        "ip": true,
+        "application": true,
+        "someip": true,
+        "tcp": true,
+        "transactions": true,
+        "trdp": true,
+        "anomaly": true,
+        "correlation": true,
+        "syslog": false,
+        "checksums": false
+      },
+      "totalMs": 4297.4000000003725
+    },
+    "filter": {
+      "packets": 380000,
+      "matches": 380000,
+      "candidates": 380000,
+      "mode": "all",
+      "bitmap": {
+        "hits": 0,
+        "misses": 0,
+        "operations": 0,
+        "cacheEntries": 0,
+        "cacheBytes": 0
+      },
+      "scanMs": 4.099999999627471,
+      "displayedMs": 211.19999999925494,
+      "gridMs": 10,
+      "totalMs": 225.40000000037253
+    },
+    "analysis": {
+      "reset": 0.2999999988824129,
+      "trdpPdus": 0.2000000011175871,
+      "disabled": [
+        "syslog",
+        "checksums"
+      ],
+      "checksums": 0.09999999962747097,
+      "transportIndex": 162.69999999925494,
+      "tcpWorkers": {
+        "workers": 0,
+        "jobs": 0,
+        "pdus": 0,
+        "fallbacks": 0,
+        "workerMs": 0
+      },
+      "applicationReassembly": 65.70000000111759,
+      "syslog": 0,
+      "someipTp": 0.40000000037252903,
+      "registry": 1.5,
+      "tcpPerformance": 0.7999999988824129,
+      "transactions": 0.900000000372529,
+      "trdpAnalysis": 0.19999999925494194,
+      "anomaliesAndCorrelation": 850.8000000007451
+    },
+    "errors": [],
+    "version": "RC38",
+    "run": 3
+  },
+  {
+    "bytes": 199880024,
+    "packets": 380000,
+    "fast": false,
+    "direct": false,
+    "elapsed_s": 3.567,
+    "prescan_s": 0.522,
+    "load": {
+      "packets": 380000,
+      "excluded": 0,
+      "bytes": 199880024,
+      "parallel": {
+        "workers": 2,
+        "batches": 119,
+        "workerCpuMs": 1423.4000000003725,
+        "jsPackets": 0,
+        "fallbacks": 0,
+        "warning": ""
+      },
+      "previews": 0,
+      "storage": {
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheIndexBytes": 0,
+        "fingerprintMs": 0,
+        "cacheWarning": "",
+        "mode": "file-backed",
+        "readers": [
+          {
+            "name": "syslog.pcap",
+            "fileBytes": 199880024,
+            "readBytes": 199891754,
+            "reads": 47,
+            "cacheHits": 380073,
+            "cacheBytes": 15330648,
+            "peakCacheBytes": 16777216
+          }
+        ]
+      },
+      "decodeAndReadMs": 2501.0999999996275,
+      "pluginMs": 186.40000000037253,
+      "ipAnalysisMs": 0,
+      "jsAnalysisMs": 0.19999999925494194,
+      "analysisSettings": {
+        "enabled": true,
+        "ip": true,
+        "application": true,
+        "someip": true,
+        "tcp": true,
+        "transactions": true,
+        "trdp": true,
+        "anomaly": true,
+        "correlation": true,
+        "syslog": false,
+        "checksums": false
+      },
+      "totalMs": 3000.7000000011176
+    },
+    "filter": {
+      "packets": 380000,
+      "matches": 380000,
+      "candidates": 380000,
+      "mode": "all",
+      "bitmap": {
+        "hits": 0,
+        "misses": 0,
+        "operations": 0,
+        "cacheEntries": 0,
+        "cacheBytes": 0
+      },
+      "scanMs": 5.300000000745058,
+      "displayedMs": 191.80000000074506,
+      "gridMs": 5.900000000372529,
+      "totalMs": 203.10000000149012
+    },
+    "analysis": {
+      "reset": 0.30000000074505806,
+      "trdpPdus": 0.19999999925494194,
+      "disabled": [
+        "syslog",
+        "checksums"
+      ],
+      "checksums": 0.19999999925494194,
+      "transportIndex": 156.40000000037253,
+      "tcpWorkers": {
+        "workers": 0,
+        "jobs": 0,
+        "pdus": 0,
+        "fallbacks": 0,
+        "workerMs": 0
+      },
+      "applicationReassembly": 12.400000000372529,
+      "syslog": 0,
+      "someipTp": 0.30000000074505806,
+      "registry": 2.099999999627471,
+      "tcpPerformance": 0.6999999992549419,
+      "transactions": 0.8000000007450581,
+      "trdpAnalysis": 0.09999999962747097,
+      "anomaliesAndCorrelation": 10.5
+    },
+    "errors": [],
+    "version": "RC39",
+    "run": 3
+  },
+  {
+    "bytes": 199880024,
+    "packets": 380000,
+    "fast": false,
+    "direct": false,
+    "elapsed_s": 3.31,
+    "prescan_s": 0.518,
+    "load": {
+      "packets": 380000,
+      "excluded": 0,
+      "bytes": 199880024,
+      "parallel": {
+        "workers": 2,
+        "batches": 119,
+        "workerCpuMs": 1259.3999999947846,
+        "jsPackets": 0,
+        "fallbacks": 0,
+        "warning": ""
+      },
+      "previews": 0,
+      "storage": {
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheIndexBytes": 0,
+        "fingerprintMs": 0,
+        "cacheWarning": "",
+        "mode": "file-backed",
+        "readers": [
+          {
+            "name": "syslog.pcap",
+            "fileBytes": 199880024,
+            "readBytes": 199891754,
+            "reads": 47,
+            "cacheHits": 380073,
+            "cacheBytes": 15330648,
+            "peakCacheBytes": 16777216
+          }
+        ]
+      },
+      "decodeAndReadMs": 2225.300000000745,
+      "pluginMs": 195.59999999962747,
+      "ipAnalysisMs": 0.2999999988824129,
+      "jsAnalysisMs": 0.30000000074505806,
+      "analysisSettings": {
+        "enabled": true,
+        "ip": true,
+        "application": true,
+        "someip": true,
+        "tcp": true,
+        "transactions": true,
+        "trdp": true,
+        "anomaly": true,
+        "correlation": true,
+        "syslog": false,
+        "checksums": false
+      },
+      "totalMs": 2732.60000000149
+    },
+    "filter": {
+      "packets": 380000,
+      "matches": 380000,
+      "candidates": 380000,
+      "mode": "all",
+      "bitmap": {
+        "hits": 0,
+        "misses": 0,
+        "operations": 0,
+        "cacheEntries": 0,
+        "cacheBytes": 0
+      },
+      "scanMs": 3.800000000745058,
+      "displayedMs": 209.69999999925494,
+      "gridMs": 7,
+      "totalMs": 220.60000000149012
+    },
+    "analysis": {
+      "reset": 0.3999999985098839,
+      "trdpPdus": 0.10000000149011612,
+      "disabled": [
+        "syslog",
+        "checksums"
+      ],
+      "checksums": 0.2999999988824129,
+      "transportIndex": 164.7000000011176,
+      "tcpWorkers": {
+        "workers": 0,
+        "jobs": 0,
+        "pdus": 0,
+        "fallbacks": 0,
+        "workerMs": 0
+      },
+      "applicationReassembly": 13.400000000372529,
+      "syslog": 0,
+      "someipTp": 0.19999999925494194,
+      "registry": 1.400000000372529,
+      "tcpPerformance": 0.8000000007450581,
+      "transactions": 0.7999999988824129,
+      "trdpAnalysis": 0.2000000011175871,
+      "anomaliesAndCorrelation": 10.599999999627471
+    },
+    "errors": [],
+    "version": "RC39",
+    "run": 4
+  },
+  {
+    "bytes": 199880024,
+    "packets": 380000,
+    "fast": false,
+    "direct": false,
+    "elapsed_s": 4.354,
+    "prescan_s": 0.509,
+    "load": {
+      "packets": 380000,
+      "excluded": 0,
+      "bytes": 199880024,
+      "parallel": {
+        "workers": 2,
+        "batches": 119,
+        "workerCpuMs": 1363.3000000026077,
+        "jsPackets": 0,
+        "fallbacks": 0,
+        "warning": ""
+      },
+      "previews": 0,
+      "storage": {
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheIndexBytes": 0,
+        "fingerprintMs": 0,
+        "cacheWarning": "",
+        "mode": "file-backed",
+        "readers": [
+          {
+            "name": "syslog.pcap",
+            "fileBytes": 199880024,
+            "readBytes": 199891754,
+            "reads": 47,
+            "cacheHits": 380073,
+            "cacheBytes": 15330648,
+            "peakCacheBytes": 16777216
+          }
+        ]
+      },
+      "decodeAndReadMs": 2399.9000000003725,
+      "pluginMs": 1058.300000000745,
+      "ipAnalysisMs": 0.19999999925494194,
+      "jsAnalysisMs": 0.09999999962747097,
+      "analysisSettings": {
+        "enabled": true,
+        "ip": true,
+        "application": true,
+        "someip": true,
+        "tcp": true,
+        "transactions": true,
+        "trdp": true,
+        "anomaly": true,
+        "correlation": true,
+        "syslog": false,
+        "checksums": false
+      },
+      "totalMs": 3793.2000000011176
+    },
+    "filter": {
+      "packets": 380000,
+      "matches": 380000,
+      "candidates": 380000,
+      "mode": "all",
+      "bitmap": {
+        "hits": 0,
+        "misses": 0,
+        "operations": 0,
+        "cacheEntries": 0,
+        "cacheBytes": 0
+      },
+      "scanMs": 6.599999999627471,
+      "displayedMs": 223.69999999925494,
+      "gridMs": 7.100000001490116,
+      "totalMs": 237.40000000037253
+    },
+    "analysis": {
+      "reset": 0.19999999925494194,
+      "trdpPdus": 0.09999999962747097,
+      "disabled": [
+        "syslog",
+        "checksums"
+      ],
+      "checksums": 0.10000000149011612,
+      "transportIndex": 152.69999999925494,
+      "tcpWorkers": {
+        "workers": 0,
+        "jobs": 0,
+        "pdus": 0,
+        "fallbacks": 0,
+        "workerMs": 0
+      },
+      "applicationReassembly": 64.40000000037253,
+      "syslog": 0,
+      "someipTp": 0.19999999925494194,
+      "registry": 1.700000001117587,
+      "tcpPerformance": 1,
+      "transactions": 0.7999999988824129,
+      "trdpAnalysis": 0,
+      "anomaliesAndCorrelation": 835.9000000003725
+    },
+    "errors": [],
+    "version": "RC38",
+    "run": 4
+  },
+  {
+    "bytes": 199880024,
+    "packets": 380000,
+    "fast": false,
+    "direct": false,
+    "elapsed_s": 4.37,
+    "prescan_s": 0.487,
+    "load": {
+      "packets": 380000,
+      "excluded": 0,
+      "bytes": 199880024,
+      "parallel": {
+        "workers": 2,
+        "batches": 119,
+        "workerCpuMs": 1477.1000000014901,
+        "jsPackets": 0,
+        "fallbacks": 0,
+        "warning": ""
+      },
+      "previews": 0,
+      "storage": {
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheIndexBytes": 0,
+        "fingerprintMs": 0,
+        "cacheWarning": "",
+        "mode": "file-backed",
+        "readers": [
+          {
+            "name": "syslog.pcap",
+            "fileBytes": 199880024,
+            "readBytes": 199891754,
+            "reads": 47,
+            "cacheHits": 380073,
+            "cacheBytes": 15330648,
+            "peakCacheBytes": 16777216
+          }
+        ]
+      },
+      "decodeAndReadMs": 2471.800000000745,
+      "pluginMs": 1030.9000000003725,
+      "ipAnalysisMs": 0.2000000011175871,
+      "jsAnalysisMs": 0.2000000011175871,
+      "analysisSettings": {
+        "enabled": true,
+        "ip": true,
+        "application": true,
+        "someip": true,
+        "tcp": true,
+        "transactions": true,
+        "trdp": true,
+        "anomaly": true,
+        "correlation": true,
+        "syslog": false,
+        "checksums": false
+      },
+      "totalMs": 3840.300000000745
+    },
+    "filter": {
+      "packets": 380000,
+      "matches": 380000,
+      "candidates": 380000,
+      "mode": "all",
+      "bitmap": {
+        "hits": 0,
+        "misses": 0,
+        "operations": 0,
+        "cacheEntries": 0,
+        "cacheBytes": 0
+      },
+      "scanMs": 4,
+      "displayedMs": 229.59999999962747,
+      "gridMs": 10.800000000745058,
+      "totalMs": 244.5
+    },
+    "analysis": {
+      "reset": 0.30000000074505806,
+      "trdpPdus": 0.19999999925494194,
+      "disabled": [
+        "syslog",
+        "checksums"
+      ],
+      "checksums": 0.2000000011175871,
+      "transportIndex": 152.89999999850988,
+      "tcpWorkers": {
+        "workers": 0,
+        "jobs": 0,
+        "pdus": 0,
+        "fallbacks": 0,
+        "workerMs": 0
+      },
+      "applicationReassembly": 58.30000000074506,
+      "syslog": 0.09999999962747097,
+      "someipTp": 0.30000000074505806,
+      "registry": 1.400000000372529,
+      "tcpPerformance": 0.8999999985098839,
+      "transactions": 1,
+      "trdpAnalysis": 0.10000000149011612,
+      "anomaliesAndCorrelation": 813.7999999988824
+    },
+    "errors": [],
+    "version": "RC38",
+    "run": 5
+  },
+  {
+    "bytes": 199880024,
+    "packets": 380000,
+    "fast": false,
+    "direct": false,
+    "elapsed_s": 3.57,
+    "prescan_s": 0.54,
+    "load": {
+      "packets": 380000,
+      "excluded": 0,
+      "bytes": 199880024,
+      "parallel": {
+        "workers": 2,
+        "batches": 119,
+        "workerCpuMs": 1468.8999999891967,
+        "jsPackets": 0,
+        "fallbacks": 0,
+        "warning": ""
+      },
+      "previews": 0,
+      "storage": {
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "cacheIndexBytes": 0,
+        "fingerprintMs": 0,
+        "cacheWarning": "",
+        "mode": "file-backed",
+        "readers": [
+          {
+            "name": "syslog.pcap",
+            "fileBytes": 199880024,
+            "readBytes": 199891754,
+            "reads": 47,
+            "cacheHits": 380073,
+            "cacheBytes": 15330648,
+            "peakCacheBytes": 16777216
+          }
+        ]
+      },
+      "decodeAndReadMs": 2484.5999999996275,
+      "pluginMs": 169.40000000037253,
+      "ipAnalysisMs": 0.2000000011175871,
+      "jsAnalysisMs": 0.09999999962747097,
+      "analysisSettings": {
+        "enabled": true,
+        "ip": true,
+        "application": true,
+        "someip": true,
+        "tcp": true,
+        "transactions": true,
+        "trdp": true,
+        "anomaly": true,
+        "correlation": true,
+        "syslog": false,
+        "checksums": false
+      },
+      "totalMs": 2994.0999999996275
+    },
+    "filter": {
+      "packets": 380000,
+      "matches": 380000,
+      "candidates": 380000,
+      "mode": "all",
+      "bitmap": {
+        "hits": 0,
+        "misses": 0,
+        "operations": 0,
+        "cacheEntries": 0,
+        "cacheBytes": 0
+      },
+      "scanMs": 2.900000000372529,
+      "displayedMs": 204.5,
+      "gridMs": 13.299999998882413,
+      "totalMs": 220.69999999925494
+    },
+    "analysis": {
+      "reset": 0.2999999988824129,
+      "trdpPdus": 0.2000000011175871,
+      "disabled": [
+        "syslog",
+        "checksums"
+      ],
+      "checksums": 0.19999999925494194,
+      "transportIndex": 141.30000000074506,
+      "tcpWorkers": {
+        "workers": 0,
+        "jobs": 0,
+        "pdus": 0,
+        "fallbacks": 0,
+        "workerMs": 0
+      },
+      "applicationReassembly": 11.699999999254942,
+      "syslog": 0,
+      "someipTp": 0.09999999962747097,
+      "registry": 2.100000001490116,
+      "tcpPerformance": 1,
+      "transactions": 0.7999999988824129,
+      "trdpAnalysis": 0,
+      "anomaliesAndCorrelation": 10.400000000372529
+    },
+    "errors": [],
+    "version": "RC39",
+    "run": 5
+  }
+]

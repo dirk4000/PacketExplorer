@@ -1,0 +1,2 @@
+NOT RUN: Chromium browser process could not start: /usr/lib/chromium/chromium missing.
+UI regression included for CI.

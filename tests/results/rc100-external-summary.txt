@@ -1,0 +1,34 @@
+RC100 external Windows Chromium report — sanitized
+Build: 0.13.0-rc.100
+Application SHA-256: 580043c8a6606e3f9b08eb7b6be70b93602a47e3de446aaa7224a4c45b07c4dd
+Platform: Windows-11-10.0.26200-SP0; Python 3.13.5; Playwright 1.57.0
+Date: 2026-12-20T20:49:11.925376+01:00
+Counts: {'PASS': 19, 'FAIL': 1, 'TIMEOUT': 0, 'ERROR': 0}; not run: 0
+Setup: 4/4 passed.
+
+PASS    6.371s tests/w2ui-real.py --origin localhost
+PASS    5.653s tests/w2ui-real.py --origin file
+PASS    8.264s tests/analysis-dialogs-rc93-browser.py
+FAIL   11.914s tests/mobile-dialogs.py
+PASS   11.612s tests/lua-watch-browser.py
+PASS    6.624s tests/wasmoon-desegment-rc87-browser.py
+PASS    7.067s tests/wasmoon-modules-rc80-browser.py
+PASS    5.022s tests/wasmoon-live.py
+PASS    6.575s tests/expert-rc85-browser.py
+PASS    8.176s tests/reconstructed-events-rc88-browser.py
+PASS    5.080s tests/js-dissectors-browser.py
+PASS    4.572s tests/js-tree-browser.py
+PASS    4.297s tests/opcua-password-rc76-browser.py
+PASS    4.103s tests/frame-navigation-rc72-browser.py
+PASS    4.968s tests/websocket-latency-rc90-browser.py
+PASS    6.790s tests/websocket-stability-rc89-browser.py
+PASS    6.221s tests/performance.py --counts 10000 100000
+PASS    5.161s tests/filter-interaction-rc96-browser.py
+PASS    4.604s tests/detail-ui-rc97-browser.py
+PASS    4.525s tests/filter-rc17-browser.py
+
+Mobile test first three layout checks passed (320x640, 360x740, 740x360): 38 dialogs per size, Settings categories and Help. Later selection assertion expected [28,29], got [28,29,30] before resizing.
+Verified by running the exact PCAP through the Lua IR and production detail helpers: matching parent row spans offsets 28..30, leaf dbgproto.value spans 28..29. Old test selected the first non-layer row rather than the field.
+A revised test selects both rows explicitly and rotates each selected range. External revised test not yet run.
+Actual W2UI filter, 100,000 synthetic packets: 6 Apply measurements 28.1–33.9 ms; next frame opportunity 33.0–39.9 ms. Not physical display latency.
+Synthetic 100,000-packet import: 433.6 ms measured app total. Live browser sample: 3 observations, mean 75.6 ms, max 108.8 ms. Not network-to-display latency.

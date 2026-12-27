@@ -1,0 +1,30 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';import {webcrypto} from 'node:crypto';
+const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');vm.runInThisContext(html.match(/<script id="core">([\s\S]*?)<\/script>/)[1]);
+const buf=Uint8Array.from(fs.readFileSync(new URL('./fixtures/tls65.pcap',import.meta.url))).buffer,meta=[...parseCapture(buf)],packets=meta.map((m,i)=>({...m,...decode(buf,m,true),id:i+1,file:0}));
+const parsed=tlsKeyLogParse(fs.readFileSync(new URL('./fixtures/tls65-test.keys',import.meta.url),'utf8'));assert.equal(parsed.keys.size,5);const flow=transportIndex();packets.forEach(p=>flow.add(p));let count=0,certs=0,success=0;const messages=[];
+for(const s of flow.flows.values()){
+ const dirs=[];
+ for(let dir=0;dir<2;dir++){
+  const p=s.packets.find(p=>streamDirection(s,p)===dir);if(!p)continue;
+  const stream=await streamParts(s,[{buf}],dir,true),rows=reassembledPDUs(stream,'TLS',p.sp,p.dp);assert.deepEqual(rows.notes,[]);
+  const hs=tlsHandshakeMessages(rows.out);assert.ok(hs.out.length);assert.equal(hs.out[0].fields['tls.handshake.type'],dir===0?1:2);
+  dirs.push({dir,rows:rows.out,hs:hs.out});
+  for(const h of hs.out){const f=h.fields;assert.equal(f['tls.handshake.decode_error'],undefined,h.fields['tls.handshake.decode_error']);if(f['tls.handshake.type']===11){assert.match(f['tls.certificate.subject'],/CN=packetexplorer.test/);assert.deepEqual(f['tls.certificate.dns_name'],['packetexplorer.test','demo.local']);certs++}
+  messages.push({fields:f,dir,file:0,flow:'tcp:'+s.id,frame:Math.max(...h.ids),frames:h.ids,ts:packets[Math.max(...h.ids)-1].ts})}
+ }
+ const ch=dirs[0].hs[0].fields,sh=dirs[1].hs[0].fields;assert.equal(ch['tls.handshake.extensions_server_name'],'packetexplorer.test');assert.deepEqual(ch['tls.handshake.alpn'],['h2','http/1.1']);assert.ok(ch['tls.handshake.cipher_suites'].length);assert.ok(sh['tls.handshake.selected_cipher_name']);count++;
+ if(sh['tls.handshake.negotiated_version']===0x0304){
+  for(const x of dirs){const role=x.dir===0?'CLIENT':'SERVER',args=[parsed.keys,ch['tls.handshake.random'],sh['tls.handshake.selected_cipher'],role,16*1024*1024,webcrypto.subtle];const res=await tls13DecryptDirection(x.rows,...args);assert.deepEqual(res.notes,[],res.notes.join('; '));const clear=res.out.filter(r=>r.kind==='TLS Plaintext'&&r.fields['tls.decrypted.content_type']===23).map(r=>new TextDecoder().decode(r.data)).join('');assert.match(clear,x.dir===0?/GET \/demo/:/HELLO/);success++;
+   if(x.dir===1){const cert=res.out.find(r=>r.fields['tls.handshake.type']===11);assert.ok(cert);assert.match(cert.fields['tls.certificate.subject'],/CN=packetexplorer.test/);assert.equal(res.out.find(r=>r.fields['tls.handshake.type']===8).fields['tls.handshake.alpn'],'http/1.1');assert.ok(res.out.some(r=>r.fields['tls.alert.name']==='close_notify'));certs++}
+   const corrupted=x.rows.map(r=>({...r,data:r.data.slice()}));const first=corrupted.find(r=>r.data[0]===23);first.data[first.data.length-1]^=1;const fail=await tls13DecryptDirection(corrupted,...args);assert.equal(fail.out.length,0);assert.match(fail.notes[0],/authentication failed/);
+   const badKeys=new Map([...parsed.keys].map(([k,v])=>[k,new Uint8Array(v.length)]));const wrong=await tls13DecryptDirection(x.rows,badKeys,...args.slice(1));assert.equal(wrong.out.length,0);assert.match(wrong.notes[0],/authentication failed/);
+  }
+ }else{assert.equal(sh['tls.handshake.negotiated_version'],0x0303);assert.equal(sh['tls.handshake.alpn'],'http/1.1');const random=ch['tls.handshake.random'],master=parsed.keys.get('CLIENT_RANDOM:'+random),keyset=await tls12Keys(master,random,sh['tls.handshake.random'],sh['tls.handshake.selected_cipher'],webcrypto.subtle);for(const x of dirs){const role=x.dir===0?'CLIENT':'SERVER',result=await tls12DecryptDirection(x.rows,keyset[role],16*1024*1024,webcrypto.subtle);assert.deepEqual(result.notes,[]);const clear=result.out.filter(r=>r.kind==='TLS Plaintext'&&r.fields['tls.decrypted.content_type']===23).map(r=>new TextDecoder().decode(r.data)).join('');assert.match(clear,x.dir===0?/GET \/demo/:/HELLO/);assert.ok(result.out.some(r=>r.fields['tls.handshake.type']===20));const corrupted=x.rows.map(r=>({...r,data:r.data.slice()})),start=corrupted.findIndex(r=>r.data[0]===20);corrupted[start+1].data[corrupted[start+1].data.length-1]^=1;const fail=await tls12DecryptDirection(corrupted,keyset[role],16*1024*1024,webcrypto.subtle);assert.equal(fail.out.length,0);assert.match(fail.notes[0],/authentication failed/);success++}}
+}
+assert.equal(count,2);assert.equal(certs,2);assert.equal(success,4);
+const tx=transactionMatch(messages.sort((a,b)=>a.ts-b.ts),[],new Map([[0,1700000002]]));assert.equal(tx.length,2);assert.ok(tx.every(x=>x.protocol==='TLS Hello'&&x.status==='Matched'));
+const known=new Set(Object.keys(BASE_FIELDS));assert.ok(compileFilter('tls.handshake.extensions_server_name == "packetexplorer.test"',known)(messages[0].fields));assert.ok(compileFilter('tls.handshake.alpn == "h2"',known)(messages[0].fields));assert.ok(compileFilter('tls.decrypted',known)({'reassembled.tls.decrypted':true}));
+const {result}=decodeColumnBatch(buf,meta),dest=newPacketStores();appendColumnBlocks(dest.fields,importColumns(result.fields),0,meta.length);for(let i=0;i<meta.length;i++)assert.deepEqual({...dest.fields.snapshot(dest.fields.ref(i))},{...decode(buf,meta[i]).f});
+for(const p of packets){for(let cap=0;cap<p.cap;cap+=7)assert.doesNotThrow(()=>decode(buf,{...p,cap},true));for(const g of p.groups)for(const e of g.fields)if(e.off>=0)assert.ok(e.off+e.len<=p.cap);}
+assert.throws(()=>tlsKeyLogParse('CLIENT_TRAFFIC_SECRET_0 '+'00'.repeat(32)+' '+'11'.repeat(32)+'\nCLIENT_TRAFFIC_SECRET_0 '+'00'.repeat(32)+' '+'22'.repeat(32)),/Conflicting/);
+console.log('PASS real OpenSSL TLS 1.2/1.3 MemoryBIO traces, SNI/ALPN/suites/versions, DER subject/SAN, hello correlation, authenticated TLS1.2/1.3 application data and close_notify, corrupt/wrong-key rejection, column parity and truncations');

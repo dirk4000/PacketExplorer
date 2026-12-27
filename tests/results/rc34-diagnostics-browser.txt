@@ -1,0 +1,11 @@
+[{'status': 'decoded', 'reason': None, 'msg': 'app: OK', 'lua': {'diag9999.text': '<134>Dec 15 11:47:00 node app: OK'}, 'error': None}, {'status': 'decoded', 'reason': 'Missing Syslog PRI header; decoded as plain log text', 'msg': 'Dec 15 11:47:01 node app: WARN', 'lua': {'diag9999.text': 'Dec 15 11:47:01 node app: WARN'}, 'error': None}, {'status': 'decoded', 'reason': 'Syslog PRI outside 0..191; decoded as plain log text', 'msg': '<999>bad priority', 'lua': {'diag9999.text': '<999>bad priority'}, 'error': None}, {'status': 'rejected', 'reason': 'Missing Syslog PRI header; payload is empty or not readable UTF-8 text', 'msg': None, 'lua': {'diag9999.text': '\x00\x01ÿ'}, 'error': None}, {'status': 'no payload', 'reason': 'No captured application bytes', 'msg': None, 'lua': {}, 'error': None}, {'status': 'decoded', 'reason': 'Missing Syslog PRI header; decoded as plain log text', 'msg': 'NO', 'lua': {}, 'error': None}, {'status': 'decoded', 'reason': 'Missing Syslog PRI header; decoded as plain log text', 'msg': 'ERR demo', 'lua': None, 'error': 'line 6: line 8: Tvb bounds'}, {'status': None, 'reason': None, 'msg': None, 'lua': None, 'error': None}]
+Engine / plugin	Route	Protocol	Matched	Decoded with fields	No fields	Rejected / errors	Other / pending	Warnings	First reason / frame
+Decode As / Native	UDP 9999	Syslog	7	5	0	1	1	4	Missing Syslog PRI header; decoded as plain log text (frame 2)
+Lua IR / diagnostics-9999.lua	UDP 9999	diag9999	7	4	2	1	0	0	line 6: line 8: Tvb bounds (frame 7)
+syslog.sd.count == 2 {'n': 2, 'fields': [2, 0, 1, 1, 1, None, None, 2]}
+syslog.sd.elements[0].params[0].value == "42" {'n': 1, 'fields': [2, 0, 1, 1, 1, None, None, 2]}
+syslog.sd.id == "origin" {'n': 1, 'fields': [2, 0, 1, 1, 1, None, None, 2]}
+syslog.msg.utf8_bom {'n': 1, 'fields': [2, 0, 1, 1, 1, None, None, 2]}
+syslog.decode_error {'n': 4, 'fields': [2, 0, 1, 1, 1, None, None, 2]}
+PASS structured data browser filters: count, index, aggregate, BOM, warnings
+PASS RC31 browser: UDP 9999 Syslog fallback, filters, Lua route registry, per-route counters and exported reasons

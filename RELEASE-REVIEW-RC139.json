@@ -1,0 +1,28 @@
+{
+  "build": "0.13.0-rc.139",
+  "index_sha256": "4f4c4c358d256e41020655044955d28bb128d0b4cc8b31887aa889df9a27719e",
+  "test_suite_sha256": "d32f4f661bed98da6e96488e7f67204228e30b463d3411a60d95320448f629f1",
+  "gates": {
+    "browser": {
+      "status": "PENDING",
+      "reason": "Evidence not supplied"
+    },
+    "coverage": {
+      "status": "PENDING",
+      "reason": "Evidence not supplied"
+    },
+    "reference": {
+      "status": "PENDING",
+      "reason": "No installed tshark executable found"
+    }
+  },
+  "publication": "NOT_AUTHORIZED",
+  "automated_external": "PENDING",
+  "manual_gates": [
+    "Local exact-build qualification",
+    "Copyright holder and distribution rights",
+    "Third-party notices/provenance",
+    "Representative hardware/live WSS resource and visual review",
+    "Explicit owner publication approval"
+  ]
+}

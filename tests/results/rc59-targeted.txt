@@ -1,0 +1,9 @@
+PASS Lua debugger: exact compiled result, actual raw-IP fixture, source files, scopes/shadowing, call depth, TVB offsets, nil/zero/false, breakpoint+step controls, bounded snapshots, early reject and error, selected payload routing and no index mutation
+PASS actual debugger modal controller with DOM adapters: open, route, breakpoints, Continue, Step back, Restart, clear, end, close and disabled unsupported engine
+PASS plugin settings: three independent tabs, no duplicated control IDs, expected control placement, click/focus/keyboard, scroll reset, busy-safe status, default General
+PASS print initialization, packet, helpers, nil/boolean/format/empty, rejected data, frame context, opt-in, limits, worker plan and original decoded fields
+PASS Wasmoon worker structured-detail bridge (fake engine): range validation and selected-only details
+PASS Wasmoon worker print bridge (fake engine): initialization, frame metadata, error and disabled state
+PASS real four-frame UDP example with exact Lua/JS print and Protocol Fields parity
+PASS native TCP prefix probe print output and desegment semantics
+PASS actual diagnostics handlers with DOM stubs: enable, re-decode selected frame, clear, disable

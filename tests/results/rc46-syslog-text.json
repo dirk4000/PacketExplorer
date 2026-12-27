@@ -1,0 +1,141 @@
+{
+  "cases": 208,
+  "nodes": 3292,
+  "semantics": 18,
+  "pcap": [
+    {
+      "syslog9999.message": "INFO    device= motor  ; temp= 42 ; state= ready\r\n",
+      "syslog9999.tabs": 1,
+      "syslog9999.index": [
+        1,
+        2,
+        3
+      ],
+      "syslog9999.key": [
+        "device",
+        "temp",
+        "state"
+      ],
+      "syslog9999.value": [
+        "motor",
+        "42",
+        "ready"
+      ],
+      "syslog9999.attr_count": 3,
+      "info": "INFO    device= motor  ; temp= 42 ; state= ready  ",
+      "protocol": "SYSLOG9999"
+    },
+    {
+      "syslog9999.message": "    name= pump; empty=; pressure=    10    ; state=OK",
+      "syslog9999.tabs": 3,
+      "syslog9999.index": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "syslog9999.key": [
+        "name",
+        "empty",
+        "pressure",
+        "state"
+      ],
+      "syslog9999.value": [
+        "pump",
+        "",
+        "10",
+        "OK"
+      ],
+      "syslog9999.attr_count": 4,
+      "info": "    name= pump; empty=; pressure=    10    ; state=OK",
+      "protocol": "SYSLOG9999"
+    },
+    {
+      "syslog9999.message": "ERROR\r\ncode=E42; note=  a=b  ",
+      "syslog9999.tabs": 0,
+      "syslog9999.index": [
+        1,
+        2
+      ],
+      "syslog9999.key": [
+        "code",
+        "note"
+      ],
+      "syslog9999.value": [
+        "E42",
+        "a=b"
+      ],
+      "syslog9999.attr_count": 2,
+      "info": "ERROR  code=E42; note=  a=b  ",
+      "protocol": "SYSLOG9999"
+    },
+    {
+      "syslog9999.message": "no attributes        \r\n",
+      "syslog9999.tabs": 2,
+      "syslog9999.attr_count": 0,
+      "info": "no attributes          ",
+      "protocol": "SYSLOG9999"
+    },
+    {
+      "syslog9999.message": "key=ÿ; value= x\u0000y ",
+      "syslog9999.tabs": 0,
+      "syslog9999.index": [
+        1,
+        2
+      ],
+      "syslog9999.key": [
+        "key",
+        "value"
+      ],
+      "syslog9999.value": [
+        "ÿ",
+        "x\u0000y"
+      ],
+      "syslog9999.attr_count": 2,
+      "info": "key=ÿ; value= x\u0000y ",
+      "protocol": "SYSLOG9999"
+    },
+    {
+      "syslog9999.message": "note=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; last=end",
+      "syslog9999.tabs": 0,
+      "syslog9999.index": [
+        1,
+        2
+      ],
+      "syslog9999.key": [
+        "note",
+        "last"
+      ],
+      "syslog9999.value": [
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "end"
+      ],
+      "syslog9999.attr_count": 2,
+      "info": "note=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "protocol": "SYSLOG9999"
+    },
+    {
+      "syslog9999.message": " repeated=A; repeated=B; repeated=C ",
+      "syslog9999.tabs": 0,
+      "syslog9999.index": [
+        1,
+        2,
+        3
+      ],
+      "syslog9999.key": [
+        "repeated",
+        "repeated",
+        "repeated"
+      ],
+      "syslog9999.value": [
+        "A",
+        "B",
+        "C"
+      ],
+      "syslog9999.attr_count": 3,
+      "info": " repeated=A; repeated=B; repeated=C ",
+      "protocol": "SYSLOG9999"
+    },
+    {}
+  ]
+}

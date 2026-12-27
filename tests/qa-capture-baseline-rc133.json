@@ -1,0 +1,692 @@
+{
+  "examples/basic-network.pcap": {
+    "count": 17,
+    "protocols": {
+      "ARP": 2,
+      "DHCP": 2,
+      "DHCPv6": 1,
+      "DNS": 3,
+      "ICMPv6": 2,
+      "IGMP": 2,
+      "LLDP": 1,
+      "LLMNR": 1,
+      "MDNS": 1,
+      "TCP": 2
+    }
+  },
+  "examples/basic-syslog.pcap": {
+    "count": 3,
+    "protocols": {
+      "UDP": 3
+    }
+  },
+  "examples/classic-scope/classic-scope.pcap": {
+    "count": 6,
+    "protocols": {
+      "TCP": 6
+    }
+  },
+  "examples/communication-analysis.pcap": {
+    "count": 17,
+    "protocols": {
+      "MRP": 2,
+      "SUPERVISION": 1,
+      "TCP": 10,
+      "TRDP": 4
+    }
+  },
+  "examples/debug-print/debug-print.pcap": {
+    "count": 4,
+    "protocols": {
+      "UDP": 4
+    }
+  },
+  "examples/debugger/debug.pcap": {
+    "count": 3,
+    "protocols": {
+      "UDP": 3
+    }
+  },
+  "examples/debugger/memory-watch.pcap": {
+    "count": 1,
+    "protocols": {
+      "UDP": 1
+    }
+  },
+  "examples/decode-as-bidirectional.pcap": {
+    "count": 5,
+    "protocols": {
+      "UDP": 5
+    }
+  },
+  "examples/decode-as.pcap": {
+    "count": 17,
+    "protocols": {
+      "TCP": 15,
+      "UDP": 2
+    }
+  },
+  "examples/demo-bundle.zip!captures/PacketScope-Fragment-Demo.pcap": {
+    "count": 15,
+    "protocols": {
+      "IPv4": 10,
+      "IPv6": 4,
+      "UDP": 1
+    }
+  },
+  "examples/demo-bundle.zip!captures/PacketScope-TCP-Performance-Demo.pcap": {
+    "count": 17,
+    "protocols": {
+      "TCP": 17
+    }
+  },
+  "examples/demo-bundle.zip!captures/PacketScope-TRDP-Analysis-Demo.pcap": {
+    "count": 50,
+    "protocols": {
+      "TRDP": 50
+    }
+  },
+  "examples/demo-bundle.zip!captures/PacketScope-Transaction-Demo.pcap": {
+    "count": 21,
+    "protocols": {
+      "DNS": 8,
+      "MQTT": 1,
+      "OPC UA": 1,
+      "SOME/IP": 2,
+      "TCP": 4,
+      "TRDP MD": 3,
+      "UDP": 2
+    }
+  },
+  "examples/demo-bundle.zip!captures/PacketScope-Unified-Reassembly-Demo.pcap": {
+    "count": 15,
+    "protocols": {
+      "IPv4": 4,
+      "MQTT": 4,
+      "TCP": 7
+    }
+  },
+  "examples/demo-bundle.zip!captures/demo-custom-arrays.pcap": {
+    "count": 5,
+    "protocols": {
+      "UDP": 5
+    }
+  },
+  "examples/demo-bundle.zip!captures/demo-custom-nested.pcap": {
+    "count": 5,
+    "protocols": {
+      "UDP": 5
+    }
+  },
+  "examples/demo-bundle.zip!captures/demo-tcp-stream.pcap": {
+    "count": 13,
+    "protocols": {
+      "HTTP": 1,
+      "TCP": 12
+    }
+  },
+  "examples/demo-bundle.zip!captures/demo-trdp-loss.pcap": {
+    "count": 19991,
+    "protocols": {
+      "TRDP": 11991,
+      "UDP": 8000
+    }
+  },
+  "examples/demo-bundle.zip!captures/demo-trdp-reference.pcap": {
+    "count": 20000,
+    "protocols": {
+      "TRDP": 12000,
+      "UDP": 8000
+    }
+  },
+  "examples/http2.pcap": {
+    "count": 108,
+    "protocols": {
+      "TCP": 108
+    }
+  },
+  "examples/industrial-analysis.pcap": {
+    "count": 20,
+    "protocols": {
+      "LLDP": 2,
+      "MRP": 3,
+      "PTP": 5,
+      "UDP": 10
+    }
+  },
+  "examples/industrial-rc67.pcap": {
+    "count": 20,
+    "protocols": {
+      "EtherCAT": 7,
+      "PN-DCP": 7,
+      "PN-RT": 6
+    }
+  },
+  "examples/industrial-timing.pcap": {
+    "count": 24,
+    "protocols": {
+      "EtherCAT": 7,
+      "PN-RT": 8,
+      "TRDP": 9
+    }
+  },
+  "examples/industrial.pcap": {
+    "count": 13,
+    "protocols": {
+      "LACP": 1,
+      "MODBUS": 1,
+      "MRP": 2,
+      "PN-DCP": 1,
+      "PTP": 1,
+      "SNMP": 2,
+      "STP": 1,
+      "TCP": 2,
+      "UDP": 2
+    }
+  },
+  "examples/integration/attribute-message.pcap": {
+    "count": 7,
+    "protocols": {
+      "UDP": 7
+    }
+  },
+  "examples/integration/attribute-wide.pcap": {
+    "count": 14,
+    "protocols": {
+      "UDP": 14
+    }
+  },
+  "examples/integration/chunked-telemetry.pcap": {
+    "count": 15,
+    "protocols": {
+      "TCP": 15
+    }
+  },
+  "examples/integration/syslog-text.pcap": {
+    "count": 8,
+    "protocols": {
+      "UDP": 8
+    }
+  },
+  "examples/integration/telemetry-modular.pcap": {
+    "count": 20,
+    "protocols": {
+      "TCP": 10,
+      "UDP": 10
+    }
+  },
+  "examples/integration/wide-values.pcap": {
+    "count": 7,
+    "protocols": {
+      "UDP": 7
+    }
+  },
+  "examples/js/dissectors.pcap": {
+    "count": 12,
+    "protocols": {
+      "TCP": 8,
+      "UDP": 4
+    }
+  },
+  "examples/lua-modular-demo.zip!captures/telemetry.pcap": {
+    "count": 10,
+    "protocols": {
+      "UDP": 10
+    }
+  },
+  "examples/opcua-midstream.pcap": {
+    "count": 4,
+    "protocols": {
+      "OPC UA": 2,
+      "TCP": 2
+    }
+  },
+  "examples/opcua-password-demo.pcap": {
+    "count": 8,
+    "protocols": {
+      "OPC UA": 6,
+      "TCP": 2
+    }
+  },
+  "examples/plugins/address-fields.pcap": {
+    "count": 2,
+    "protocols": {
+      "UDP": 2
+    }
+  },
+  "examples/plugins/compat-buffers.pcap": {
+    "count": 4,
+    "protocols": {
+      "UDP": 4
+    }
+  },
+  "examples/plugins/compat-generated.pcap": {
+    "count": 2,
+    "protocols": {
+      "UDP": 2
+    }
+  },
+  "examples/plugins/compat-gmatch.pcap": {
+    "count": 3,
+    "protocols": {
+      "UDP": 3
+    }
+  },
+  "examples/plugins/compat-simple.pcap": {
+    "count": 4,
+    "protocols": {
+      "UDP": 4
+    }
+  },
+  "examples/plugins/enum-mapping.pcap": {
+    "count": 5,
+    "protocols": {
+      "UDP": 5
+    }
+  },
+  "examples/plugins/field-array.pcap": {
+    "count": 3,
+    "protocols": {
+      "UDP": 3
+    }
+  },
+  "examples/plugins/field-ipairs.pcap": {
+    "count": 3,
+    "protocols": {
+      "UDP": 3
+    }
+  },
+  "examples/plugins/field-pairs.pcap": {
+    "count": 3,
+    "protocols": {
+      "UDP": 3
+    }
+  },
+  "examples/plugins/field-string.pcap": {
+    "count": 3,
+    "protocols": {
+      "UDP": 3
+    }
+  },
+  "examples/plugins/field-table.pcap": {
+    "count": 3,
+    "protocols": {
+      "UDP": 3
+    }
+  },
+  "examples/plugins/field-while-repeat.pcap": {
+    "count": 3,
+    "protocols": {
+      "UDP": 3
+    }
+  },
+  "examples/plugins/packet-fields.pcap": {
+    "count": 4,
+    "protocols": {
+      "UDP": 4
+    }
+  },
+  "examples/plugins/samples-loop.pcap": {
+    "count": 4,
+    "protocols": {
+      "UDP": 4
+    }
+  },
+  "examples/plugins/telemetry.pcap": {
+    "count": 10,
+    "protocols": {
+      "UDP": 10
+    }
+  },
+  "examples/plugins/time-fields.pcap": {
+    "count": 3,
+    "protocols": {
+      "UDP": 3
+    }
+  },
+  "examples/plugins/wide-integers.pcap": {
+    "count": 2,
+    "protocols": {
+      "UDP": 2
+    }
+  },
+  "examples/quic68.pcap": {
+    "count": 10,
+    "protocols": {
+      "QUIC": 4,
+      "UDP": 6
+    }
+  },
+  "examples/readable-loop/readable-loop.pcap": {
+    "count": 7,
+    "protocols": {
+      "UDP": 7
+    }
+  },
+  "examples/reassembly/ip-fragmented-udp.pcap": {
+    "count": 8,
+    "protocols": {
+      "IPv4": 3,
+      "UDP": 5
+    }
+  },
+  "examples/reassembly/media-tcp.pcap": {
+    "count": 8,
+    "protocols": {
+      "TCP": 8
+    }
+  },
+  "examples/reassembly/media-udp.pcap": {
+    "count": 11,
+    "protocols": {
+      "UDP": 11
+    }
+  },
+  "examples/s7comm.pcap": {
+    "count": 16,
+    "protocols": {
+      "COTP": 4,
+      "S7COMM": 9,
+      "TCP": 3
+    }
+  },
+  "examples/sdu-demo.pcap": {
+    "count": 4,
+    "protocols": {
+      "UDP": 4
+    }
+  },
+  "examples/standard-headers.pcapng": {
+    "count": 9,
+    "protocols": {
+      "TCP": 1,
+      "UDP": 8
+    }
+  },
+  "examples/syslog-9999.pcap": {
+    "count": 8,
+    "protocols": {
+      "UDP": 8
+    }
+  },
+  "examples/syslog-structured.pcap": {
+    "count": 8,
+    "protocols": {
+      "UDP": 8
+    }
+  },
+  "examples/tls65.pcap": {
+    "count": 24,
+    "protocols": {
+      "TCP": 24
+    }
+  },
+  "examples/topology-demo.pcap": {
+    "count": 440,
+    "protocols": {
+      "NTP": 8,
+      "TRDP": 416,
+      "UDP": 16
+    }
+  },
+  "examples/tvb-bytes/tvb-bytes.pcap": {
+    "count": 4,
+    "protocols": {
+      "UDP": 4
+    }
+  },
+  "tests/fixtures/basic-network.pcap": {
+    "count": 17,
+    "protocols": {
+      "ARP": 2,
+      "DHCP": 2,
+      "DHCPv6": 1,
+      "DNS": 3,
+      "ICMPv6": 2,
+      "IGMP": 2,
+      "LLDP": 1,
+      "LLMNR": 1,
+      "MDNS": 1,
+      "TCP": 2
+    }
+  },
+  "tests/fixtures/basic-syslog.pcap": {
+    "count": 3,
+    "protocols": {
+      "UDP": 3
+    }
+  },
+  "tests/fixtures/communication-analysis.pcap": {
+    "count": 17,
+    "protocols": {
+      "MRP": 2,
+      "SUPERVISION": 1,
+      "TCP": 10,
+      "TRDP": 4
+    }
+  },
+  "tests/fixtures/continuous-trdp.pcap": {
+    "count": 50,
+    "protocols": {
+      "TRDP": 50
+    }
+  },
+  "tests/fixtures/http2.pcap": {
+    "count": 108,
+    "protocols": {
+      "TCP": 108
+    }
+  },
+  "tests/fixtures/industrial-analysis.pcap": {
+    "count": 20,
+    "protocols": {
+      "LLDP": 2,
+      "MRP": 3,
+      "PTP": 5,
+      "UDP": 10
+    }
+  },
+  "tests/fixtures/industrial-rc67.pcap": {
+    "count": 20,
+    "protocols": {
+      "EtherCAT": 7,
+      "PN-DCP": 7,
+      "PN-RT": 6
+    }
+  },
+  "tests/fixtures/industrial-timing.pcap": {
+    "count": 24,
+    "protocols": {
+      "EtherCAT": 7,
+      "PN-RT": 8,
+      "TRDP": 9
+    }
+  },
+  "tests/fixtures/industrial.pcap": {
+    "count": 13,
+    "protocols": {
+      "LACP": 1,
+      "MODBUS": 1,
+      "MRP": 2,
+      "PN-DCP": 1,
+      "PTP": 1,
+      "SNMP": 2,
+      "STP": 1,
+      "TCP": 2,
+      "UDP": 2
+    }
+  },
+  "tests/fixtures/opcua-batch.pcap": {
+    "count": 1,
+    "protocols": {
+      "OPC UA": 1
+    }
+  },
+  "tests/fixtures/opcua-midstream.pcap": {
+    "count": 4,
+    "protocols": {
+      "OPC UA": 2,
+      "TCP": 2
+    }
+  },
+  "tests/fixtures/opcua-password-demo.pcap": {
+    "count": 8,
+    "protocols": {
+      "OPC UA": 6,
+      "TCP": 2
+    }
+  },
+  "tests/fixtures/opcua-services.pcap": {
+    "count": 12,
+    "protocols": {
+      "TCP": 12
+    }
+  },
+  "tests/fixtures/preview-a.pcap": {
+    "count": 23,
+    "protocols": {
+      "DHCP": 1,
+      "ICMP": 1,
+      "IGMP": 1,
+      "LLDP": 1,
+      "NTP": 5,
+      "PTP": 10,
+      "SOME/IP": 4
+    }
+  },
+  "tests/fixtures/preview-app.pcap": {
+    "count": 12,
+    "protocols": {
+      "OPC UA": 2,
+      "TCP": 8,
+      "TLS": 2
+    }
+  },
+  "tests/fixtures/preview-b.pcap": {
+    "count": 23,
+    "protocols": {
+      "DHCP": 1,
+      "ICMP": 1,
+      "IGMP": 1,
+      "LLDP": 1,
+      "NTP": 5,
+      "PTP": 10,
+      "SOME/IP": 4
+    }
+  },
+  "tests/fixtures/preview-http.pcap": {
+    "count": 17,
+    "protocols": {
+      "HTTP": 3,
+      "IGMP": 1,
+      "TCP": 13
+    }
+  },
+  "tests/fixtures/quic68.pcap": {
+    "count": 10,
+    "protocols": {
+      "QUIC": 4,
+      "UDP": 6
+    }
+  },
+  "tests/fixtures/rc101/opcua-values.pcap": {
+    "count": 4,
+    "protocols": {
+      "OPC UA": 2,
+      "TCP": 2
+    }
+  },
+  "tests/fixtures/rc105/opcua-sdus.pcap": {
+    "count": 4,
+    "protocols": {
+      "OPC UA": 2,
+      "TCP": 2
+    }
+  },
+  "tests/fixtures/rc112/combined-ipv4.pcap": {
+    "count": 9,
+    "protocols": {
+      "IPv4": 7,
+      "OPC UA": 1,
+      "TCP": 1
+    }
+  },
+  "tests/fixtures/rc112/combined-ipv6.pcap": {
+    "count": 9,
+    "protocols": {
+      "IPv6": 7,
+      "OPC UA": 1,
+      "TCP": 1
+    }
+  },
+  "tests/fixtures/rc113/isolated-interfaces.pcapng": {
+    "count": 19,
+    "protocols": {
+      "IPv4": 15,
+      "OPC UA": 2,
+      "TCP": 2
+    }
+  },
+  "tests/fixtures/rc113/late-reassembly.pcap": {
+    "count": 11,
+    "protocols": {
+      "IPv4": 7,
+      "OPC UA": 1,
+      "TCP": 3
+    }
+  },
+  "tests/fixtures/rc126/conflict.pcap": {
+    "count": 323,
+    "protocols": {
+      "DNS": 65,
+      "OPC UA": 128,
+      "TCP": 130
+    }
+  },
+  "tests/fixtures/rc126/duplicate.pcap": {
+    "count": 322,
+    "protocols": {
+      "DNS": 65,
+      "OPC UA": 128,
+      "TCP": 129
+    }
+  },
+  "tests/fixtures/rc126/initial.pcap": {
+    "count": 320,
+    "protocols": {
+      "DNS": 64,
+      "OPC UA": 128,
+      "TCP": 128
+    }
+  },
+  "tests/fixtures/reassembly-rc111.pcap": {
+    "count": 36,
+    "protocols": {
+      "IPv4": 12,
+      "IPv6": 12,
+      "TCP": 11,
+      "UDP": 1
+    }
+  },
+  "tests/fixtures/s7comm.pcap": {
+    "count": 16,
+    "protocols": {
+      "COTP": 4,
+      "S7COMM": 9,
+      "TCP": 3
+    }
+  },
+  "tests/fixtures/standard-headers.pcapng": {
+    "count": 9,
+    "protocols": {
+      "TCP": 1,
+      "UDP": 8
+    }
+  },
+  "tests/fixtures/tls65.pcap": {
+    "count": 24,
+    "protocols": {
+      "TCP": 24
+    }
+  }
+}

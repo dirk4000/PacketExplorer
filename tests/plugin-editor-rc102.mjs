@@ -1,0 +1,18 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
+const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8'),mod=html.split('<script type="module">')[1].split('</script>')[0];
+let confirms=0,answer=false;const c=vm.createContext({status(){},confirm(){confirms++;return answer},localStorage:{getItem(){return '{"js":"yes","wasmoon":"no"}'}}});
+vm.runInContext(mod.slice(mod.indexOf('const runtimeTrustKey='),mod.indexOf('let draft=null,settingsTab='))+'\n'+mod.slice(mod.indexOf('function psEditorLocation('),mod.indexOf('let pluginEditorState=')),c);
+const normal=x=>JSON.parse(JSON.stringify(x));
+assert.deepEqual(normal(c.psNormalizeRuntimeTrust({js:true,wasmoon:'maybe'})),{js:'ask',wasmoon:'ask'});
+assert.equal(c.psRuntimeConsent('js','trust?'),true);assert.equal(c.psRuntimeConsent('wasmoon','trust?'),false);assert.equal(confirms,0);
+vm.runInContext("runtimeTrust={js:'ask',wasmoon:'ask'}",c);
+assert.equal(c.psRuntimeConsent('js','trust?'),false);answer=true;assert.equal(c.psRuntimeConsent('wasmoon','trust?'),true);assert.equal(confirms,2);
+assert.deepEqual(normal(c.psEditorLocation('folder/foo.lua:42:8: bad','main.lua',['folder/foo.lua'])),{file:'folder/foo.lua',line:42,column:8});
+assert.deepEqual(normal(c.psEditorLocation('[string "folder/foo.lua"]:12: syntax error','main.lua',['folder/foo.lua'])),{file:'folder/foo.lua',line:12,column:null});
+assert.deepEqual(normal(c.psEditorLocation('no location','main.lua',[])),{file:'main.lua',line:null,column:null});
+assert.deepEqual(normal(c.psEditorLocation('/another/foo.lua:7: invalid','foo.lua',[])),{file:'foo.lua',line:null,column:null});
+const code='one\n\nthree\n',starts=c.psEditorLineStarts(code);
+assert.deepEqual(normal(starts),[0,4,5,11]);assert.deepEqual(normal(c.psEditorPosition(starts,7)),{line:3,column:3});
+assert.deepEqual(normal(c.psEditorTarget(code,starts,3,null)),{start:5,end:10});
+assert.deepEqual(normal(c.psEditorTarget(code,starts,3,3)),{start:7,end:8});assert.equal(c.psEditorTarget(code,starts,99,1),null);
+console.log('PASS editor diagnostic location, file boundaries, line navigation and independent Yes/No/Ask runtime consent');

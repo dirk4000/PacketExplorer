@@ -1,0 +1,18 @@
+{
+  "scope": "accelerated Node receive buffer/reader/metadata, sampled decode; not real-time browser or total heap measurement",
+  "command": "node tests/qa-stream-stress-rc136.mjs 1000",
+  "build": "0.13.0-rc.136",
+  "indexSha256": "07bbfd5938fb396f87d0c4bbad000af1873f5da0255b1ab8e415d04448abd214",
+  "testSuiteSha256": "c8523c3d9b9b24839df5d0e6c98774e6449bc2168ca46cef22d2cc8ce979a92b",
+  "metrics": {
+    "batches": 1000,
+    "frames": 1000000,
+    "sampled": 27028,
+    "parts": 65000,
+    "bytes": 70000024,
+    "peakRetained": 65536,
+    "peakReader": 16384,
+    "byteExact": true,
+    "elapsedMs": 4827
+  }
+}

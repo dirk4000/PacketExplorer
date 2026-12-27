@@ -1,0 +1,4 @@
+External RC98 Windows Chromium focused retest — sanitized summary
+Setup: 4 PASS; browser: 8 PASS, 1 FAIL, 0 TIMEOUT, 0 ERROR; 0 NOT RUN.
+PASS W2UI localhost/file, analysis dialogs, Lua watch, Wasmoon native desegment, reconstructed events, JS tree, RC97 detail UI.
+FAIL mobile-dialogs.py: assertion settingsContent.scrollWidth <= settingsContent.clientWidth + 1 in plugins settings; does not identify individual offender. RC99 constrains runtime selects and labels, wrapping plugin controls; extended test records detailed overflow diagnostics. Actual RC99 browser results pending.

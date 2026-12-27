@@ -1,0 +1,9 @@
+PASS profile disabled, outcomes, stages, worker batch deltas, merge, no double count
+PASS 12000 mixed frames / 7273 worker calls: fast + standard/VLAN, fragments, source/destination precedence, metadata, repeated fields, rejection, atomic errors, multi-batch merge
+PASS JS registration, bidirectional dispatch, repeated values, rejection, framing, atomic errors
+PASS IR: telemetry parity, module cache/graph, missing/cyclic/dynamic requires, bounds, wide values, recursion, static state and blocked globals
+{"n":10000,"ms":13.971336000000008,"checksum":420000}
+{"n":100000,"ms":109.11668100000003,"checksum":4200000}
+PASS IR selectable budget: legitimate long loops, per-call reset, infinite loops bounded, invalid values rejected (three modes)
+PASS 2566 Lua-to-JS field comparison and incomplete-draft checks
+PASS 50 input hardening checks (valid controls and malformed PCAP/PCAPNG, Lua, ZIP)

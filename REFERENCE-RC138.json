@@ -1,0 +1,8 @@
+{
+  "build": "0.13.0-rc.138",
+  "index_sha256": "953f3747a851a52ef8a7822c39e40c34ce19f4c3eb7e2eacf9cb0f7be87d8e4f",
+  "test_suite_sha256": "bc76bba4a2d14226bb4ed7e1a7506b057b0e277714b2059448c101364e1ddf9f",
+  "status": "PENDING",
+  "captures": [],
+  "reason": "No installed tshark executable found"
+}

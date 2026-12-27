@@ -1,0 +1,4 @@
+External RC105 Chromium report from Windows 2026-12-21: 21 PASS, 1 FAIL, 0 runner timeouts/errors; 4 setup stages passed. Report SHA-256 matches archived RC105 index.html.
+PASS localhost/file real W2UI; reference draft preserved. PASS new OPC UA SDU browser case (correlated SDU filtering, same-frame sibling messages, raw Variant bytes, NOT, virtual selection and legacy mode).
+FAIL detail-ui-rc97-browser.py line 38: 30s wait for window.copied including 'value = [' after Ctrl+C. Prior raw record, 1000 element preview, exact range and multi-selection explicit Copy succeeded. Report does not show actual copied text or focus target.
+Performance: 100000 synthetic packets 425.5 ms load, 18.15 ms warm filter (RC104 555.7 ms and 18.85 ms).

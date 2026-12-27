@@ -1,0 +1,15 @@
+PASS real Wasmoon/Lua 5.4 WASM, embedded assets SHA-256, runtime self-test, blocked JavaScript diagnosis, retry, real telemetry PCAP (10 frames), byte offsets and malformed short packet, worker cleanup
+PASS actual Lua engine dropdown/reload: no-plugin probe, plugin activation gating, error cleanup and explicit return to IR (DOM/controller adapter)
+PASS real Wasmoon debug.sethook, exact plugin source lines, locals, upvalues, call stack, decode result
+PASS production isolated replay controller, actual Wasmoon and JavaScript worker adapters, returned memory and cleanup
+PASS real Wasmoon trace cap preserves normal decode result
+PASS real Wasmoon legacy ProtoField.bytes, ProtoField.new(ftypes.BYTES), display bases, ByteArray and byte ranges
+PASS actual Wasmoon Field.new/FieldInfo, multi-return native header values, generated range behavior, packet context isolation, IPv6/CHAR and framenum
+PASS actual Wasmoon local project: folder/init.lua and slash module paths, nested dependency, cached object identity and nil export, unused module, 10-frame PCAP parity, module source/call stack, missing/duplicate/cyclic/reserved/path/false/late-load errors
+PASS actual Wasmoon NSTime exact epoch, negative nanosecond arithmetic, mutation, comparison, endian, generated field, and malformed timestamp
+PASS actual Wasmoon Address constructors, pinfo network/data-link, native FieldInfo, byte order, exact byte ranges, Watch, missing link
+PASS actual Wasmoon UInt64/Int64 exact arithmetic, signed and unsigned wrap, shifts, powers, masked ProtoFields, binary codec and Watch
+PASS actual Wasmoon 290 deterministic signed/unsigned arithmetic vectors, division-by-zero
+PASS actual Wasmoon packet comments, expert group/severity, stage guard and rejected packet rollback
+PASS actual Wasmoon new packet field types, add_packet_field typed values and offsets, exact spans, malformed packet handling and physical PCAP
+PASS actual Wasmoon TCP probes vs Compiled IR, production RPC adapter, PDU partition/provenance, repeated fields, selected bytes, skipped raw fragments, gaps

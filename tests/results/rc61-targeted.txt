@@ -1,0 +1,4 @@
+PASS memory snapshots: exact selected payload, large paged buffer, range/ByteArray aliases, separate auxiliary memory, shadowing, loop offsets, copy/bounds/limits, actual IP datagram and 4 UDP/TCP messages
+PASS memory dialog controller: default buffer, navigation, offset inputs and invalid bounds, clickable variables, 6-byte highlight, clicked byte, step back/scope, auxiliary watch and close
+PASS Lua debugger: exact compiled result, actual raw-IP fixture, source files, scopes/shadowing, call depth, TVB offsets, nil/zero/false, breakpoint+step controls, bounded snapshots, early reject and error, selected payload routing and no index mutation
+PASS actual debugger modal controller with DOM adapters: open, route, breakpoints, Continue, Step back, Restart, clear, end, close and disabled unsupported engine

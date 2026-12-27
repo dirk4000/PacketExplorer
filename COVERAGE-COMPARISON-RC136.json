@@ -1,0 +1,664 @@
+{
+  "before": "0.13.0-rc.135",
+  "after": "0.13.0-rc.136",
+  "metrics": {
+    "TOTAL": {
+      "statements": {
+        "before": {
+          "total": 33715,
+          "observed": 22854,
+          "hit": 17526,
+          "percent": 52
+        },
+        "after": {
+          "total": 33715,
+          "observed": 22854,
+          "hit": 17779,
+          "percent": 52.7
+        },
+        "additionalHits": 253
+      },
+      "functions": {
+        "before": {
+          "total": 4535,
+          "observed": 2651,
+          "hit": 2174,
+          "percent": 47.9
+        },
+        "after": {
+          "total": 4535,
+          "observed": 2651,
+          "hit": 2187,
+          "percent": 48.2
+        },
+        "additionalHits": 13
+      },
+      "explicitArms": {
+        "before": {
+          "total": 20036,
+          "observed": 15124,
+          "hit": 9983,
+          "percent": 49.8
+        },
+        "after": {
+          "total": 20036,
+          "observed": 15124,
+          "hit": 10084,
+          "percent": 50.3
+        },
+        "additionalHits": 101
+      }
+    },
+    "core": {
+      "statements": {
+        "before": {
+          "total": 11153,
+          "observed": 11153,
+          "hit": 8391,
+          "percent": 75.2
+        },
+        "after": {
+          "total": 11153,
+          "observed": 11153,
+          "hit": 8633,
+          "percent": 77.4
+        },
+        "additionalHits": 242
+      },
+      "functions": {
+        "before": {
+          "total": 1087,
+          "observed": 1087,
+          "hit": 862,
+          "percent": 79.3
+        },
+        "after": {
+          "total": 1087,
+          "observed": 1087,
+          "hit": 875,
+          "percent": 80.5
+        },
+        "additionalHits": 13
+      },
+      "explicitArms": {
+        "before": {
+          "total": 6922,
+          "observed": 6922,
+          "hit": 4528,
+          "percent": 65.4
+        },
+        "after": {
+          "total": 6922,
+          "observed": 6922,
+          "hit": 4622,
+          "percent": 66.8
+        },
+        "additionalHits": 94
+      }
+    },
+    "jsDissectorCore": {
+      "statements": {
+        "before": {
+          "total": 667,
+          "observed": 667,
+          "hit": 607,
+          "percent": 91
+        },
+        "after": {
+          "total": 667,
+          "observed": 667,
+          "hit": 607,
+          "percent": 91
+        },
+        "additionalHits": 0
+      },
+      "functions": {
+        "before": {
+          "total": 104,
+          "observed": 104,
+          "hit": 100,
+          "percent": 96.2
+        },
+        "after": {
+          "total": 104,
+          "observed": 104,
+          "hit": 100,
+          "percent": 96.2
+        },
+        "additionalHits": 0
+      },
+      "explicitArms": {
+        "before": {
+          "total": 436,
+          "observed": 436,
+          "hit": 341,
+          "percent": 78.2
+        },
+        "after": {
+          "total": 436,
+          "observed": 436,
+          "hit": 341,
+          "percent": 78.2
+        },
+        "additionalHits": 0
+      }
+    },
+    "luaPort": {
+      "statements": {
+        "before": {
+          "total": 1894,
+          "observed": 1894,
+          "hit": 1567,
+          "percent": 82.7
+        },
+        "after": {
+          "total": 1894,
+          "observed": 1894,
+          "hit": 1567,
+          "percent": 82.7
+        },
+        "additionalHits": 0
+      },
+      "functions": {
+        "before": {
+          "total": 265,
+          "observed": 265,
+          "hit": 238,
+          "percent": 89.8
+        },
+        "after": {
+          "total": 265,
+          "observed": 265,
+          "hit": 238,
+          "percent": 89.8
+        },
+        "additionalHits": 0
+      },
+      "explicitArms": {
+        "before": {
+          "total": 1565,
+          "observed": 1565,
+          "hit": 1120,
+          "percent": 71.6
+        },
+        "after": {
+          "total": 1565,
+          "observed": 1565,
+          "hit": 1120,
+          "percent": 71.6
+        },
+        "additionalHits": 0
+      }
+    },
+    "luaIR": {
+      "statements": {
+        "before": {
+          "total": 3684,
+          "observed": 3684,
+          "hit": 3003,
+          "percent": 81.5
+        },
+        "after": {
+          "total": 3684,
+          "observed": 3684,
+          "hit": 3014,
+          "percent": 81.8
+        },
+        "additionalHits": 11
+      },
+      "functions": {
+        "before": {
+          "total": 402,
+          "observed": 402,
+          "hit": 371,
+          "percent": 92.3
+        },
+        "after": {
+          "total": 402,
+          "observed": 402,
+          "hit": 371,
+          "percent": 92.3
+        },
+        "additionalHits": 0
+      },
+      "explicitArms": {
+        "before": {
+          "total": 2522,
+          "observed": 2522,
+          "hit": 1814,
+          "percent": 71.9
+        },
+        "after": {
+          "total": 2522,
+          "observed": 2522,
+          "hit": 1821,
+          "percent": 72.2
+        },
+        "additionalHits": 7
+      }
+    },
+    "luaWorker": {
+      "statements": {
+        "before": {
+          "total": 215,
+          "observed": 215,
+          "hit": 196,
+          "percent": 91.2
+        },
+        "after": {
+          "total": 215,
+          "observed": 215,
+          "hit": 196,
+          "percent": 91.2
+        },
+        "additionalHits": 0
+      },
+      "functions": {
+        "before": {
+          "total": 33,
+          "observed": 33,
+          "hit": 32,
+          "percent": 97
+        },
+        "after": {
+          "total": 33,
+          "observed": 33,
+          "hit": 32,
+          "percent": 97
+        },
+        "additionalHits": 0
+      },
+      "explicitArms": {
+        "before": {
+          "total": 177,
+          "observed": 177,
+          "hit": 144,
+          "percent": 81.4
+        },
+        "after": {
+          "total": 177,
+          "observed": 177,
+          "hit": 144,
+          "percent": 81.4
+        },
+        "additionalHits": 0
+      }
+    },
+    "module": {
+      "statements": {
+        "before": {
+          "total": 16102,
+          "observed": 5241,
+          "hit": 3762,
+          "percent": 23.4
+        },
+        "after": {
+          "total": 16102,
+          "observed": 5241,
+          "hit": 3762,
+          "percent": 23.4
+        },
+        "additionalHits": 0
+      },
+      "functions": {
+        "before": {
+          "total": 2644,
+          "observed": 760,
+          "hit": 571,
+          "percent": 21.6
+        },
+        "after": {
+          "total": 2644,
+          "observed": 760,
+          "hit": 571,
+          "percent": 21.6
+        },
+        "additionalHits": 0
+      },
+      "explicitArms": {
+        "before": {
+          "total": 8414,
+          "observed": 3502,
+          "hit": 2036,
+          "percent": 24.2
+        },
+        "after": {
+          "total": 8414,
+          "observed": 3502,
+          "hit": 2036,
+          "percent": 24.2
+        },
+        "additionalHits": 0
+      }
+    },
+    "Resource management (selected entry points)": {
+      "statements": {
+        "before": {
+          "total": 99,
+          "observed": 89,
+          "hit": 85,
+          "percent": 85.9
+        },
+        "after": {
+          "total": 99,
+          "observed": 89,
+          "hit": 85,
+          "percent": 85.9
+        },
+        "additionalHits": 0
+      },
+      "functions": {
+        "before": {
+          "total": 24,
+          "observed": 18,
+          "hit": 17,
+          "percent": 70.8
+        },
+        "after": {
+          "total": 24,
+          "observed": 18,
+          "hit": 17,
+          "percent": 70.8
+        },
+        "additionalHits": 0
+      },
+      "explicitArms": {
+        "before": {
+          "total": 49,
+          "observed": 37,
+          "hit": 28,
+          "percent": 57.1
+        },
+        "after": {
+          "total": 49,
+          "observed": 37,
+          "hit": 28,
+          "percent": 57.1
+        },
+        "additionalHits": 0
+      }
+    },
+    "Capture import/export": {
+      "statements": {
+        "before": {
+          "total": 703,
+          "observed": 534,
+          "hit": 397,
+          "percent": 56.5
+        },
+        "after": {
+          "total": 703,
+          "observed": 534,
+          "hit": 447,
+          "percent": 63.6
+        },
+        "additionalHits": 50
+      },
+      "functions": {
+        "before": {
+          "total": 48,
+          "observed": 26,
+          "hit": 22,
+          "percent": 45.8
+        },
+        "after": {
+          "total": 48,
+          "observed": 26,
+          "hit": 24,
+          "percent": 50
+        },
+        "additionalHits": 2
+      },
+      "explicitArms": {
+        "before": {
+          "total": 370,
+          "observed": 311,
+          "hit": 194,
+          "percent": 52.4
+        },
+        "after": {
+          "total": 370,
+          "observed": 311,
+          "hit": 221,
+          "percent": 59.7
+        },
+        "additionalHits": 27
+      }
+    },
+    "Protocol decoding (selected entry points)": {
+      "statements": {
+        "before": {
+          "total": 1415,
+          "observed": 1415,
+          "hit": 1270,
+          "percent": 89.8
+        },
+        "after": {
+          "total": 1415,
+          "observed": 1415,
+          "hit": 1270,
+          "percent": 89.8
+        },
+        "additionalHits": 0
+      },
+      "functions": {
+        "before": {
+          "total": 35,
+          "observed": 35,
+          "hit": 33,
+          "percent": 94.3
+        },
+        "after": {
+          "total": 35,
+          "observed": 35,
+          "hit": 33,
+          "percent": 94.3
+        },
+        "additionalHits": 0
+      },
+      "explicitArms": {
+        "before": {
+          "total": 847,
+          "observed": 847,
+          "hit": 680,
+          "percent": 80.3
+        },
+        "after": {
+          "total": 847,
+          "observed": 847,
+          "hit": 680,
+          "percent": 80.3
+        },
+        "additionalHits": 0
+      }
+    },
+    "Display filters": {
+      "statements": {
+        "before": {
+          "total": 474,
+          "observed": 474,
+          "hit": 349,
+          "percent": 73.6
+        },
+        "after": {
+          "total": 474,
+          "observed": 474,
+          "hit": 352,
+          "percent": 74.3
+        },
+        "additionalHits": 3
+      },
+      "functions": {
+        "before": {
+          "total": 38,
+          "observed": 38,
+          "hit": 30,
+          "percent": 78.9
+        },
+        "after": {
+          "total": 38,
+          "observed": 38,
+          "hit": 30,
+          "percent": 78.9
+        },
+        "additionalHits": 0
+      },
+      "explicitArms": {
+        "before": {
+          "total": 342,
+          "observed": 342,
+          "hit": 200,
+          "percent": 58.5
+        },
+        "after": {
+          "total": 342,
+          "observed": 342,
+          "hit": 203,
+          "percent": 59.4
+        },
+        "additionalHits": 3
+      }
+    },
+    "Reassembly (selected entry points)": {
+      "statements": {
+        "before": {
+          "total": 591,
+          "observed": 591,
+          "hit": 473,
+          "percent": 80
+        },
+        "after": {
+          "total": 591,
+          "observed": 591,
+          "hit": 479,
+          "percent": 81
+        },
+        "additionalHits": 6
+      },
+      "functions": {
+        "before": {
+          "total": 45,
+          "observed": 45,
+          "hit": 39,
+          "percent": 86.7
+        },
+        "after": {
+          "total": 45,
+          "observed": 45,
+          "hit": 39,
+          "percent": 86.7
+        },
+        "additionalHits": 0
+      },
+      "explicitArms": {
+        "before": {
+          "total": 378,
+          "observed": 378,
+          "hit": 286,
+          "percent": 75.7
+        },
+        "after": {
+          "total": 378,
+          "observed": 378,
+          "hit": 287,
+          "percent": 75.9
+        },
+        "additionalHits": 1
+      }
+    },
+    "PDU/SDU correlation": {
+      "statements": {
+        "before": {
+          "total": 355,
+          "observed": 355,
+          "hit": 310,
+          "percent": 87.3
+        },
+        "after": {
+          "total": 355,
+          "observed": 355,
+          "hit": 310,
+          "percent": 87.3
+        },
+        "additionalHits": 0
+      },
+      "functions": {
+        "before": {
+          "total": 51,
+          "observed": 51,
+          "hit": 41,
+          "percent": 80.4
+        },
+        "after": {
+          "total": 51,
+          "observed": 51,
+          "hit": 41,
+          "percent": 80.4
+        },
+        "additionalHits": 0
+      },
+      "explicitArms": {
+        "before": {
+          "total": 284,
+          "observed": 284,
+          "hit": 213,
+          "percent": 75
+        },
+        "after": {
+          "total": 284,
+          "observed": 284,
+          "hit": 213,
+          "percent": 75
+        },
+        "additionalHits": 0
+      }
+    },
+    "Detail and navigation (selected entry points)": {
+      "statements": {
+        "before": {
+          "total": 476,
+          "observed": 443,
+          "hit": 383,
+          "percent": 80.5
+        },
+        "after": {
+          "total": 476,
+          "observed": 443,
+          "hit": 383,
+          "percent": 80.5
+        },
+        "additionalHits": 0
+      },
+      "functions": {
+        "before": {
+          "total": 54,
+          "observed": 50,
+          "hit": 46,
+          "percent": 85.2
+        },
+        "after": {
+          "total": 54,
+          "observed": 50,
+          "hit": 46,
+          "percent": 85.2
+        },
+        "additionalHits": 0
+      },
+      "explicitArms": {
+        "before": {
+          "total": 346,
+          "observed": 331,
+          "hit": 251,
+          "percent": 72.5
+        },
+        "after": {
+          "total": 346,
+          "observed": 331,
+          "hit": 251,
+          "percent": 72.5
+        },
+        "additionalHits": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,83 @@
+PASS production numeric bitmap leaves: exact mask/normal predicate, missing/null/NaN, chunk and tail boundaries, aliases/exception fallback, cache and cancellation
+{
+  "environment": {
+    "node": "v24.24.0",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "scope": "production evalBitmap cold numeric leaves in Node, synthetic typed columns; excludes import, browser, grid, displayed fields and paint",
+  "runs": [
+    {
+      "packets": 100000,
+      "matches": 22739,
+      "medianGeneralMs": 37.1,
+      "medianColumnMs": 1.407,
+      "generalMs": [
+        37.1,
+        37.125,
+        36.352,
+        37.223,
+        37.016,
+        37.125,
+        36.614
+      ],
+      "columnMs": [
+        1.407,
+        1.481,
+        1.369,
+        1.287,
+        1.484,
+        1.33,
+        1.488
+      ]
+    },
+    {
+      "packets": 380000,
+      "matches": 68214,
+      "medianGeneralMs": 137.754,
+      "medianColumnMs": 5.478,
+      "generalMs": [
+        137.754,
+        136.898,
+        136.867,
+        139.78,
+        162.976,
+        139.479,
+        132.386
+      ],
+      "columnMs": [
+        5.657,
+        5.468,
+        4.994,
+        5.115,
+        5.478,
+        5.679,
+        5.574
+      ]
+    },
+    {
+      "packets": 1000000,
+      "matches": 176943,
+      "medianGeneralMs": 365.965,
+      "medianColumnMs": 14.319,
+      "generalMs": [
+        368.405,
+        365.922,
+        365.299,
+        365.965,
+        369.053,
+        365.21,
+        368.804
+      ],
+      "columnMs": [
+        14.319,
+        13.977,
+        14.021,
+        13.942,
+        41.094,
+        14.557,
+        15.86
+      ]
+    }
+  ]
+}

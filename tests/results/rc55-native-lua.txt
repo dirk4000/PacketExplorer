@@ -1,0 +1,3 @@
+Lua 5.4: telemetry, bounds, endian, masks, lossless uint64, nested call, preferences, experts, legacy PASS
+Lua 5.4: classic TCP, TVB and TreeItem aliases, shadowing, captured local binding and return-0 rejection PASS
+Lua 5.4: 36 screenshot-loop payloads, chunk bounds and break semantics PASS

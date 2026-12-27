@@ -1,0 +1,1 @@
+register({id:'sdujs',transport:'udp',ports:[32107],sdus:true,workerSafe:true,fields:['id','value','parent'],decode(v,e,m,t){const o=t.addSDU('Container',0,v.byteLength);o.add(2,7,0,1);for(let i=0;i<2;i++){const c=o.addSDU('Item '+i,1+2*i,2);c.add(0,v.getUint8(1+2*i),1+2*i,1);c.add(1,v.getUint8(2+2*i),2+2*i,1)}return true}})

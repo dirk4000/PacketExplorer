@@ -1,0 +1,7 @@
+PASS 1000000-record exact PCAP stress, bounded drains, fileMetadata resume, SHA-256, released buffer blocks {"bytes":98705825,"batches":123,"recordMax":8192,"byteMax":808656,"peakArrays":2097152,"finalArrays":524288,"readerBytes":114289834,"ms":1445}
+PASS PCAPNG mixed-endian continuation, metadata-only tail, fragmented WebSocket messages, incomplete tail, record/byte limit prefix
+PASS malformed PCAPNG interface, captured length and simple packet rejected before commit; valid prefix retained
+PASS actual reader append race, stale short tail invalidation, new bytes and LRU
+PASS production live scheduler adapter: adaptive deferral, stop final analysis with no pending bytes, bounded drain, no duplicate imports {"appendBatches":6,"fullRuns":3,"deferredBatches":4,"loaded":25005}
+PASS cadence small-capture/every-batch compatibility and maximum adaptive wait
+PASS production addCaptures, actual IP PCAP and deferred fragment completion across three appended snapshots
