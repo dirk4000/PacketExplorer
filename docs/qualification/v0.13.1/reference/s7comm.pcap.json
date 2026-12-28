@@ -1,0 +1,230 @@
+{
+  "build": "0.13.1",
+  "sha256": "ccbac56d26487dfde19960a5f1668da50241150fb2fbeb132d8ea5954e07b4a3",
+  "frameCount": 16,
+  "scope": "physical frames parsed",
+  "wire": {
+    "checked": 152,
+    "countByField": {
+      "ip.len": 16,
+      "ip.id": 16,
+      "ip.proto": 16,
+      "tcp.srcport": 16,
+      "tcp.dstport": 16,
+      "tcp.seq_raw": 16,
+      "tcp.ack_raw": 16,
+      "s7comm.rosctr": 10,
+      "s7comm.pdu_ref": 10,
+      "s7comm.param_len": 10,
+      "s7comm.data_len": 10
+    },
+    "issueCount": 0,
+    "issues": [],
+    "limited": false
+  },
+  "reference": {
+    "status": "compared",
+    "trdpReferenceField": "trdp.ver",
+    "version": "TShark (Wireshark) 4.6.4.",
+    "unsupported": [],
+    "totals": {
+      "matched": 180,
+      "mismatch": 0,
+      "referenceOnly": 4,
+      "packetExplorerOnly": 0,
+      "ambiguous": 0,
+      "invalid": 0,
+      "frames": 16,
+      "frameCountMismatch": 0
+    },
+    "fields": {
+      "frame.len": {
+        "matched": 16,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "frame.cap_len": {
+        "matched": 16,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "ip.len": {
+        "matched": 16,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "ip.id": {
+        "matched": 16,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "ip.proto": {
+        "matched": 16,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "tcp.srcport": {
+        "matched": 16,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "tcp.dstport": {
+        "matched": 16,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "tcp.seq_raw": {
+        "matched": 16,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "tcp.ack_raw": {
+        "matched": 16,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "s7comm.rosctr": {
+        "matched": 9,
+        "mismatch": 0,
+        "referenceOnly": 1,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "s7comm.pdu_ref": {
+        "matched": 9,
+        "mismatch": 0,
+        "referenceOnly": 1,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "s7comm.param_len": {
+        "matched": 9,
+        "mismatch": 0,
+        "referenceOnly": 1,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "s7comm.data_len": {
+        "matched": 9,
+        "mismatch": 0,
+        "referenceOnly": 1,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      }
+    },
+    "issues": [
+      {
+        "frame": 12,
+        "field": "s7comm.rosctr",
+        "kind": "referenceOnly",
+        "actual": null,
+        "reference": "3",
+        "wire": null
+      },
+      {
+        "frame": 12,
+        "field": "s7comm.pdu_ref",
+        "kind": "referenceOnly",
+        "actual": null,
+        "reference": "4",
+        "wire": null
+      },
+      {
+        "frame": 12,
+        "field": "s7comm.param_len",
+        "kind": "referenceOnly",
+        "actual": null,
+        "reference": "2",
+        "wire": null
+      },
+      {
+        "frame": 12,
+        "field": "s7comm.data_len",
+        "kind": "referenceOnly",
+        "actual": null,
+        "reference": "11",
+        "wire": null
+      }
+    ],
+    "startupDiagnostics": [],
+    "unresolved": {
+      "matched": 180,
+      "mismatch": 0,
+      "referenceOnly": 0,
+      "packetExplorerOnly": 0,
+      "ambiguous": 0,
+      "invalid": 0,
+      "frames": 16,
+      "frameCountMismatch": 0
+    },
+    "adjudications": [
+      {
+        "frame": 12,
+        "field": "s7comm.rosctr",
+        "kind": "referenceOnly",
+        "reason": "S7_COTP_REASSEMBLED_VS_PHYSICAL_SCOPE",
+        "actual": null,
+        "reference": "3",
+        "wire": null
+      },
+      {
+        "frame": 12,
+        "field": "s7comm.pdu_ref",
+        "kind": "referenceOnly",
+        "reason": "S7_COTP_REASSEMBLED_VS_PHYSICAL_SCOPE",
+        "actual": null,
+        "reference": "4",
+        "wire": null
+      },
+      {
+        "frame": 12,
+        "field": "s7comm.param_len",
+        "kind": "referenceOnly",
+        "reason": "S7_COTP_REASSEMBLED_VS_PHYSICAL_SCOPE",
+        "actual": null,
+        "reference": "2",
+        "wire": null
+      },
+      {
+        "frame": 12,
+        "field": "s7comm.data_len",
+        "kind": "referenceOnly",
+        "reason": "S7_COTP_REASSEMBLED_VS_PHYSICAL_SCOPE",
+        "actual": null,
+        "reference": "11",
+        "wire": null
+      }
+    ]
+  }
+}

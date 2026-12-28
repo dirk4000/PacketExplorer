@@ -1,0 +1,189 @@
+{
+  "build": "0.13.1",
+  "index_sha256": "d10a348ca1b963bf83dddf85ba48be941a6b66bee09b24b9c5eade6a2fca0a8a",
+  "test_suite_sha256": "3b2fe105b2bb21df7349b6f8b046bb79f74edeaf08a0ba9e29d0ace362b7c4e0",
+  "status": "PASS",
+  "captures": [
+    {
+      "capture": "opcua-services.pcap",
+      "exit": 0,
+      "reference": "compared",
+      "sha256": "1c3e817487bd15d695f8bd60e7dbb49bfb84cbbf07b696f5d421af0fdd39fc41",
+      "frames": 12,
+      "wireIssues": 0,
+      "totals": {
+        "matched": 108,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0,
+        "frames": 12,
+        "frameCountMismatch": 0
+      },
+      "unsupported": [],
+      "unresolved": {
+        "matched": 108,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0,
+        "frames": 12,
+        "frameCountMismatch": 0
+      },
+      "adjudications": 0
+    },
+    {
+      "capture": "opcua-midstream.pcap",
+      "exit": 0,
+      "reference": "compared",
+      "sha256": "c2c89c95be92c852b0079e8a9e682c7753a64eab8f7dd9cd0b224f6ec60851de",
+      "frames": 4,
+      "wireIssues": 0,
+      "totals": {
+        "matched": 40,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 4,
+        "ambiguous": 0,
+        "invalid": 0,
+        "frames": 4,
+        "frameCountMismatch": 0
+      },
+      "unsupported": [],
+      "unresolved": {
+        "matched": 40,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0,
+        "frames": 4,
+        "frameCountMismatch": 0
+      },
+      "adjudications": 4
+    },
+    {
+      "capture": "continuous-trdp.pcap",
+      "exit": 0,
+      "reference": "compared",
+      "sha256": "e755ee0e91013a3c350facba951307716c8402208dde1ae3dea9da0c053a6270",
+      "frames": 50,
+      "wireIssues": 0,
+      "totals": {
+        "matched": 600,
+        "mismatch": 50,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0,
+        "frames": 50,
+        "frameCountMismatch": 0
+      },
+      "unsupported": [],
+      "unresolved": {
+        "matched": 600,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0,
+        "frames": 50,
+        "frameCountMismatch": 0
+      },
+      "adjudications": 50
+    },
+    {
+      "capture": "s7comm.pcap",
+      "exit": 0,
+      "reference": "compared",
+      "sha256": "ccbac56d26487dfde19960a5f1668da50241150fb2fbeb132d8ea5954e07b4a3",
+      "frames": 16,
+      "wireIssues": 0,
+      "totals": {
+        "matched": 180,
+        "mismatch": 0,
+        "referenceOnly": 4,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0,
+        "frames": 16,
+        "frameCountMismatch": 0
+      },
+      "unsupported": [],
+      "unresolved": {
+        "matched": 180,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0,
+        "frames": 16,
+        "frameCountMismatch": 0
+      },
+      "adjudications": 4
+    },
+    {
+      "capture": "communication-analysis.pcap",
+      "exit": 0,
+      "reference": "compared",
+      "sha256": "65260589ceb502e89d15dae0ef3fd48efdf5014d2616944705bcaf645923b2c2",
+      "frames": 17,
+      "wireIssues": 0,
+      "totals": {
+        "matched": 144,
+        "mismatch": 4,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0,
+        "frames": 17,
+        "frameCountMismatch": 0
+      },
+      "unsupported": [],
+      "unresolved": {
+        "matched": 144,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0,
+        "frames": 17,
+        "frameCountMismatch": 0
+      },
+      "adjudications": 4
+    },
+    {
+      "capture": "industrial-timing.pcap",
+      "exit": 0,
+      "reference": "compared",
+      "sha256": "362c6d5078e72a1837c0d03d2bc291e7f4400d051e257cca2d396c49e58a21e4",
+      "frames": 24,
+      "wireIssues": 0,
+      "totals": {
+        "matched": 138,
+        "mismatch": 9,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0,
+        "frames": 24,
+        "frameCountMismatch": 0
+      },
+      "unsupported": [],
+      "unresolved": {
+        "matched": 138,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0,
+        "frames": 24,
+        "frameCountMismatch": 0
+      },
+      "adjudications": 9
+    }
+  ],
+  "source": "GitHub Actions reference-comparison-review artifact from run 52377873124; workflow passed all six capture commands."
+}

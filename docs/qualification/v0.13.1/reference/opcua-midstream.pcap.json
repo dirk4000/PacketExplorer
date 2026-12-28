@@ -1,0 +1,286 @@
+{
+  "build": "0.13.1",
+  "sha256": "c2c89c95be92c852b0079e8a9e682c7753a64eab8f7dd9cd0b224f6ec60851de",
+  "frameCount": 4,
+  "scope": "physical frames parsed",
+  "wire": {
+    "checked": 36,
+    "countByField": {
+      "ip.len": 4,
+      "ip.id": 4,
+      "ip.proto": 4,
+      "tcp.srcport": 4,
+      "tcp.dstport": 4,
+      "tcp.seq_raw": 4,
+      "tcp.ack_raw": 4,
+      "opcua.message_type": 2,
+      "opcua.chunk_type": 2,
+      "opcua.message_size": 2,
+      "opcua.secure_channel_id": 2
+    },
+    "issueCount": 0,
+    "issues": [],
+    "limited": false
+  },
+  "reference": {
+    "status": "compared",
+    "trdpReferenceField": "trdp.ver",
+    "version": "TShark (Wireshark) 4.6.4.",
+    "unsupported": [],
+    "totals": {
+      "matched": 40,
+      "mismatch": 0,
+      "referenceOnly": 0,
+      "packetExplorerOnly": 4,
+      "ambiguous": 0,
+      "invalid": 0,
+      "frames": 4,
+      "frameCountMismatch": 0
+    },
+    "fields": {
+      "frame.len": {
+        "matched": 4,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "frame.cap_len": {
+        "matched": 4,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "ip.len": {
+        "matched": 4,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "ip.id": {
+        "matched": 4,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "ip.proto": {
+        "matched": 4,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "tcp.srcport": {
+        "matched": 4,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "tcp.dstport": {
+        "matched": 4,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "tcp.seq_raw": {
+        "matched": 4,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "tcp.ack_raw": {
+        "matched": 4,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "opcua.message_type": {
+        "matched": 1,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 1,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "opcua.chunk_type": {
+        "matched": 1,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 1,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "opcua.message_size": {
+        "matched": 1,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 1,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "opcua.secure_channel_id": {
+        "matched": 1,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 1,
+        "ambiguous": 0,
+        "invalid": 0
+      }
+    },
+    "issues": [
+      {
+        "frame": 4,
+        "field": "opcua.message_type",
+        "kind": "packetExplorerOnly",
+        "actual": "MSG",
+        "reference": "",
+        "wire": [
+          {
+            "off": 54,
+            "len": 3,
+            "v": "MSG",
+            "hex": "4d5347"
+          }
+        ]
+      },
+      {
+        "frame": 4,
+        "field": "opcua.chunk_type",
+        "kind": "packetExplorerOnly",
+        "actual": "F",
+        "reference": "",
+        "wire": [
+          {
+            "off": 57,
+            "len": 1,
+            "v": "F",
+            "hex": "46"
+          }
+        ]
+      },
+      {
+        "frame": 4,
+        "field": "opcua.message_size",
+        "kind": "packetExplorerOnly",
+        "actual": 99,
+        "reference": "",
+        "wire": [
+          {
+            "off": 58,
+            "len": 4,
+            "v": 99,
+            "hex": "63000000"
+          }
+        ]
+      },
+      {
+        "frame": 4,
+        "field": "opcua.secure_channel_id",
+        "kind": "packetExplorerOnly",
+        "actual": 1,
+        "reference": "",
+        "wire": [
+          {
+            "off": 62,
+            "len": 4,
+            "v": 1,
+            "hex": "01000000"
+          }
+        ]
+      }
+    ],
+    "startupDiagnostics": [],
+    "unresolved": {
+      "matched": 40,
+      "mismatch": 0,
+      "referenceOnly": 0,
+      "packetExplorerOnly": 0,
+      "ambiguous": 0,
+      "invalid": 0,
+      "frames": 4,
+      "frameCountMismatch": 0
+    },
+    "adjudications": [
+      {
+        "frame": 4,
+        "field": "opcua.message_type",
+        "kind": "packetExplorerOnly",
+        "reason": "WIRESHARK_4_6_4_OPCUA_MIDSTREAM_COMPLETE_HEADER",
+        "actual": "MSG",
+        "reference": "",
+        "wire": [
+          {
+            "off": 54,
+            "len": 3,
+            "v": "MSG",
+            "hex": "4d5347"
+          }
+        ]
+      },
+      {
+        "frame": 4,
+        "field": "opcua.chunk_type",
+        "kind": "packetExplorerOnly",
+        "reason": "WIRESHARK_4_6_4_OPCUA_MIDSTREAM_COMPLETE_HEADER",
+        "actual": "F",
+        "reference": "",
+        "wire": [
+          {
+            "off": 57,
+            "len": 1,
+            "v": "F",
+            "hex": "46"
+          }
+        ]
+      },
+      {
+        "frame": 4,
+        "field": "opcua.message_size",
+        "kind": "packetExplorerOnly",
+        "reason": "WIRESHARK_4_6_4_OPCUA_MIDSTREAM_COMPLETE_HEADER",
+        "actual": 99,
+        "reference": "",
+        "wire": [
+          {
+            "off": 58,
+            "len": 4,
+            "v": 99,
+            "hex": "63000000"
+          }
+        ]
+      },
+      {
+        "frame": 4,
+        "field": "opcua.secure_channel_id",
+        "kind": "packetExplorerOnly",
+        "reason": "WIRESHARK_4_6_4_OPCUA_MIDSTREAM_COMPLETE_HEADER",
+        "actual": 1,
+        "reference": "",
+        "wire": [
+          {
+            "off": 62,
+            "len": 4,
+            "v": 1,
+            "hex": "01000000"
+          }
+        ]
+      }
+    ]
+  }
+}

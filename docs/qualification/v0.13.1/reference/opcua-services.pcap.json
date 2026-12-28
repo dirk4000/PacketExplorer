@@ -1,0 +1,124 @@
+{
+  "build": "0.13.1",
+  "sha256": "1c3e817487bd15d695f8bd60e7dbb49bfb84cbbf07b696f5d421af0fdd39fc41",
+  "frameCount": 12,
+  "scope": "physical frames parsed",
+  "wire": {
+    "checked": 84,
+    "countByField": {
+      "ip.len": 12,
+      "ip.id": 12,
+      "ip.proto": 12,
+      "tcp.srcport": 12,
+      "tcp.dstport": 12,
+      "tcp.seq_raw": 12,
+      "tcp.ack_raw": 12
+    },
+    "issueCount": 0,
+    "issues": [],
+    "limited": false
+  },
+  "reference": {
+    "status": "compared",
+    "trdpReferenceField": "trdp.ver",
+    "version": "TShark (Wireshark) 4.6.4.",
+    "unsupported": [],
+    "totals": {
+      "matched": 108,
+      "mismatch": 0,
+      "referenceOnly": 0,
+      "packetExplorerOnly": 0,
+      "ambiguous": 0,
+      "invalid": 0,
+      "frames": 12,
+      "frameCountMismatch": 0
+    },
+    "fields": {
+      "frame.len": {
+        "matched": 12,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "frame.cap_len": {
+        "matched": 12,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "ip.len": {
+        "matched": 12,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "ip.id": {
+        "matched": 12,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "ip.proto": {
+        "matched": 12,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "tcp.srcport": {
+        "matched": 12,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "tcp.dstport": {
+        "matched": 12,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "tcp.seq_raw": {
+        "matched": 12,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "tcp.ack_raw": {
+        "matched": 12,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      }
+    },
+    "issues": [],
+    "startupDiagnostics": [],
+    "unresolved": {
+      "matched": 108,
+      "mismatch": 0,
+      "referenceOnly": 0,
+      "packetExplorerOnly": 0,
+      "ambiguous": 0,
+      "invalid": 0,
+      "frames": 12,
+      "frameCountMismatch": 0
+    },
+    "adjudications": []
+  }
+}

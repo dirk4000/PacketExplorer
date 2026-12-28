@@ -1,0 +1,441 @@
+{
+  "build": "0.13.1",
+  "sha256": "362c6d5078e72a1837c0d03d2bc291e7f4400d051e257cca2d396c49e58a21e4",
+  "frameCount": 24,
+  "scope": "physical frames parsed",
+  "wire": {
+    "checked": 99,
+    "countByField": {
+      "ip.len": 9,
+      "ip.id": 9,
+      "ip.proto": 9,
+      "udp.srcport": 9,
+      "udp.dstport": 9,
+      "udp.length": 9,
+      "trdp.sequence": 9,
+      "trdp.version": 9,
+      "trdp.msgtype": 9,
+      "trdp.comid": 9,
+      "trdp.dataset_length": 9
+    },
+    "issueCount": 0,
+    "issues": [],
+    "limited": false
+  },
+  "reference": {
+    "status": "compared",
+    "trdpReferenceField": "trdp.ver",
+    "version": "TShark (Wireshark) 4.6.4.",
+    "unsupported": [],
+    "totals": {
+      "matched": 138,
+      "mismatch": 9,
+      "referenceOnly": 0,
+      "packetExplorerOnly": 0,
+      "ambiguous": 0,
+      "invalid": 0,
+      "frames": 24,
+      "frameCountMismatch": 0
+    },
+    "fields": {
+      "frame.len": {
+        "matched": 24,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "frame.cap_len": {
+        "matched": 24,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "ip.len": {
+        "matched": 9,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "ip.id": {
+        "matched": 9,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "ip.proto": {
+        "matched": 9,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "udp.srcport": {
+        "matched": 9,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "udp.dstport": {
+        "matched": 9,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "udp.length": {
+        "matched": 9,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "trdp.sequence": {
+        "matched": 9,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "trdp.version": {
+        "matched": 0,
+        "mismatch": 9,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "trdp.msgtype": {
+        "matched": 9,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "trdp.comid": {
+        "matched": 9,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      },
+      "trdp.dataset_length": {
+        "matched": 9,
+        "mismatch": 0,
+        "referenceOnly": 0,
+        "packetExplorerOnly": 0,
+        "ambiguous": 0,
+        "invalid": 0
+      }
+    },
+    "issues": [
+      {
+        "frame": 1,
+        "field": "trdp.version",
+        "kind": "mismatch",
+        "actual": 256,
+        "reference": "0x0000",
+        "wire": [
+          {
+            "off": 46,
+            "len": 2,
+            "v": 256,
+            "hex": "0100"
+          }
+        ]
+      },
+      {
+        "frame": 4,
+        "field": "trdp.version",
+        "kind": "mismatch",
+        "actual": 256,
+        "reference": "0x0000",
+        "wire": [
+          {
+            "off": 46,
+            "len": 2,
+            "v": 256,
+            "hex": "0100"
+          }
+        ]
+      },
+      {
+        "frame": 7,
+        "field": "trdp.version",
+        "kind": "mismatch",
+        "actual": 256,
+        "reference": "0x0000",
+        "wire": [
+          {
+            "off": 46,
+            "len": 2,
+            "v": 256,
+            "hex": "0100"
+          }
+        ]
+      },
+      {
+        "frame": 10,
+        "field": "trdp.version",
+        "kind": "mismatch",
+        "actual": 256,
+        "reference": "0x0000",
+        "wire": [
+          {
+            "off": 46,
+            "len": 2,
+            "v": 256,
+            "hex": "0100"
+          }
+        ]
+      },
+      {
+        "frame": 13,
+        "field": "trdp.version",
+        "kind": "mismatch",
+        "actual": 256,
+        "reference": "0x0000",
+        "wire": [
+          {
+            "off": 46,
+            "len": 2,
+            "v": 256,
+            "hex": "0100"
+          }
+        ]
+      },
+      {
+        "frame": 16,
+        "field": "trdp.version",
+        "kind": "mismatch",
+        "actual": 256,
+        "reference": "0x0000",
+        "wire": [
+          {
+            "off": 46,
+            "len": 2,
+            "v": 256,
+            "hex": "0100"
+          }
+        ]
+      },
+      {
+        "frame": 19,
+        "field": "trdp.version",
+        "kind": "mismatch",
+        "actual": 256,
+        "reference": "0x0000",
+        "wire": [
+          {
+            "off": 46,
+            "len": 2,
+            "v": 256,
+            "hex": "0100"
+          }
+        ]
+      },
+      {
+        "frame": 22,
+        "field": "trdp.version",
+        "kind": "mismatch",
+        "actual": 256,
+        "reference": "0x0000",
+        "wire": [
+          {
+            "off": 46,
+            "len": 2,
+            "v": 256,
+            "hex": "0100"
+          }
+        ]
+      },
+      {
+        "frame": 24,
+        "field": "trdp.version",
+        "kind": "mismatch",
+        "actual": 256,
+        "reference": "0x0000",
+        "wire": [
+          {
+            "off": 46,
+            "len": 2,
+            "v": 256,
+            "hex": "0100"
+          }
+        ]
+      }
+    ],
+    "startupDiagnostics": [],
+    "unresolved": {
+      "matched": 138,
+      "mismatch": 0,
+      "referenceOnly": 0,
+      "packetExplorerOnly": 0,
+      "ambiguous": 0,
+      "invalid": 0,
+      "frames": 24,
+      "frameCountMismatch": 0
+    },
+    "adjudications": [
+      {
+        "frame": 1,
+        "field": "trdp.version",
+        "kind": "mismatch",
+        "reason": "WIRESHARK_4_6_4_TRDP_ZERO_VALUE",
+        "actual": 256,
+        "reference": "0x0000",
+        "wire": [
+          {
+            "off": 46,
+            "len": 2,
+            "v": 256,
+            "hex": "0100"
+          }
+        ]
+      },
+      {
+        "frame": 4,
+        "field": "trdp.version",
+        "kind": "mismatch",
+        "reason": "WIRESHARK_4_6_4_TRDP_ZERO_VALUE",
+        "actual": 256,
+        "reference": "0x0000",
+        "wire": [
+          {
+            "off": 46,
+            "len": 2,
+            "v": 256,
+            "hex": "0100"
+          }
+        ]
+      },
+      {
+        "frame": 7,
+        "field": "trdp.version",
+        "kind": "mismatch",
+        "reason": "WIRESHARK_4_6_4_TRDP_ZERO_VALUE",
+        "actual": 256,
+        "reference": "0x0000",
+        "wire": [
+          {
+            "off": 46,
+            "len": 2,
+            "v": 256,
+            "hex": "0100"
+          }
+        ]
+      },
+      {
+        "frame": 10,
+        "field": "trdp.version",
+        "kind": "mismatch",
+        "reason": "WIRESHARK_4_6_4_TRDP_ZERO_VALUE",
+        "actual": 256,
+        "reference": "0x0000",
+        "wire": [
+          {
+            "off": 46,
+            "len": 2,
+            "v": 256,
+            "hex": "0100"
+          }
+        ]
+      },
+      {
+        "frame": 13,
+        "field": "trdp.version",
+        "kind": "mismatch",
+        "reason": "WIRESHARK_4_6_4_TRDP_ZERO_VALUE",
+        "actual": 256,
+        "reference": "0x0000",
+        "wire": [
+          {
+            "off": 46,
+            "len": 2,
+            "v": 256,
+            "hex": "0100"
+          }
+        ]
+      },
+      {
+        "frame": 16,
+        "field": "trdp.version",
+        "kind": "mismatch",
+        "reason": "WIRESHARK_4_6_4_TRDP_ZERO_VALUE",
+        "actual": 256,
+        "reference": "0x0000",
+        "wire": [
+          {
+            "off": 46,
+            "len": 2,
+            "v": 256,
+            "hex": "0100"
+          }
+        ]
+      },
+      {
+        "frame": 19,
+        "field": "trdp.version",
+        "kind": "mismatch",
+        "reason": "WIRESHARK_4_6_4_TRDP_ZERO_VALUE",
+        "actual": 256,
+        "reference": "0x0000",
+        "wire": [
+          {
+            "off": 46,
+            "len": 2,
+            "v": 256,
+            "hex": "0100"
+          }
+        ]
+      },
+      {
+        "frame": 22,
+        "field": "trdp.version",
+        "kind": "mismatch",
+        "reason": "WIRESHARK_4_6_4_TRDP_ZERO_VALUE",
+        "actual": 256,
+        "reference": "0x0000",
+        "wire": [
+          {
+            "off": 46,
+            "len": 2,
+            "v": 256,
+            "hex": "0100"
+          }
+        ]
+      },
+      {
+        "frame": 24,
+        "field": "trdp.version",
+        "kind": "mismatch",
+        "reason": "WIRESHARK_4_6_4_TRDP_ZERO_VALUE",
+        "actual": 256,
+        "reference": "0x0000",
+        "wire": [
+          {
+            "off": 46,
+            "len": 2,
+            "v": 256,
+            "hex": "0100"
+          }
+        ]
+      }
+    ]
+  }
+}

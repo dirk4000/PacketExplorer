@@ -1,6 +1,6 @@
 # PacketExplorer v0.13.1 - Development preview
 
-This follow-up organizes qualification evidence under `docs/qualification/`, adds `dist/PacketExplorer-v0.13.1.html` as a directly downloadable single-file application, moves Windows test launchers into `tests/` and adds Bash equivalents, and prepares an interactive GitHub Pages demo that opens the bundled synthetic topology capture. It does not provide live network capture from the hosted page; live capture still requires a user-configured WebSocket source. Exact-build v0.13.1 qualification is pending.
+This follow-up organizes qualification evidence under `docs/qualification/`, adds `dist/PacketExplorer-v0.13.1.html` as a directly downloadable single-file application, moves Windows test launchers into `tests/` and adds Bash equivalents, and prepares an interactive GitHub Pages demo that opens the bundled synthetic topology capture. It does not provide live network capture from the hosted page; live capture still requires a user-configured WebSocket source. The exact build passed 101/101 normal Chromium commands and 101/101 instrumented commands. All six TShark 4.6.4 reference captures passed with 1,210 matched comparisons, 71 documented adjudications and zero unresolved differences. The static synthetic-capture demo is live at https://dirk4000.github.io/PacketExplorer/.
 
 ## v0.13.0
 

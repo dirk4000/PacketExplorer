@@ -1,10 +1,10 @@
 # v0.13.1 — development preview release
 
-This v0.13.1 follow-up reorganizes release materials, adds a direct HTML download and a static synthetic-capture Pages demo, and adds Bash equivalents for the Windows test launchers. Exact-build v0.13.1 qualification is pending. v0.13.0 remains a separate published preview.
+This v0.13.1 follow-up reorganizes release materials, adds a direct HTML download and a static synthetic-capture Pages demo, and adds Bash equivalents for the Windows test launchers. Exact-build v0.13.1 qualification passed: 101 normal Chromium commands, 101 coverage commands and six TShark 4.6.4 reference captures. GitHub Pages is live. v0.13.0 remains a separate published preview.
 
 ## Exact-build qualification and integrity
 
-`python tools/qualify_release.py --out ../qualification-v0.13.0` runs local checks without installing or publishing. Node, Python, native Lua 5.4 shared library and Pandoc must already be present for all local checks to pass. The JSON summary includes exact build and test-suite digests; individual logs and a private Pages review build stay in the chosen output directory. To require a complete exact-build Chromium report, add `--browser-report PATH_TO_REPORT.zip --require-browser`.
+`python tools/qualify_release.py --out ../qualification-v0.13.1` runs local checks without installing or publishing. Node, Python, native Lua 5.4 shared library and Pandoc must already be present for all local checks to pass. The JSON summary includes exact build and test-suite digests; individual logs and a private Pages review build stay in the chosen output directory. To require a complete exact-build Chromium report, add `--browser-report PATH_TO_REPORT.zip --require-browser`.
 
 `python tools/package_release.py --out ../PacketExplorer-review.zip` creates a deterministic review ZIP outside the source tree, with `MANIFEST.sha256`. `python tools/package_release.py --verify ../PacketExplorer-review.zip` checks the archive file set and every file digest. The manifest is not a digital signature. Local success does not authorize public distribution, and the qualification summary intentionally retains the public release gates.
 

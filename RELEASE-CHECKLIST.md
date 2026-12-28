@@ -4,9 +4,9 @@
 - [x] Distribution layout, evidence grouping and cross-platform test launchers prepared.
 - [x] Synthetic Pages demo implemented and locally exercised in Chromium.
 - [x] Exact-build normal Chromium and coverage suites: 101/101 each; W2UI corpus, QA analysis and 45-second live soak passed. Coverage: 65.3% statements, 63.3% functions, 53.8% explicit branch arms.
-- [ ] TShark reference gate: local TShark 5.0.1 exits 2 on all six captures because it reports unsupported TRDP fields; comparison records zero mismatches but gate is INCOMPLETE. Recheck on the supported reference version in GitHub Actions.
-- [ ] Validate Pages build and deployment URL.
-- [ ] Build source package from the exact clean release commit; verify direct HTML byte identity and package contents.
+- [x] External TShark 4.6.4 reference gate: six captures, 1,210 matched comparisons, 71 documented adjudications, zero unresolved differences. Local TShark 5.0.1 remains incompatible with the requested TRDP reference fields.
+- [x] Pages documentation build, link audit and public deployment validated.
+- [ ] Build and verify the source package from the final release commit; direct HTML byte identity verified.
 - [ ] Publish v0.13.1 only after exact-build evidence is green.
 
 # RC136 – additional robustness gates

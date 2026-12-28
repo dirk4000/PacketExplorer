@@ -1,8 +1,12 @@
-﻿# Qualification records
+# Qualification records
 
 Release and coverage evidence is grouped here rather than scattered through the repository root.
 
-The v0.13.1 evidence will be added after exact-build qualification.
+## v0.13.1 current-build evidence
+
+- [Release assurance summary](v0.13.1/QUALITY-ASSURANCE-v0.13.1.md)
+- [Exact-build automated review](v0.13.1/RELEASE-REVIEW-v0.13.1.json)
+- [TShark per-capture evidence](v0.13.1/reference/README.md)
 
 ## v0.13.0 current-build evidence
 
