@@ -6,8 +6,8 @@
 - [x] Exact-build normal Chromium and coverage suites: 101/101 each; W2UI corpus, QA analysis and 45-second live soak passed. Coverage: 65.3% statements, 63.3% functions, 53.8% explicit branch arms.
 - [x] External TShark 4.6.4 reference gate: six captures, 1,210 matched comparisons, 71 documented adjudications, zero unresolved differences. Local TShark 5.0.1 remains incompatible with the requested TRDP reference fields.
 - [x] Pages documentation build, link audit and public deployment validated.
-- [ ] Build and verify the source package from the final release commit; direct HTML byte identity verified.
-- [ ] Publish v0.13.1 only after exact-build evidence is green.
+- [x] GitHub Actions built and verified the source package from release commit `be45749281e2de05a3423baab089948c9914af2f`; direct HTML byte identity verified.
+- [x] Published v0.13.1 as an authorized development preview with tag and release assets after exact-build evidence passed.
 
 # RC136 – additional robustness gates
 
