@@ -11,6 +11,7 @@ for sub in ('docs','examples','tools','tests'):
     if out.is_relative_to(root/sub):raise SystemExit('Output must not be inside an input directory')
 out.mkdir(parents=True)
 shutil.copy2(root/'index.html',out/'analyzer.html')
+shutil.copytree(root/'dist',out/'dist')
 shutil.copytree(root/'docs',out/'docs');shutil.copytree(root/'docs'/'images',out/'images')
 shutil.copytree(root/'examples',out/'examples',ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
 for src in root.glob('*.md'):shutil.copy2(src,out/src.name)

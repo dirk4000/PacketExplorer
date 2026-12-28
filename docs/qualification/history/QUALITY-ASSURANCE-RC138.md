@@ -7,7 +7,7 @@ Two concrete test defects were found by inspecting the source:
 
 The Node actual-Wasmoon test now exercises the real probe with local authentic bytes, a rejected fake, successful retry and cleanup. The browser test is not run locally because a usable Chromium executable is unavailable. No runtime, decoder, UI or filter changes except version identifiers. No optimization of Lua/WASM.
 
-Focused retest: Run-Chromium-Retest.cmd. After it passes, full uninstrumented Chromium suite, separate full coverage run, and installed tshark reference comparison. See CHROMIUM-TESTS-DE.md. Do not equate Node adapter coverage with real browser coverage.
+Focused retest: tests/Run-Chromium-Retest.cmd. After it passes, full uninstrumented Chromium suite, separate full coverage run, and installed tshark reference comparison. See CHROMIUM-TESTS-DE.md. Do not equate Node adapter coverage with real browser coverage.
 
 ## Exact-build local results
 - 163/163 qualification checks PASS, including actual Wasmoon test and both RC137 regressions.

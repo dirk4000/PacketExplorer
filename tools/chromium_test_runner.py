@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 QUICK = [
     "tests/w2ui-real.py --origin localhost",
     "tests/w2ui-real.py --origin file",
+    "tests/pages-demo-browser.py",
     "tests/analysis-dialogs-rc93-browser.py",
     "tests/mobile-dialogs.py",
     "tests/lua-watch-browser.py",

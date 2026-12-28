@@ -1,6 +1,6 @@
 @echo off
 setlocal
-cd /d "%~dp0"
+cd /d "%~dp0.."
 echo PacketExplorer RC139 - local Node.js coverage
 echo Requires Python and Node 22 or 24. Separate from normal uninstrumented tests.
 set "OUT=local-coverage-%RANDOM%-%RANDOM%"

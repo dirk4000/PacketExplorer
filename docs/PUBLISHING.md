@@ -60,8 +60,13 @@ The screenshot job requires the **real** W2UI module and CSS (not a test double)
 
 Review every image against its caption, check for empty/cropped grids and private content, then copy selected verified images into `docs/images/screenshots/` and add a corresponding caption and link to README and the project page. Browser measurements are specific to the test environment and must not be presented as performance guarantees. Do not use image-generation approximations or W2UI mock screenshots as evidence of actual UI behavior.
 
-Local RC91 environment: Chromium executable absent. The native graph exports and static site build are verified; the real-browser screenshot suite is a pending CI gate. No screenshot is falsely presented as completed. See `TEST-REPORT.md` for the latest recorded results.
+The v0.13.0 exact-build browser and reference gates passed; genuine W2UI screenshots were reviewed. The detailed historical test log is in [qualification/history/TEST-REPORT.md](qualification/history/TEST-REPORT.md). The manual documentation workflow builds a review artifact and does not deploy Pages.
 
 ## RC93 analysis-dialog screenshot candidates
 
 The real dependency workflow also runs `python tests/analysis-dialogs-rc93-browser.py --assets upstream-w2ui --out screenshot-review/analysis-dialogs`. It checks actual W2UI dialogs with synthetic S7 and industrial timing captures at 1440 and 430 pixels, intercepts clipboard writes for exact text assertions, and generates review candidates for Transactions, Unified Reassembly, TCP Performance, Expert Info, TRDP and Industrial Timing. This is a pending browser gate; it does not automatically publish any image.
+
+
+The v0.13.1 Pages workflow (`.github/workflows/pages.yml`) builds and validates the static site before deployment. The hosted analyzer opens the bundled synthetic PCAP; it does not connect to a capture service automatically.
+
+The v0.13.1 Pages workflow (`.github/workflows/pages.yml`) builds and validates the static site before deployment. The hosted analyzer opens the bundled synthetic PCAP; it does not connect to a capture service automatically.

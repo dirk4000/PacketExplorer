@@ -488,39 +488,39 @@ Example: examples/debug-print/ (Lua, exact generated JavaScript, and four-frame 
 ## RC48 — Persisted plugin startup and diagnostics
 
 - Fix an application initialization-order error when starting with enabled persisted plugins. The startup reload now runs after all analyzer state is initialized; previously it could call `resetCorrelation()` before `coGroups` existed through `indexUnified()` / `resetUnified()` / `resetAnomalies()`.
-- Plugin diagnostics include the application release, error phase, and JavaScript plugin source line/column when the engine reports a stack location. The same source attribution is available from the decode worker. No stack inspection or new allocation on the successful per-packet path. See TEST-REPORT.md for the RC47 reproduction and regression tests.
+- Plugin diagnostics include the application release, error phase, and JavaScript plugin source line/column when the engine reports a stack location. The same source attribution is available from the decode worker. No stack inspection or new allocation on the successful per-packet path. See docs/qualification/history/TEST-REPORT.md for the RC47 reproduction and regression tests.
 
 ## RC47 — Native JS string code generation
 
 - Static Lua patterns are analyzed during conversion. The generated Syslog plugin now uses native replaceAll, slice and matchAll, regex literals outside decode, and no pattern parser or generic matcher. Complex static patterns emit prepared descriptors with a bounded matcher; genuinely dynamic patterns retain a runtime parser only if needed.
 - The supplied Syslog JS is 5,368 bytes versus 11,350 in RC46 (including original Lua comments). In a synthetic 100,000-packet test through the actual JS worker decode path, median time was 2.336 s versus 0.737 s. This is a decoder/column-batch measurement, not full browser import timing.
-- Updated original examples, CLI and tests. See LUA-TO-JS.md and TEST-REPORT.md. Existing converted scripts must be regenerated to benefit.
+- Updated original examples, CLI and tests. See LUA-TO-JS.md and docs/qualification/history/TEST-REPORT.md. Existing converted scripts must be regenerated to benefit.
 
 ## RC46 — Lua String methods and Syslog text migration
 
 - Fix conversion of the screenshot pattern: tvb raw bytes → tab replacement → chained newline replacement and substring for Info → generated TreeItem → trim helper in an attribute loop. Original Lua and generated JS are in examples/integration/syslog-text.*, with an eight-packet capture and README-syslog-text.md.
 - Add bounded byte-oriented Lua pattern operations for converted plugins, including gsub/sub, gmatch captures and scalar match/find. The simple delimiter fast path remains. Existing binary and TCP framing examples are unchanged.
-- 208 packet comparisons, 3,292 detail nodes, 18 golden string results, real worker decoding of eight PCAP frames and three filters, native Lua 5.4 cross-check. The local browser executable was missing; browser regression is included for CI, not reported as passed. See TEST-REPORT.md for details and limits.
+- 208 packet comparisons, 3,292 detail nodes, 18 golden string results, real worker decoding of eight PCAP frames and three filters, native Lua 5.4 cross-check. The local browser executable was missing; browser regression is included for CI, not reported as passed. See docs/qualification/history/TEST-REPORT.md for details and limits.
 
 ## RC45 — Native 64-bit fields, column overrides and dynamic field registration
 
 - `examples/integration/attribute-message.lua` registers 64 numbered attributes plus three fields via a global constant and `string.format`. It demonstrates `pinfo.cols.info`, column methods, dynamically selected TreeItems, generated fields and aliases. The `.js` is automatically generated.
 - `examples/integration/wide-values.lua` / `.js` / `.pcap`: native `DataView.getBigUint64` / `getBigInt64` reads, both byte orders, exact 64-bit values, generated field, enum and column. The JS API accepts BigInt, stores exact decimal strings (same as Lua IR), and the display filter `int64(js.widevalues.count) == 18446744073709551615` avoids float rounding.
-- `examples/integration/attribute-wide.pcap` combines both fixtures. Import the original Lua plugins, enable them, load the capture, convert each from Settings → Plugins, disable Lua, then import and enable the unchanged JS drafts. See `examples/integration/README-attribute-wide.md` and TEST-REPORT.md. Arbitrary static Lua calls, 64-bit masks and general UInt64 operations are not fully supported.
+- `examples/integration/attribute-wide.pcap` combines both fixtures. Import the original Lua plugins, enable them, load the capture, convert each from Settings → Plugins, disable Lua, then import and enable the unchanged JS drafts. See `examples/integration/README-attribute-wide.md` and docs/qualification/history/TEST-REPORT.md. Arbitrary static Lua calls, 64-bit masks and general UInt64 operations are not fully supported.
 
 ## RC44 — Lazy JavaScript TreeItem API
 
 - Optional `decode(v, emit, meta, tree)` parameter: create nested TreeItems only when a packet or framed TCP PDU is selected. `emit(id, value, offset, length, parent)` keeps the numeric bulk-indexing API and can return a detail item. Existing plugins still work.
 - Common Lua/JS tree presentation with nested nodes, range selection, generated/hidden fields, custom labels and expert information. Packet selection marks the original hex view; Unified Reassembly uses a separate PDU-relative byte preview.
 - Updated Lua migration and original Chunked Telemetry example (generated JS unchanged after conversion). 116 tree nodes across five PDUs matched the Lua IR for labels, depths, keys, values, ranges, flags and expert metadata. Browser tests exercise PDU selection, collapse, byte ranges, export and UDP packet hex highlighting.
-- 15 targeted Node and four browser tests passed (W2UI testdouble). One paired 200 MB worker benchmark verified 1.52 million values per version; the environment was much slower than RC39 and the second pair timed out. No reliable performance conclusion from one pair. See TEST-REPORT.md and JS-DISSECTOR-API.md.
+- 15 targeted Node and four browser tests passed (W2UI testdouble). One paired 200 MB worker benchmark verified 1.52 million values per version; the environment was much slower than RC39 and the second pair timed out. No reliable performance conclusion from one pair. See docs/qualification/history/TEST-REPORT.md and JS-DISSECTOR-API.md.
 
 ## RC43 — Modular Lua migration and actionable TCP PDU diagnostics
 
 - Convert `telemetry-modular.lua` with `lib.binary.lua` imported: the static local module is resolved, cached and incorporated in the generated JS. Its original source is preserved in comments. Libraries with an explicit table return are recognized on normal Lua import when they do not declare a dissector. Convert the entry, not the library alone.
 - `telemetry.lua` and `telemetry-modular.lua` both migrate with TCP and UDP port 32000 under one protocol ID (`js.psdemo`). They are alternatives: do not activate both at once. The older examples decode individual TCP segments; unlike `chunked-telemetry.lua`, they do not implement TCP PDU framing.
 - Chunked Telemetry requires Compiled IR and enabled Application Reassembly. The Lua status now reports TCP frames routed to reassembly and counts decoded PDUs and PDU errors, instead of just reporting zero packet-level calls. An unsupported Wasmoon selection is diagnosed explicitly. Use `pdu.ctelemetry.txid` for Lua and `pdu.js.ctelemetry.txid` for JS.
-- New full browser integration tests: modular Lua → UI conversion → unmodified JS with 20 TCP/UDP frames; chunked Lua activated after capture loading with 4,096 steps; unsupported-engine and disabled-reassembly recovery. See TEST-REPORT.md.
+- New full browser integration tests: modular Lua → UI conversion → unmodified JS with 20 TCP/UDP frames; chunked Lua activated after capture loading with 4,096 steps; unsupported-engine and disabled-reassembly recovery. See docs/qualification/history/TEST-REPORT.md.
 
 ## RC42 — End-to-end chunked TCP Lua → JavaScript integration
 
@@ -535,7 +535,7 @@ The migration assistant now accepts ASCII string fields and named callback assig
 
 # RC40 — Migration compatibility and plugin list layout
 
-The Lua-to-JS migration assistant now handles common initialization blocks, statically populated field tables, pure local helpers, multiple assignments, static `pairs`/`ipairs`, bounded loops, tab-delimited `gmatch`, selected TreeItem operations and dense packet-local table operations. Presentation-only limits are reported separately from blocking TODOs. Expert message fields are retained. The original source and incomplete-draft guard remain. 11/15 original entry examples migrate without blocking issues (RC39: 1/15). `tests/lua-port-rc40.mjs` checks 6,600 cases. Settings → Plugins has an aligned, tabular-numeric character-count column and responsive action area. Tested at 1360, 1000 and 665 CSS pixels. No import hot-path changes; RC39 performance has not been remeasured. See LUA-TO-JS.md and TEST-REPORT.md.
+The Lua-to-JS migration assistant now handles common initialization blocks, statically populated field tables, pure local helpers, multiple assignments, static `pairs`/`ipairs`, bounded loops, tab-delimited `gmatch`, selected TreeItem operations and dense packet-local table operations. Presentation-only limits are reported separately from blocking TODOs. Expert message fields are retained. The original source and incomplete-draft guard remain. 11/15 original entry examples migrate without blocking issues (RC39: 1/15). `tests/lua-port-rc40.mjs` checks 6,600 cases. Settings → Plugins has an aligned, tabular-numeric character-count column and responsive action area. Tested at 1360, 1000 and 665 CSS pixels. No import hot-path changes; RC39 performance has not been remeasured. See LUA-TO-JS.md and docs/qualification/history/TEST-REPORT.md.
 
 # RC39 — Performance-only release
 
@@ -543,7 +543,7 @@ Active JS-worker benchmark: five 380,000-frame imports, four numeric fields per 
 
 No new user-visible features. All standard analysis settings remain unchanged. The anomaly analyzer now inspects the column store once to determine which diagnostic and timing fields can exist. It avoids full packet passes when there is no corresponding input, and skips capture-tail indexing when no TRDP streams exist. TCP/UDP reassembly stream IDs are written directly to the existing column, avoiding temporary per-packet arrays and repeated column lookups. Fragment completion still publishes IDs to every contributing frame.
 
-Five alternating 199,880,024-byte / 380,000-UDP-packet imports per release: RC38 median 3.840 s, RC39 2.873 s (25.2% less). Analysis median 1,058.3 → 191.1 ms; anomaly/correlation median 835.9 → 10.5 ms. Real W2Grid and user hardware are not represented. See PERFORMANCE.md and TEST-REPORT.md; reproducible measurements in `tests/rc39-import.py` and `tests/results/rc39-import.json`.
+Five alternating 199,880,024-byte / 380,000-UDP-packet imports per release: RC38 median 3.840 s, RC39 2.873 s (25.2% less). Analysis median 1,058.3 → 191.1 ms; anomaly/correlation median 835.9 → 10.5 ms. Real W2Grid and user hardware are not represented. See PERFORMANCE.md and docs/qualification/history/TEST-REPORT.md; reproducible measurements in `tests/rc39-import.py` and `tests/results/rc39-import.json`.
 
 # RC38 — Parallel re-indexing and TCP reconstruction
 
@@ -555,7 +555,7 @@ Benchmarks and reproducible tests: `tests/rc38-browser.py`, `tests/rc38-reindex.
 
 # RC37 — Optional per-dissector performance profiling
 
-Settings → Plugins → Dissector performance. Enable profiling **before** import or re-decode; it is off by default and session-local. The table and JSON report show actual calls, decoded/no-field/rejected/error outcomes, Lua IR budget failures, cumulative time, average µs/call and maximum observed duration, grouped by plugin, protocol, engine and stage. Worker batch deltas are merged without double-counting. TCP PDU calls are counted individually; repeated re-indexing counts again. Reset explicitly between comparisons. Wasmoon is a separate aggregate RPC measurement, not per-plugin CPU time. Failed/aborted worker batches are not timed; use the existing diagnostics for those errors. No file IO, framing or native network decoder time is included. JavaScript timings include field emission; Lua timings end before field-store insertion. Timer granularity, scheduling and profiling overhead limit interpretation. See PERFORMANCE.md and TEST-REPORT.md.
+Settings → Plugins → Dissector performance. Enable profiling **before** import or re-decode; it is off by default and session-local. The table and JSON report show actual calls, decoded/no-field/rejected/error outcomes, Lua IR budget failures, cumulative time, average µs/call and maximum observed duration, grouped by plugin, protocol, engine and stage. Worker batch deltas are merged without double-counting. TCP PDU calls are counted individually; repeated re-indexing counts again. Reset explicitly between comparisons. Wasmoon is a separate aggregate RPC measurement, not per-plugin CPU time. Failed/aborted worker batches are not timed; use the existing diagnostics for those errors. No file IO, framing or native network decoder time is included. JavaScript timings include field emission; Lua timings end before field-store insertion. Timer granularity, scheduling and profiling overhead limit interpretation. See PERFORMANCE.md and docs/qualification/history/TEST-REPORT.md.
 
 # RC36 — Parallel JavaScript dissectors
 
@@ -858,7 +858,7 @@ python tests/websocket-append.py
 python tests/workspace.py
 ```
 
-The tests use synthetic captures in `tests/fixtures`, a W2UI test double and simulated LocalStorage. They do not prove compatibility with actual W2UI or native browser UI; RC70 separately tests the actual Wasmoon runtime in Node. The fixture generators are included. See `TEST-REPORT.md` and `RELEASE-CHECKLIST.md` before publication.
+The tests use synthetic captures in `tests/fixtures`, a W2UI test double and simulated LocalStorage. They do not prove compatibility with actual W2UI or native browser UI; RC70 separately tests the actual Wasmoon runtime in Node. The fixture generators are included. See `docs/qualification/history/TEST-REPORT.md` and `RELEASE-CHECKLIST.md` before publication.
 
 ## Status / license
 

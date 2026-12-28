@@ -1,46 +1,13 @@
-# v0.13.0 — current publication gates
+# v0.13.1 - current publication gates
 
-- [x] Feature freeze; RC153 application to v0.13.0 is version-only.
-- [x] MIT selected, copyright holder Dirk Heinrich confirmed.
-- [x] RC153 165 local checks and full automated external review (100 normal, 100 instrumented, six reference captures), independently revalidated.
-- [x] Exact-build v0.13.0 local and external automated qualification: 165 local, 100 normal, 100 instrumented, six reference captures. Independent evidence validation completed.
-- [x] Sustained synthetic live test on the target HP EliteBook 8470p (Core i5-3340M, Windows 10 Pro 22H2, 8 GB RAM). The 900-second Chromium loopback run for `fd7dfec` received 450,000 byte-exact frames, matched 225,000, and recorded zero faults. The sampled Chromium process group peaked at 709.4 MiB working set and 601.3 MiB private bytes.
-- [x] Sustained local WSS loopback soak on the HP EliteBook using the current `index.html` SHA-256 `2bc14cd5aad52fe586413bf73456f774cf74a4b6630c4c6aaa7163959dcaa17f`: 900 seconds, 450,000 byte-exact synthetic frames, 225,000 matches, 849 resource samples, and zero faults. Peak receive allocation was 3 MiB; summed Chromium child-process RSS peaked at 759.3 MiB and cumulative CPU time reached 471 seconds. The instrumented browser accepted a self-signed loopback certificate, so this validates WSS transport and sustained analysis, not trusted-certificate validation or release-build qualification.
-- [x] Actual Debian-origin live WSS loopback capture on the target HP EliteBook: when PacketExplorer connected, the Debian WSS server started `tcpdump -i lo` and streamed its stdout directly while generating eight local HTTP GETs via Python `requests`, eight UDP echo exchanges, and eight successful ICMP replies. This was not a saved-file replay. PacketExplorer decoded all 129 Ethernet frames (16 HTTP-field frames, 96 TCP, 17 UDP, 16 ICMP) and saved the exact byte stream; tcpdump reported zero kernel drops and the browser recorded zero application faults.
-- [x] Owner accepts the Debian 13 WSL2 live `lo` capture as sufficient live/WSS release-preview acceptance. No industrial device or physical capture-adapter test is required for v0.13.0; the completed loopback procedure and measured results are recorded above.
-- [x] W2UI 2.0.0 upstream MIT notice recorded and wired into offline builds. See [dependency review](THIRD-PARTY.md).
-- [x] Private staging CI and genuine W2UI browser screenshots reviewed: smoke, documentation review, and reference comparison passed. The real-dependency matrix passed on retry across Ubuntu Chromium, Windows Chrome, and Windows Edge after one initial Ubuntu Playwright click timeout. Desktop/mobile screenshots showed no release-blocking visual issue. [Smoke](https://github.com/dirk4000/PacketExplorer/actions/runs/52326546765), [dependency matrix and screenshots](https://github.com/dirk4000/PacketExplorer/actions/runs/52332117156), [reference](https://github.com/dirk4000/PacketExplorer/actions/runs/52326815418), [documentation](https://github.com/dirk4000/PacketExplorer/actions/runs/52326819736).
-- [x] Exact-build automated requalification of `fd7dfec`: 165 local checks, 100 normal and 100 instrumented Chromium checks, and six tshark 4.6.4 captures with 1,210 matches and 71 wire-verified adjudications. The qualification applies to the recorded application and test-suite hashes.
-- [x] Align the Lua attribution with the source recorded for the published Wasmoon package. See [dependency review](THIRD-PARTY.md).
-- [x] Exact-build qualification after the Lua notice update in `1e4389b`: 165 local checks, 100 normal and 100 instrumented Chromium checks, and six tshark 4.6.4 reference captures (1,210 matches, 71 wire-verified adjudications). Local review evidence: `reports/PacketExplorer-Release-Review-20261228-143924-003611.zip`.
-- [x] Reproduced the recorded Wasmoon `glue.wasm` byte for byte with Emscripten 3.1.50; identified linked Emscripten, musl and LLVM compiler-rt components and included their complete notices in HTML and `WASMOON-NOTICES.txt`.
-- [x] Exact-build qualification after adding the linked runtime notices: 165 local checks, 100 normal and 100 instrumented Chromium checks, and six tshark 4.6.4 reference captures (1,210 matches, 71 wire-verified adjudications). Local review evidence: `reports/PacketExplorer-Release-Review-20261228-154956-304103.zip`.
-- [x] Owner confirms PacketExplorer and its bundled example/test content, including synthetic capture data, were generated for this project with GPT 6.2 SOL. Protocol specifications are linked as references rather than bundled; no unresolved third-party distribution-rights item is identified. Dependency licenses and notices are documented in [THIRD-PARTY.md](THIRD-PARTY.md).
-- [x] Owner explicitly authorizes publication of the v0.13.0 development preview (2026-12-28). Create the tag and publish the reviewed release artifacts from this candidate.
-
-# RC153 – current publication gates
-
-- [x] Feature freeze: only release preparation and export portability fix since RC152.
-- [x] Owner-selected MIT; copyright holder Dirk Heinrich confirmed; LICENSE.txt filled.
-- [x] RC152 targeted retests reported successful by owner (not independently verified report).
-- [x] RC151 reference and timed live evidence verified for RC151 only.
-- [ ] Exact-build RC153 full uninstrumented Chromium suite and coverage; reference comparison.
-- [ ] Representative real hardware / long live capture and resource review.
-- [ ] Private GitHub staging CI, genuine browser screenshots and dependency provenance.
-- [ ] Owner confirms distribution rights and explicit public-release approval.
-- [ ] Final v0.13.0 build qualification and tag; release and Pages deployment.
-
-# RC139 final acceptance checklist
-
-- [x] Exact-build local qualification (164/164) and local coverage (149/149 instrumented commands).
-- [ ] Exact-build full uninstrumented Chromium suite, real W2UI and timed live soak.
-- [ ] Separate full Chromium coverage, recomputed from actual snapshots.
-- [ ] Installed tshark comparison, all six frozen captures; differences must be investigated.
-- [ ] Representative hardware/long live/WSS resource trend and screenshots.
-- [x] MIT selected by owner.
-- [ ] Confirm copyright holder, rights, third-party notices and explicit publication approval.
-
-The combined review verifies the automated external evidence only. No automatic public release.
+- [x] v0.13.0 remains published as a separate development preview.
+- [x] Distribution layout, evidence grouping and cross-platform test launchers prepared.
+- [x] Synthetic Pages demo implemented and locally exercised in Chromium.
+- [x] Exact-build normal Chromium and coverage suites: 101/101 each; W2UI corpus, QA analysis and 45-second live soak passed. Coverage: 65.3% statements, 63.3% functions, 53.8% explicit branch arms.
+- [ ] TShark reference gate: local TShark 5.0.1 exits 2 on all six captures because it reports unsupported TRDP fields; comparison records zero mismatches but gate is INCOMPLETE. Recheck on the supported reference version in GitHub Actions.
+- [ ] Validate Pages build and deployment URL.
+- [ ] Build source package from the exact clean release commit; verify direct HTML byte identity and package contents.
+- [ ] Publish v0.13.1 only after exact-build evidence is green.
 
 # RC136 – additional robustness gates
 
@@ -309,7 +276,7 @@ The combined review verifies the automated external evidence only. No automatic 
 # RC.2 release readiness
 
 - [x] Feature freeze retained; quick-start help and release documentation.
-- [x] Local Node, Lua and browser regression rerun (see TEST-REPORT.md).
+- [x] Local Node, Lua and browser regression rerun (see docs/qualification/history/TEST-REPORT.md).
 - [x] Portable dependency validation workflow with browser/origin matrix and npm offline builder.
 - [ ] Confirm the project license before publication. The owner selected PacketExplorer.
 - [ ] Run real-library workflow and resolve failures; verify actual screenshots and offline binary.

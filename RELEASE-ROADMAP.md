@@ -343,7 +343,7 @@ Versionszuordnung nach Release ist ein unverbindlicher Vorschlag. Der erste Rele
 
 ## Grundlage (RC90-Paket)
 
-`RELEASE-CHECKLIST.md`, `RELEASE-AUDIT.md`, `RELEASE-GUIDE.md`, `PERFORMANCE.md`, `TEST-REPORT.md`, `SECURITY.md`, `THIRD-PARTY.md`, `LICENSE-DECISION.md`, `tools/build_offline.py`, `.github/workflows/test.yml` und `.github/workflows/release-integration.yml`. Historische Checklisten wurden konsolidiert; erledigte Funktionen zählen nicht erneut als offene Implementierung, ihre reale Abnahme jedoch schon.
+`RELEASE-CHECKLIST.md`, `RELEASE-AUDIT.md`, `RELEASE-GUIDE.md`, `PERFORMANCE.md`, `docs/qualification/history/TEST-REPORT.md`, `SECURITY.md`, `THIRD-PARTY.md`, `LICENSE-DECISION.md`, `tools/build_offline.py`, `.github/workflows/test.yml` und `.github/workflows/release-integration.yml`. Historische Checklisten wurden konsolidiert; erledigte Funktionen zählen nicht erneut als offene Implementierung, ihre reale Abnahme jedoch schon.
 
 ## RC97 – Real-Life UI feedback (P0)
 

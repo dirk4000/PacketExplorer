@@ -17,6 +17,6 @@ The independent wire oracle now validates both complete headers and ordered occu
 1. Open index.html and import tests/fixtures/s7comm.pcap.
 2. Select physical frame 9. Under Protocol Fields verify two S7comm sections: ref 3 / Write Var and ref 4 / Read Var. When selecting each reference the correct two bytes must be highlighted.
 3. Enable the existing virtual PDU rows setting. The two PDU rows for frame 9 must remain separate. Use `frame.virtual AND s7comm.pdu_ref == 4` (parentheses optional); the virtual row for ref 3 must not match.
-4. Run Run-Reference-Tests.cmd and send the generated reference-results ZIP from reports/, even on FAIL/INCOMPLETE.
+4. Run tests/Run-Reference-Tests.cmd and send the generated reference-results ZIP from reports/, even on FAIL/INCOMPLETE.
 
 Local qualification: 164 PASS. New browser regression is included but has not been executed in this environment. A full RC142 browser run and final independent reference review remain required before release.

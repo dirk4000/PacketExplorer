@@ -23,7 +23,7 @@ def build_identity(root=ROOT):
     return {'build':m.group(1).decode('ascii'),'index_sha256':sha(html),'test_suite_sha256':suite_digest(root)}
 
 def package_paths(root):
-    allowed_dirs={'.github','docs','examples','tests','tools'}
+    allowed_dirs={'.github','dist','docs','examples','tests','tools'}
     for p in sorted(root.rglob('*'),key=lambda x:x.relative_to(root).as_posix()):
         if not p.is_file(): continue
         rel=p.relative_to(root)

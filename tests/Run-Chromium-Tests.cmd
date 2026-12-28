@@ -1,6 +1,6 @@
 @echo off
 setlocal
-cd /d "%~dp0"
+cd /d "%~dp0.."
 echo PacketExplorer v0.13.0 - Chromium test runner
 echo Uses bundled synthetic captures only. Python packages and Playwright Chromium
 echo may be downloaded. No administrator rights are needed.

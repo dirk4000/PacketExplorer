@@ -1,0 +1,148 @@
+{
+  "build": "0.13.0",
+  "index_sha256": "2bc14cd5aad52fe586413bf73456f774cf74a4b6630c4c6aaa7163959dcaa17f",
+  "test_suite_sha256": "2bc4c33c5787a899ddec59db556a0c16c7058cc61cbfdbcd79fb0e9292642b99",
+  "gates": {
+    "browser": {
+      "status": "PASS",
+      "tests": 100,
+      "setup": 2,
+      "platform": "Windows-10-10.0.19045-SP0",
+      "report_sha256": "d5885936ba8452069ede65bb3a7acb4e81dede8499271a2c4586274f4a7051f3",
+      "qa_coverage": {
+        "captures": 95,
+        "decodedFrames": 42601,
+        "faults": 0,
+        "physical": 215,
+        "sdus": 3,
+        "searches": 215,
+        "virtual": 40
+      },
+      "qa_analysis": {
+        "imports": 3,
+        "appendedFrames": 18,
+        "filterChecks": 8,
+        "filteredExportFrames": 4,
+        "fullExportFrames": 18,
+        "reimportedFrames": 4,
+        "annotationPreserved": true,
+        "navigation": true,
+        "faults": 0
+      },
+      "qa_live": {
+        "secondsRequested": 45,
+        "secondsMeasured": 45.0,
+        "frames": 22500,
+        "matched": 11250,
+        "samples": 43,
+        "byteExact": true,
+        "faults": 0,
+        "peakReceiveBytes": 2097152,
+        "heapSamples": 43
+      }
+    },
+    "coverage": {
+      "status": "PASS",
+      "tests": 100,
+      "setup": 2,
+      "platform": "Windows-10-10.0.19045-SP0",
+      "report_sha256": "7dcbd72729b7a293885f8a44d24b287ec236d4c910c9565f8673bc7d9db36abc",
+      "qa_coverage": {
+        "captures": 95,
+        "decodedFrames": 42601,
+        "faults": 0,
+        "physical": 215,
+        "sdus": 3,
+        "searches": 215,
+        "virtual": 40
+      },
+      "qa_analysis": {
+        "imports": 3,
+        "appendedFrames": 18,
+        "filterChecks": 8,
+        "filteredExportFrames": 4,
+        "fullExportFrames": 18,
+        "reimportedFrames": 4,
+        "annotationPreserved": true,
+        "navigation": true,
+        "faults": 0
+      },
+      "qa_live": {
+        "secondsRequested": 45,
+        "secondsMeasured": 45.0,
+        "frames": 22500,
+        "matched": 11250,
+        "samples": 42,
+        "byteExact": true,
+        "faults": 0,
+        "peakReceiveBytes": 2097152,
+        "heapSamples": 42
+      },
+      "coverage_commands": 96,
+      "coverage": {
+        "statements": {
+          "total": 34322,
+          "observed": 34107,
+          "hit": 22400,
+          "percent": 65.3
+        },
+        "functions": {
+          "total": 4622,
+          "observed": 4589,
+          "hit": 2924,
+          "percent": 63.3
+        },
+        "explicitArms": {
+          "total": 20324,
+          "observed": 20147,
+          "hit": 10931,
+          "percent": 53.8
+        }
+      },
+      "module": {
+        "statements": {
+          "total": 16560,
+          "observed": 16560,
+          "hit": 9947,
+          "percent": 60.1
+        },
+        "functions": {
+          "total": 2714,
+          "observed": 2714,
+          "hit": 1449,
+          "percent": 53.4
+        },
+        "explicitArms": {
+          "total": 8634,
+          "observed": 8634,
+          "hit": 4188,
+          "percent": 48.5
+        }
+      },
+      "scope": "Chromium main-page execution; workers, popups and missing navigation scripts are not credited"
+    },
+    "reference": {
+      "status": "PASS",
+      "captures": 6,
+      "matched": 1210,
+      "adjudicated": 71,
+      "versions": [
+        "TShark (Wireshark) 4.6.4 (v4.6.4-0-g93282876538d)."
+      ]
+    }
+  },
+  "publication": "NOT_AUTHORIZED",
+  "automated_external": "PASS",
+  "manual_gates": [
+    "Local exact-build qualification",
+    "Copyright holder and distribution rights",
+    "Third-party notices/provenance",
+    "Representative hardware/live WSS resource and visual review",
+    "Explicit owner publication approval"
+  ],
+  "collector_exit_codes": {
+    "normal": 0,
+    "coverage": 0,
+    "reference": 0
+  }
+}

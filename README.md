@@ -6,7 +6,7 @@ PacketExplorer is a portable, browser-based alternative to desktop packet analyz
 
 [Open the illustrated project page](docs/index.html) · [Quick start](#quick-start) · [User guide](USER-GUIDE.md) · [Performance](PERFORMANCE.md) · [Plugin validation](PLUGIN-VALIDATION.md) · [Known limitations](#scope-and-limitations)
 
-**Current build: v0.13.0 — Development preview.** Automated release qualification passed; private staging pending publication approval.
+**Current build: v0.13.1 - development preview in qualification.** This follow-up adds the hosted synthetic demo, direct HTML download, and cross-platform test launchers.
 
 [![Observed synthetic industrial network topology: PLC-A communicates with PLC-B, Remote I/O, HMI, Historian, Syslog, Time server, Engineering and a multicast process-data group](docs/images/network-topology.png)](docs/images/network-topology.png)
 
@@ -86,6 +86,6 @@ See [PERFORMANCE.md](PERFORMANCE.md) for reproduction commands, prior test envir
 
 ## Development and release documents
 
-[Quality assurance](QUALITY-ASSURANCE-v0.13.0.md) · [Release notes](RELEASE-NOTES.md) · [GitHub handoff (German)](START-HERE-DE.md) · [Changelog](CHANGELOG.md) · [Test report](TEST-REPORT.md) · [Reference capture validation](REFERENCE-VALIDATION.md) · [Release checklist](RELEASE-CHECKLIST.md) · [Release roadmap (German)](RELEASE-ROADMAP.md) · [Release guide](RELEASE-GUIDE.md) · [Dependency notices](THIRD-PARTY.md) · [License decision](LICENSE-DECISION.md)
+[Quality assurance](docs/qualification/v0.13.0/QUALITY-ASSURANCE-v0.13.0.md) · [Release notes](RELEASE-NOTES.md) · [GitHub handoff (German)](START-HERE-DE.md) · [Changelog](CHANGELOG.md) · [Qualification records](docs/qualification/README.md) · [Test report](docs/qualification/history/TEST-REPORT.md) · [Reference capture validation](REFERENCE-VALIDATION.md) · [Release checklist](RELEASE-CHECKLIST.md) · [Release roadmap (German)](RELEASE-ROADMAP.md) · [Release guide](RELEASE-GUIDE.md) · [Dependency notices](THIRD-PARTY.md) · [License decision](LICENSE-DECISION.md)
 
-The project owner has selected MIT and confirmed Dirk Heinrich as the copyright holder. See [LICENSE.txt](LICENSE.txt). See [license decision](LICENSE-DECISION.md) and [third-party review](THIRD-PARTY.md). Publication is pending review of the distribution rights and remaining third-party notices. The GitHub Pages landing is supplied as a local buildable draft; see [documentation publishing](docs/PUBLISHING.md). No public deployment is performed by this kit.
+The project owner selected MIT and confirmed Dirk Heinrich as copyright holder. See [LICENSE.txt](LICENSE.txt), [license decision](LICENSE-DECISION.md) and [third-party review](THIRD-PARTY.md). The v0.13.0 Development Preview is available from the [GitHub release](https://github.com/dirk4000/PacketExplorer/releases/tag/v0.13.0). The GitHub Pages site is a buildable static artifact; see [documentation publishing](docs/PUBLISHING.md).

@@ -8,4 +8,4 @@ RC113's current local production test already verifies completion-order IDs and 
 
 Targeted local checks passed. Native Chromium retest is pending; do not approve based on source/test changes alone. The six RC151 external reference captures passed (123 frames, 1,206 matched comparisons, 75 documented adjudications, zero unresolved differences). RC151 timed live 45-s soak passed 22,500 frames, 11,250 filter matches, exact bytes and zero faults. Retain these as prior-build evidence only.
 
-Run Run-Chromium-Retest.cmd (both failed tests) before full release qualification on RC152.
+Run tests/Run-Chromium-Retest.cmd (both failed tests) before full release qualification on RC152.

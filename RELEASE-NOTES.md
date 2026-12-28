@@ -1,6 +1,10 @@
-# PacketExplorer v0.13.0 — Development preview
+# PacketExplorer v0.13.1 - Development preview
 
-A portable browser-based packet analyzer for industrial Ethernet and embedded systems.
+This follow-up organizes qualification evidence under `docs/qualification/`, adds `dist/PacketExplorer-v0.13.1.html` as a directly downloadable single-file application, moves Windows test launchers into `tests/` and adds Bash equivalents, and prepares an interactive GitHub Pages demo that opens the bundled synthetic topology capture. It does not provide live network capture from the hosted page; live capture still requires a user-configured WebSocket source. Exact-build v0.13.1 qualification is pending.
+
+## v0.13.0
+
+The exact v0.13.0 build passed 165 local checks, 100/100 normal and 100/100 instrumented Chromium commands, 95 captures and 42,601 decoded frames in the real W2UI corpus, and all six TShark 4.6.4 reference captures with 1,210 matched comparisons, 71 documented adjudications and zero unresolved differences. Coverage recorded 65.3% statements, 63.3% functions and 53.8% explicit branch arms. v0.13.0 was later published as a development preview.
 
 ## Highlights
 

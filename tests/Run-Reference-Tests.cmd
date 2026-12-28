@@ -1,6 +1,6 @@
 @echo off
 setlocal
-cd /d "%~dp0"
+cd /d "%~dp0.."
 echo PacketExplorer v0.13.0 - external reference comparison
 echo Requires Node.js, Python and an installed Wireshark/tshark. Captures stay local.
 set "OUT=reports\reference-results-%RANDOM%-%RANDOM%"

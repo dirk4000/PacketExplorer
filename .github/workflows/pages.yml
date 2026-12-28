@@ -1,0 +1,36 @@
+name: Publish GitHub Pages demo
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/configure-pages@v5
+      - run: sudo apt-get update && sudo apt-get install -y pandoc
+      - run: python tests/generate_topology_demo.py
+      - run: node tools/render-doc-figures.mjs --check
+      - run: git diff --exit-code -- examples/topology-demo.pcap docs/images
+      - run: python tools/build_github_pages.py --out site
+      - run: python tests/docs-rc91.py site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

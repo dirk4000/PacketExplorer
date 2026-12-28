@@ -6,4 +6,4 @@ During staging, executing tools/render-doc-figures.mjs exposed a SyntaxError: it
 
 MIT copyright holder Dirk Heinrich was confirmed; complete LICENSE.txt. Pages includes the project and Wasmoon/Lua notices; exact bytes verified by the static documentation test. Distribution rights and full dependency approval remain separate gates. No public release authorized or performed.
 
-The RC153 HTML and test identity differ from RC152, so the exact-build normal Chromium, coverage and external reference qualification is still required. Use Run-Release-Qualification.cmd.
+The RC153 HTML and test identity differ from RC152, so the exact-build normal Chromium, coverage and external reference qualification is still required. Use tests/Run-Release-Qualification.cmd.

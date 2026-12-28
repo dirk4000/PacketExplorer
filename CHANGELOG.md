@@ -1,3 +1,9 @@
+## v0.13.1 — Pages demo and distribution cleanup
+
+- Add a direct `dist/PacketExplorer-v0.13.1.html` download, byte-for-byte from the application source. The online single file uses the pinned W2UI CDN.
+- Add an interactive GitHub Pages demo that fetches and loads the bundled synthetic topology capture. It demonstrates browser analysis; live network capture still requires a separate WSS source.
+- Group coverage and qualification records under `docs/qualification/` and move Windows test launchers into `tests/`, with matching Bash launchers for Linux, macOS and WSL.
+
 ## v0.13.0 — Development preview (private release package)
 
 - Version-only application transition from RC153; no decoding, reassembly, filtering or UI behavior changes.
@@ -685,20 +691,20 @@ First planned public preview, based on RC130. Application changes relative to RC
 
 - Preserve the original Lua buffer parameter (e.g. `tvb`, `buf`, `buffer`) as the JavaScript decoder's DataView identifier. Resolve the name at generation time, including numeric and 64-bit reads, lengths, text, TreeItem ranges and specialized helper accesses. If the identifier would collide with JS syntax, generated symbols or support functions, use `view` instead.
 - No post-generation replacement, no extra DataView, adapter or alias on the packet path. The public positional decoder API is unchanged. Generated support functions use descriptive local `view` parameters. For TCP framing, use the actual PDU callback's first parameter.
-- Regenerate 24 shipped JS migrations from their retained Lua sources; the existing unsupported field-string draft remains guarded. Add 104 execution comparisons, covering 26 source names, both bulk/detail and sliced DataViews, and verify PDU callback naming. See TEST-REPORT.md.
+- Regenerate 24 shipped JS migrations from their retained Lua sources; the existing unsupported field-string draft remains guarded. Add 104 execution comparisons, covering 26 source names, both bulk/detail and sliced DataViews, and verify PDU callback naming. See docs/qualification/history/TEST-REPORT.md.
 
 ## 0.13.0-rc.48 — Fix cold-start plugin initialization
 
 - Move persisted-plugin auto-activation to the end of application module initialization. RC47 could enter unified reassembly while `coGroups` was still in its temporal dead zone; this prevented normal plugin startup. The original source-order failure is reproduced in the Node regression; the corrected order succeeds.
 - Label JavaScript registration, packet/datagram/PDU decoding and selected-detail errors, including the plugin filename and original JS line/column where available. Distinguish Lua compilation from later activation/indexing failures. Include the app release in diagnostic exports and report JS registrations/rejections when Lua is disabled. No changes to the successful decode hot path or to the Lua-to-JS generator.
-- Add cold-start regression, real PCAP worker diagnostics regression, and browser CI coverage for persisted plugins and source-located errors. Browser execution was unavailable locally. See TEST-REPORT.md.
+- Add cold-start regression, real PCAP worker diagnostics regression, and browser CI coverage for persisted plugins and source-located errors. Browser execution was unavailable locally. See docs/qualification/history/TEST-REPORT.md.
 
 ## 0.13.0-rc.47 — Compile Lua patterns during JS generation
 
 - Specialize safe static literal and class replacements, constant substring indices, byte-oriented case/length operations, and simple non-empty gmatch captures into native JavaScript. Compile regex literals outside the packet decoder. Inline a pure one-argument string-chain helper called on a local variable; remove redundant checks on intermediate already-validated expressions.
 - Complex static patterns use pre-serialized predicate tokens and the bounded matcher, never the pattern parser at packet time. Only genuinely dynamic patterns (e.g. supported gsub) include the runtime parser. General capture-type inference remains static. Native regex translation is deliberately restricted to safe shapes, with ASCII Lua classes, exact end-of-string matching and correct replacement escaping. Keep length and range checks.
 - Use bounded Uint8Array/byte-to-string conversion for generated TVB raw/text reads; no per-byte concatenation or Windows-1252 decoding. Hoist reusable support functions. Regenerate shipped migration examples.
-- 2,440 new differential cases plus RC46 regression and 19 targeted Node scripts; native Lua 5.4 cross-check. Three paired 100,000-packet worker-path runs: median 2.336 s → 0.737 s (3.17×), exact checksum agreement. See TEST-REPORT.md for scope and exclusions.
+- 2,440 new differential cases plus RC46 regression and 19 targeted Node scripts; native Lua 5.4 cross-check. Three paired 100,000-packet worker-path runs: median 2.336 s → 0.737 s (3.17×), exact checksum agreement. See docs/qualification/history/TEST-REPORT.md for scope and exclusions.
 
 ## 0.13.0-rc.46 — Byte-oriented Lua string migration
 

@@ -1,7 +1,7 @@
 @echo off
 setlocal
-cd /d "%~dp0"
-echo PacketExplorer v0.13.0 - final candidate evidence
+cd /d "%~dp0.."
+echo PacketExplorer v0.13.1 - release qualification
 echo Requires Python 3.10+ and Node.js 22, 24 or 26, plus installed Wireshark/tshark for reference.
 echo Uses only bundled synthetic captures. Reports remain local.
 where node >nul 2>nul

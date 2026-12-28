@@ -64,7 +64,7 @@ The IP comparison deliberately times analyzer-only full replay (without projecti
 
 Reproduce: `node tests/ip-live-rc115.mjs 10000`; `node tests/tcp-ack-rc115.mjs` (optional argument: baseline RC114 index.html). Logs in tests/results/rc115-*.txt. Existing one-million-record capture ingestion stress: `node tests/live-stability-rc89.mjs 1000000`.
 
-Browser benchmark: `Run-Chromium-Tests.cmd --test ip-live-rc115` uses real W2UI and WebSocket, 4,096 complete groups and a late fragment. Records actual unified/ingestion time and operation counts without wall-time assertions. Real browser test pending.
+Browser benchmark: `tests/Run-Chromium-Tests.cmd --test ip-live-rc115` uses real W2UI and WebSocket, 4,096 complete groups and a late fragment. Records actual unified/ingestion time and operation counts without wall-time assertions. Real browser test pending.
 
 # RC95 — Cold numeric bitmap filters and interaction timing
 
@@ -210,7 +210,7 @@ byte queries verified. No global performance claim for arbitrary plugins.
 
 Raw JSON measurements: `tests/results/rc108-sdu-benchmarks.json`.
 
-Windows real-browser validation: `Run-Chromium-Tests.cmd --test sdu-performance-rc108 --timeout 1200`.
+Windows real-browser validation: `tests/Run-Chromium-Tests.cmd --test sdu-performance-rc108 --timeout 1200`.
 Manual capture generator:
 `python tools/generate_sdu_benchmark.py stress.pcap --frames 300000 --sdus 4`.
 Load `examples/js/sdu-performance.js` and enable it before loading the capture.
