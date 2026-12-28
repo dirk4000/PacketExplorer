@@ -8,6 +8,10 @@ This v0.13.1 follow-up reorganizes release materials, adds a direct HTML downloa
 
 `python tools/package_release.py --out ../PacketExplorer-review.zip` creates a deterministic review ZIP outside the source tree, with `MANIFEST.sha256`. `python tools/package_release.py --verify ../PacketExplorer-review.zip` checks the archive file set and every file digest. The manifest is not a digital signature. Local success does not authorize public distribution, and the qualification summary intentionally retains the public release gates.
 
+## GitHub v0.13.1 release
+
+Run the `Build and publish PacketExplorer v0.13.1` workflow from `main`. It runs the full Chromium coverage suite, builds and verifies the source ZIP on GitHub, checks that the direct HTML matches `index.html`, then creates the authorized prerelease tag and uploads the ZIP, HTML and SHA-256 sums. The workflow refuses to move an existing tag.
+
 # Public preview release guide (draft)
 
 ## Decision gates

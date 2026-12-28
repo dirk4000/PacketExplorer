@@ -1,0 +1,53 @@
+name: Build and publish PacketExplorer v0.13.1
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run full Chromium coverage suite
+        run: python tools/chromium_test_runner.py --full --coverage --install --reports-dir reports/release-v0.13.1 --timeout 900 --soak-seconds 45
+      - name: Build and verify source package
+        run: |
+          python tools/package_release.py --out PacketExplorer-v0.13.1-source.zip
+          python tools/package_release.py --verify PacketExplorer-v0.13.1-source.zip
+          python -c "from pathlib import Path; assert Path('index.html').read_bytes() == Path('dist/PacketExplorer-v0.13.1.html').read_bytes()"
+          sha256sum PacketExplorer-v0.13.1-source.zip dist/PacketExplorer-v0.13.1.html > PacketExplorer-v0.13.1-SHA256SUMS.txt
+          sha256sum --check PacketExplorer-v0.13.1-SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PacketExplorer-v0.13.1-GitHub-build
+          path: |
+            PacketExplorer-v0.13.1-source.zip
+            dist/PacketExplorer-v0.13.1.html
+            PacketExplorer-v0.13.1-SHA256SUMS.txt
+            reports/release-v0.13.1/PacketExplorer-Chromium-Report-*.zip
+          if-no-files-found: error
+      - name: Publish authorized development preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git ls-remote --exit-code origin refs/tags/v0.13.1 >/dev/null 2>&1; then
+            echo 'Tag v0.13.1 already exists; refusing to move it.'
+            exit 1
+          fi
+          gh release create v0.13.1 \
+            PacketExplorer-v0.13.1-source.zip \
+            dist/PacketExplorer-v0.13.1.html \
+            PacketExplorer-v0.13.1-SHA256SUMS.txt \
+            --target "$GITHUB_SHA" \
+            --title 'PacketExplorer v0.13.1' \
+            --prerelease \
+            --notes-file RELEASE-NOTES.md
