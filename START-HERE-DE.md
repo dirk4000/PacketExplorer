@@ -8,4 +8,4 @@
 6. MIT-Lizenz und Drittanbieter-Nachweise sind dokumentiert. Vor Veroeffentlichung bleibt die RechteprÃ¼fung fÃ¼r gebÃ¼ndelte Fixtures und Protokoll-/Spezifikationsmaterial durch den Eigentuemer. Aktueller Stand im [Release-Checklist](RELEASE-CHECKLIST.md).
 7. Erst nach Freigabe den Tag `v0.13.0` erstellen; Release als Development Preview veröffentlichen. [Release Notes](RELEASE-NOTES.md), [Pages-Anleitung](docs/PUBLISHING.md).
 
-Das ZIP enthält keine privaten Roh-Testberichte. Keine öffentliche Veröffentlichung erfolgt.
+Das ZIP enthält keine privaten Roh-Testberichte.

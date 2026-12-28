@@ -1,6 +1,6 @@
-# v0.13.0 – private release staging
+# v0.13.0 – development preview release
 
-This source tree is the exact v0.13.0 private development-preview candidate. The exact v0.13.0 local and external automated qualification passed. The owner accepts the completed Debian 13 WSL2 live loopback/WSS capture as sufficient; a physical or industrial adapter test is not a publication gate. The owner confirms the application and bundled synthetic example/test data were generated for this project with GPT 6.2 SOL; dependency notices are documented and no unresolved distribution-rights item is identified. No release, tag, or Pages deployment has been created. Use `RELEASE-NOTES.md` as the GitHub release-description draft and `START-HERE-DE.md` as the handoff checklist. The standard HTML remains network-dependent for W2UI.
+This source tree is the exact v0.13.0 development-preview candidate. The exact v0.13.0 local and external automated qualification passed. The owner accepts the completed Debian 13 WSL2 live loopback/WSS capture as sufficient; a physical or industrial adapter test is not a publication gate. The owner confirms the application and bundled synthetic example/test data were generated for this project with GPT 6.2 SOL; dependency notices are documented and no unresolved distribution-rights item is identified. Use `RELEASE-NOTES.md` as the GitHub release description and `START-HERE-DE.md` as the handoff checklist. The standard HTML remains network-dependent for W2UI.
 
 ## Exact-build qualification and integrity
 
