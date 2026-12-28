@@ -1,6 +1,6 @@
 # v0.13.0 – private release staging
 
-This source tree is the exact v0.13.0 private development-preview candidate. The exact v0.13.0 local and external automated qualification passed. Remaining manual publication gates are not authorized. No release, tag, repository or Pages deployment has been created. Use the root-level `RELEASE-NOTES.md` as the GitHub release-description draft and `START-HERE-DE.md` as the handoff checklist. The standard HTML remains network-dependent for W2UI.
+This source tree is the exact v0.13.0 private development-preview candidate. The exact v0.13.0 local and external automated qualification passed. The owner accepts the completed Debian 13 WSL2 live loopback/WSS capture as sufficient; a physical or industrial adapter test is not a publication gate. The remaining gates are the owner's distribution-rights review for bundled fixtures and protocol/specification material, followed by explicit approval to publish. No release, tag, or Pages deployment has been created. Use `RELEASE-NOTES.md` as the GitHub release-description draft and `START-HERE-DE.md` as the handoff checklist. The standard HTML remains network-dependent for W2UI.
 
 ## Exact-build qualification and integrity
 
@@ -14,7 +14,7 @@ This source tree is the exact v0.13.0 private development-preview candidate. The
 
 The project name is PacketExplorer. Retain the original serialized identifiers and browser storage keys for compatibility. Name availability and trademark clearance remain separate release checks.
 
-The owner selected MIT and confirmed Dirk Heinrich as copyright holder. LICENSE.txt contains the completed notice. Check distribution rights, any employer obligations, demo data and upstream component notices separately.
+The owner selected MIT and confirmed Dirk Heinrich as copyright holder. LICENSE.txt contains the completed notice. Third-party dependency provenance and notices have been reviewed. The remaining rights review covers bundled fixtures and protocol/specification material; the owner should also account for any applicable employer obligations.
 
 ## GitHub Pages review artifact
 
@@ -24,8 +24,8 @@ Build with `python tools/build_github_pages.py --out site` and validate with `py
 
 1. Create a private staging repository (owner action). Extract this kit, commit, and push.
 2. Run the normal smoke workflow. Inspect every result.
-3. Run **Real dependency release gates (manual)**. Review all browser/origin combinations, offline provenance, actual screenshots and Wasmoon tests. Fix failures before tagging.
-4. Test real industrial captures, WSS, Windows and representative large captures. Do not publish private capture contents. See RELEASE-CHECKLIST.md and SECURITY.md.
+3. Run **Real dependency release gates (manual)**. Review all browser/origin combinations, offline provenance, actual screenshots and Wasmoon tests. This review passed; see the current checklist for evidence.
+4. The owner accepted Debian 13 WSL2 live loopback capture over WSS on the target Windows 10 laptop. No physical NIC or industrial device test is required for this preview. Do not publish private capture contents. See RELEASE-CHECKLIST.md and SECURITY.md.
 5. Set the approved display brand, update docs, and preserve old serialized format identifiers. Review final dependency notices. Enable GitHub Pages from the approved branch and verify the actual HTTPS site. A remote live source needs WSS where required by browser policies.
 6. Tag `v0.13.0` only after review. Publish as a development preview, with online HTML, verified offline HTML if available, example bundle, release notes and SHA-256 sums. Do not advertise Wireshark parity or unmeasured performance.
 
