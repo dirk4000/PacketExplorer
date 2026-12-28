@@ -23,6 +23,8 @@ jobs:
         with:
           node-version: '22'
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - run: sudo apt-get update && sudo apt-get install -y pandoc
       - run: python tests/generate_topology_demo.py
       - run: node tools/render-doc-figures.mjs --check
