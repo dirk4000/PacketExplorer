@@ -15,7 +15,7 @@
 - [x] Exact-build qualification after the Lua notice update in `1e4389b`: 165 local checks, 100 normal and 100 instrumented Chromium checks, and six tshark 4.6.4 reference captures (1,210 matches, 71 wire-verified adjudications). Local review evidence: `reports/PacketExplorer-Release-Review-20261228-143924-003611.zip`.
 - [x] Reproduced the recorded Wasmoon `glue.wasm` byte for byte with Emscripten 3.1.50; identified linked Emscripten, musl and LLVM compiler-rt components and included their complete notices in HTML and `WASMOON-NOTICES.txt`.
 - [x] Exact-build qualification after adding the linked runtime notices: 165 local checks, 100 normal and 100 instrumented Chromium checks, and six tshark 4.6.4 reference captures (1,210 matches, 71 wire-verified adjudications). Local review evidence: `reports/PacketExplorer-Release-Review-20261228-154956-304103.zip`.
-- [ ] Owner completes distribution-rights review for the remaining bundled fixtures and protocol/specification material. Dependency license/provenance checks are complete; this separate review is still open.
+- [x] Owner confirms PacketExplorer and its bundled example/test content, including synthetic capture data, were generated for this project with GPT 6.2 SOL. Protocol specifications are linked as references rather than bundled; no unresolved third-party distribution-rights item is identified. Dependency licenses and notices are documented in [THIRD-PARTY.md](THIRD-PARTY.md).
 - [ ] Explicit owner publication approval; create tag v0.13.0 and publish only afterward.
 
 # RC153 – current publication gates
