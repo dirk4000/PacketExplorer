@@ -10,7 +10,8 @@
 - [x] Private staging CI and genuine browser screenshots. Smoke and real dependency jobs passed for `fd7dfec`. Documentation and reference CI passed for the same application at `665d77c`.
 - [x] Exact-build automated requalification of `fd7dfec`: 165 local checks, 100 normal and 100 instrumented Chromium checks, and six tshark 4.6.4 captures with 1,210 matches and 71 wire-verified adjudications. The qualification applies to the recorded application and test-suite hashes.
 - [x] Align the Lua attribution with the source recorded for the published Wasmoon package. See [dependency review](THIRD-PARTY.md).
-- [ ] Qualify the exact application bytes after the notice update and verify linked Emscripten runtime notices and distribution rights.
+- [x] Exact-build qualification after the Lua notice update in `1e4389b`: 165 local checks, 100 normal and 100 instrumented Chromium checks, and six tshark 4.6.4 reference captures (1,210 matches, 71 wire-verified adjudications). Local review evidence: `reports/PacketExplorer-Release-Review-20261228-143924-003611.zip`.
+- [ ] Verify linked Emscripten runtime notices and distribution rights.
 - [ ] Explicit owner publication approval; create tag v0.13.0 and publish only afterward.
 
 # RC153 – current publication gates
