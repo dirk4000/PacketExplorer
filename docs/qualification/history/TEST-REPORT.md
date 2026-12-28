@@ -185,7 +185,7 @@ Local: 124/124 Node workflow commands passed; expanded actual PCAP and legacy re
 - All 116 Node workflow commands passed, including the disclosure mousedown guard. Module and Python test syntax verified.
 - RC109 external reports on exact same HTML: 22/23 standard suite, 2/2 focused SDU cases, and 100k/300k real W2UI SDU performance PASS. The single standard failure was scrollTop > 1000 after expanding a tree. Actual scroll/focus values unavailable in the failure report; proposed cause remains unconfirmed.
 - RC110 prevents W2UI mousedown handling on disclosure controls, disables browser scroll anchoring in the detail grid, and synchronizes scroll restoration. The actual Chromium rerun is still needed; use tests/Run-Chromium-Tests.cmd --test detail-ui. No change to SDU filtering or reassembly.
-- See PERFORMANCE.md for external benchmark results and ../../tests/results/rc109-external-summary.txt for report summary.
+- See PERFORMANCE.md for external benchmark results and ../../../tests/results/rc109-external-summary.txt for report summary.
 
 # RC109 validation
 
@@ -217,13 +217,13 @@ Local: 124/124 Node workflow commands passed; expanded actual PCAP and legacy re
 - All 110 Node workflow invocations passed, including the new copy-shortcut ownership test.
 - JavaScript module syntax and changed Python test syntax verified.
 - RC105 external report is verified against the RC105 index SHA-256; 21/22 browser tests passed. The sole failure was a wait for actual Ctrl+C data. The report lacks actual clipboard text and focus target, so the delayed-focus diagnosis is a plausible cause, not confirmed.
-- RC106 local browser execution unavailable (Chromium executable absent); run the focused external test and return report. See ../../tests/results/rc105-external-summary.txt.
+- RC106 local browser execution unavailable (Chromium executable absent); run the focused external test and return report. See ../../../tests/results/rc105-external-summary.txt.
 
 # RC105 validation
 
 - All 109 Node workflow commands passed (including new SDU fixture, old Lua/JS, reassembly and copy model tests).
 - Syntax validation: module JS and modified Python tools/tests.
-- External RC104 results: 19/21 passed, two failed: see ../../tests/results/rc104-external-summary.txt.
+- External RC104 results: 19/21 passed, two failed: see ../../../tests/results/rc104-external-summary.txt.
 - Focused Chromium/W2UI tests were prepared, but not executed successfully in this environment: Chromium executable missing; Playwright browser download blocked. External acceptance pending. Do not treat Node tests as actual Chromium UI acceptance.
 - Run tests/Run-Chromium-Tests.cmd --test w2ui-real --test detail-ui --test opcua-sdu or the full standard suite (22 test commands).
 
@@ -237,28 +237,28 @@ Local: 124/124 Node workflow commands passed; expanded actual PCAP and legacy re
 # RC103 validation
 
 - All 107 Node workflow commands passed, including exact grid-record identity / renderer separation, complete native onCopy serialization for arrays, typed binary and multi-selection, stale Settings close event, real UA value and byte highlights.
-- RC102 external report: 17/21 Chromium commands passed, four failed. See `../../tests/results/rc102-external-summary.txt`.
+- RC102 external report: 17/21 Chromium commands passed, four failed. See `../../../tests/results/rc102-external-summary.txt`.
 - Lua Watch selector and detail scroll test updated; Settings late-close race corrected. New real W2UI assertions cover full raw record, native grid copy and Ctrl+C. Chromium is not executable in this local environment; RC103 real browser verification remains pending.
 - Focused retest: `tests/Run-Chromium-Tests.cmd --test lua-watch --test opcua-password --test detail-ui --test plugin-editor`.
 - Decoder completeness remains subject to capture bounds, encryption and supported protocols; no fabricated data.
 
 # RC102 validation
 
-- All 106 Node regression commands passed, including two updated older test adapters on retest (dialog count and local trust state). Initial and retest output is retained in `../../tests/results/rc102-regression.txt`.
+- All 106 Node regression commands passed, including two updated older test adapters on retest (dialog count and local trust state). Initial and retest output is retained in `../../../tests/results/rc102-regression.txt`.
 - Real bundled Wasmoon/Lua 5.4 WASM probe, native TCP, worker adapter/debug tests passed as part of the Node suite. Module syntax and Python compilation checked.
 - New real Chromium/W2UI scenario: plugin Source, Lua error line jump, rejected invalid Apply, same plugin ID on valid Apply, JS syntax without execution, persistence/independence and revocation of trust. Actual browser execution is pending: the local Chromium launcher lacks its executable.
 - New focused test: `tests/Run-Chromium-Tests.cmd --test plugin-editor --test mobile-dialogs`. Full quick suite now has 21 commands.
 
 # RC101 validation
 
-- All 105 Node workflow invocations passed; [regression report](../../tests/results/rc101-regression.txt). New synthetic OPC UA fixture: 1000-byte ByteString distributed over three physical TCP frames and two UA chunks, a fourth frame with a header-only false positive. Actual controller verifies exact physical intersections totaling 1000 bytes, full reconstructed range, complete clipboard, bounded preview, scoped byte searches and scroll-position preservation.
+- All 105 Node workflow invocations passed; [regression report](../../../tests/results/rc101-regression.txt). New synthetic OPC UA fixture: 1000-byte ByteString distributed over three physical TCP frames and two UA chunks, a fourth frame with a header-only false positive. Actual controller verifies exact physical intersections totaling 1000 bytes, full reconstructed range, complete clipboard, bounded preview, scoped byte searches and scroll-position preservation.
 - Tests use deterministic PCAP and production functions; no user capture has been received in this turn. Real W2UI detail browser test extended for scroll anchor with and without regex, and actual fragmented-across-TCP/chunk ByteString selection/copy. Raw-filter browser fixture checks the false positive exclusion. Python syntax checked.
 - Local Chromium executable not available (launcher fails with /usr/lib/chromium/chromium not found). Actual new browser tests remain pending. User reports RC100 mobile retest passed; this alone does not validate new RC101 code.
 - Physical IP-fragment byte mapping remains unsupported here; application message highlighting remains available. No invented offset for non-captured/implicit bytes.
 
 # RC100 external Chromium retest (20 December 2026)
 
-- 19/20 standard browser tests passed, 4/4 setup steps, zero timeouts and no skipped tests. The external report application SHA-256 matches the unchanged RC100 index.html byte for byte. [Sanitized report summary](../../tests/results/rc100-external-summary.txt).
+- 19/20 standard browser tests passed, 4/4 setup steps, zero timeouts and no skipped tests. The external report application SHA-256 matches the unchanged RC100 index.html byte for byte. [Sanitized report summary](../../../tests/results/rc100-external-summary.txt).
 - All three mobile viewport layout checks (38 dialogs each), Settings and Help passed. The assertion at first byte selection failed before the resize sequence because the first visible non-layer row is a matching protocol parent. The correct parent span is 28–30; the leaf dbgproto.value span is 28–29.
 - Reproduced using the exact test capture, Lua plugin, and production detail selection and search helpers. Added `tests/mobile-detail-rc100.mjs`, which passes. Rewritten browser test explicitly selects the parent and leaf, verifies both ranges before and after each viewport transition, then continues the original debugger checks.
 - No production HTML change in the retest kit. The 19 browser passes remain applicable. The revised mobile run is still pending; remaining mobile debugger assertions were not reached in the external run.
@@ -266,15 +266,15 @@ Local: 124/124 Node workflow commands passed; expanded actual PCAP and legacy re
 
 # RC100 validation
 
-- 103/103 Node workflow invocations passed; [regression report](../../tests/results/rc100-regression.txt). Additional fixture has two complete WriteRequests in one physical frame, two distinct items per request, two separate primitive arrays in the first request. The actual app controller tests physical, message and single-chunk PDU trees, exact/disjoint parent and child byte offsets, recursive copy and filtering with manual collapse/reopen.
+- 103/103 Node workflow invocations passed; [regression report](../../../tests/results/rc100-regression.txt). Additional fixture has two complete WriteRequests in one physical frame, two distinct items per request, two separate primitive arrays in the first request. The actual app controller tests physical, message and single-chunk PDU trees, exact/disjoint parent and child byte offsets, recursive copy and filtering with manual collapse/reopen.
 - Full captured-frame filter tested with the file-backed bitmap evaluator, exact hex, shorthand hex, colon-hex regex, slice, UTF-8 and negative cases; existing payload text regex checked.
 - Independent wire test: 21 synthetic fixtures, 431 frames, 2,715 wire checks, 13,661 full/truncated decodes. Python scripts compile.
 - Actual Chromium/W2UI is not available in the local environment. Extended detail and raw-filter browser tests are part of the 20-test standard suite. RC99 mobile and RC100 browser results are pending; real-life capture and native reference validation remain open.
 
 # RC99 validation
-- External RC98 Windows Chromium retest: 8/9 passed, four setup steps passed, none skipped. [Sanitized report summary](../../tests/results/rc99-external-summary.txt).
+- External RC98 Windows Chromium retest: 8/9 passed, four setup steps passed, none skipped. [Sanitized report summary](../../../tests/results/rc99-external-summary.txt).
 - All seven other RC96 failures and the new detail UI test confirmed with actual Chromium/W2UI. Remaining failure: Settings → Plugins content horizontal overflow on the narrow viewport. RC99 bounds intrinsic widths; exact offending control was not identified by the original assertion.
-- 102/102 Node workflow invocations passed; [regression report](../../tests/results/rc99-regression.txt). Python tests compile, standard list has 19 tests. The enhanced mobile browser test checks all three plugin subtabs and advanced options; actual RC99 browser run not performed locally (Chromium executable unavailable).
+- 102/102 Node workflow invocations passed; [regression report](../../../tests/results/rc99-regression.txt). Python tests compile, standard list has 19 tests. The enhanced mobile browser test checks all three plugin subtabs and advanced options; actual RC99 browser run not performed locally (Chromium executable unavailable).
 - tests/Run-Chromium-Mobile.cmd starts the focused repeat; tests/Run-Chromium-Tests.cmd runs all 19 on RC99. Real handset and independent real capture validation remain open.
 
 # RC98 validation
@@ -282,28 +282,28 @@ Local: 124/124 Node workflow commands passed; expanded actual PCAP and legacy re
 - External RC96 Windows 11 / Python 3.13.5 / Playwright 1.57: 4/4 setup, 10/18 browser tests passed; eight failed.
 - Three W2UI checks hit frozen-table/spacer selectors rather than actual data cells. Mobile and Lua Watch failed on Windows cp1252 decoding; JS tree expected a legacy group name and old expand event.
 - Packed-metadata regression reproduces the RC97 failure (missing reconstructed expert metadata); the same real PCAP fixture passes under RC98 for IR, Wasmoon and JS. No real Chromium run is claimed for RC98.
-- All 102 Node workflow invocations passed; [regression report](../../tests/results/rc98-regression.txt). Python scripts compile, targeted list includes nine cases.
+- All 102 Node workflow invocations passed; [regression report](../../../tests/results/rc98-regression.txt). Python scripts compile, targeted list includes nine cases.
 - RC96 actual W2UI 100k-packet filter Apply-to-grid-return: 26.4–35.4 ms; next foreground frame opportunity: 31.3–41.4 ms (six samples, not physical display latency). Synthetic 100k import app total: 427 ms (separate performance test).
-- [Anonymized external report summary](../../tests/results/rc98-external-summary.txt). Original logs contain personal local paths and are not distributed.
+- [Anonymized external report summary](../../../tests/results/rc98-external-summary.txt). Original logs contain personal local paths and are not distributed.
 
 # RC97 validation
-- 102/102 Node workflow invocations passed; [regression report](../../tests/results/rc97-regression.txt).
+- 102/102 Node workflow invocations passed; [regression report](../../../tests/results/rc97-regression.txt).
 - New deterministic OPC UA 1000-byte WriteRequest test validates exact spans, array grouping, recursive copy and regex; TRDP grouping verified.
 - Actual W2UI/Chromium interaction test added to runner; not executed locally (Chromium unavailable). See CHROMIUM-TESTS-DE.md.
 - Hex view remains windowed to 16 KiB; the full selected range is retained.
 
 # RC96 validation
-- All 101 Node workflow invocations passed; [regression report](../../tests/results/rc96-regression.txt).
-- Both native Lua 5.4 Python scripts passed after correcting stale shim extraction and Address assertion; [native report](../../tests/results/rc96-native-lua.txt).
+- All 101 Node workflow invocations passed; [regression report](../../../tests/results/rc96-regression.txt).
+- Both native Lua 5.4 Python scripts passed after correcting stale shim extraction and Address assertion; [native report](../../../tests/results/rc96-native-lua.txt).
 - Wasmoon activation gate fixed, real embedded runtime tested with browser-shaped Node adapter; plugin trust, live mutation and limits regression.
-- Chromium startup failed locally; [browser launch log](../../tests/results/rc96-browser.txt). Windows test runner and actual W2UI 100k-packet filter-interaction test included; actual browser/Windows execution remains pending.
+- Chromium startup failed locally; [browser launch log](../../../tests/results/rc96-browser.txt). Windows test runner and actual W2UI 100k-packet filter-interaction test included; actual browser/Windows execution remains pending.
 - Runner checked for status, timeout and reports even if Chromium cannot start. See CHROMIUM-TESTS-DE.md for external acceptance instructions.
 
 # RC95 validation
-- All 100 Node workflow invocations passed on the final source; [regression log](../../tests/results/rc95-regression.txt).
+- All 100 Node workflow invocations passed on the final source; [regression log](../../../tests/results/rc95-regression.txt).
 - Production numeric leaf path: exact bitmap and ordinary predicate equivalence, missing/null/NaN values, tail/chunk boundaries, canonical aliases, sparse exceptions, pair/transformed operands, plain-adapter fallback, warm cache and generation cancellation.
 - Production interaction timing deterministic clock and callback tests: queue and grid return, double-frame opportunity, superseded and hidden samples.
-- Seven alternating cold pairs per size (100k, 380k, 1M synthetic typed columns). Exact mask verified every run. See [raw benchmark log](../../tests/results/rc95-filter-benchmark.txt) and PERFORMANCE.md. Not a real W2UI or capture-throughput benchmark.
+- Seven alternating cold pairs per size (100k, 380k, 1M synthetic typed columns). Exact mask verified every run. See [raw benchmark log](../../../tests/results/rc95-filter-benchmark.txt) and PERFORMANCE.md. Not a real W2UI or capture-throughput benchmark.
 - Static Pages review: 32 documentation pages, 912 local links, exact app/demo bytes and two graph exports validated; no deployment.
 - Real browser unavailable locally; foreground paint, remote WS/WSS, sustained live CPU/heap/RSS and real-reference capture tests remain outstanding.
 
@@ -312,276 +312,276 @@ Local: 124/124 Node workflow commands passed; expanded actual PCAP and legacy re
 - Independent wire oracle: 20 bundled synthetic PCAP/PCAPNGs, 430 frames, 2,704 independent physical values plus exact byte spans (zero issues). Ten selected captures/185 frames produced 13,661 full and truncated packet decodes with no exceptions/out-of-frame detail spans. 92 impossible OPC UA header size cases rejected by both paths, seven minimum-size candidate types and incomplete/invalid flags tested.
 - Comparison adapter validated separately using synthetic reference rows (decimal/hex normalization, field presence, duplicates, frame mismatch and repeated fields); these are NOT external tshark results.
 - Real tshark absent locally; strict reference invocation returned exit 2 with unavailable status. Actual comparison and real browser acceptance remain open. No user/production capture was supplied.
-- See REFERENCE-VALIDATION.md for supported scope, commands and field mapping. Existing regression results: ../../tests/results/rc94-regression.txt.
+- See REFERENCE-VALIDATION.md for supported scope, commands and field mapping. Existing regression results: ../../../tests/results/rc94-regression.txt.
 
 # RC93 validation
-- All 98 Node workflow invocations passed (../../tests/results/rc93-regression.txt); includes previous UI test and new RC93 dialog/copy contract test. Final targeted checks after the narrow-window layout extension passed.
+- All 98 Node workflow invocations passed (../../../tests/results/rc93-regression.txt); includes previous UI test and new RC93 dialog/copy contract test. Final targeted checks after the narrow-window layout extension passed.
 - Compared parsed HTML of six redesigned dialogs to RC92: all 124 existing ID/tag contracts preserved. New copy test proves the four bindings, selection-dependent guard and exact selected text, including stale/hidden and empty cases, through an adapter.
-- Real W2UI test and screenshot candidates added for desktop/mobile analysis dialogs using synthetic S7 and industrial timing PCAPs; the script compiles but cannot run locally because Chromium has no executable (../../tests/results/rc93-browser.txt).
+- Real W2UI test and screenshot candidates added for desktop/mobile analysis dialogs using synthetic S7 and industrial timing PCAPs; the script compiles but cannot run locally because Chromium has no executable (../../../tests/results/rc93-browser.txt).
 - Decoder/filter/live paths remain unchanged. No external reference-PCAP/tshark comparison, real-browser layout or end-to-end performance claim.
 
 # RC92 validation
-- All 96 existing Node workflow invocations passed (../../tests/results/rc92-regression.txt). New UI contract test passed (../../tests/results/rc92-ui.txt), covering all 18 existing Analyze actions, four menu groups, semantic filter and separator controls, keyboard resizing/clamping and both W2UI resize calls through a small adapter.
-- Extended real dependency mobile/desktop test includes Analyze group and menu placement, actual TCP Performance dialog activation and keyboard splitter behavior. Python compiles; not executed locally because Chromium binary is missing (../../tests/results/rc92-browser.txt).
+- All 96 existing Node workflow invocations passed (../../../tests/results/rc92-regression.txt). New UI contract test passed (../../../tests/results/rc92-ui.txt), covering all 18 existing Analyze actions, four menu groups, semantic filter and separator controls, keyboard resizing/clamping and both W2UI resize calls through a small adapter.
+- Extended real dependency mobile/desktop test includes Analyze group and menu placement, actual TCP Performance dialog activation and keyboard splitter behavior. Python compiles; not executed locally because Chromium binary is missing (../../../tests/results/rc92-browser.txt).
 - No real browser layout, screenshot or accessibility conformance claim; actual W2UI visual acceptance remains the RC92 gate. No new measured performance claims.
 
 # RC91 validation
-- All 96 Node workflow invocations passed (../../tests/results/rc91-regression.txt). No core behavior changes.
+- All 96 Node workflow invocations passed (../../../tests/results/rc91-regression.txt). No core behavior changes.
 - Deterministic demo generation and both SVG exports plus metadata reproduced byte-identically; 440 packets / 9 endpoints / 11 directed links, 416 TRDP packets / 7 endpoints / 7 directed links.
 - Python screenshot runner and documentation tools compile; static Pages build and local links, app/fixture bytes, graph image dimensions and metadata checked using tests/docs-rc91.py.
 - Native topology exports are not full UI screenshots. Real Chromium and authentic W2UI screenshot generation and interaction checks remain pending; Chromium executable missing locally. Windows 7 compatibility, release license and real-grid performance gates remain open.
 
 # RC90 validation
-- All 96 Node workflow invocations passed (`../../tests/results/rc90-regression.txt`). New `live-latency-rc90.mjs`: bounded receipt groups and 256-sample statistics; deterministic 100-ms timer plus simulated 8-ms physical processing, separate simulated 420-ms analysis, no timer starvation and final catch-up; exact matches/deltas for 50 candidates out of 9,050, grid row object reuse, sorting, full-analysis and unsupported-filter fallback, preserved edit draft.
-- Final 500k raw transport/metadata stress passed: 49,352,930 source bytes; 62 bounded batches; exact SHA-256; not a decode/UI latency benchmark. The new browser smoke uses a real loopback WebSocket and W2UI test double; executable missing locally (`../../tests/results/rc90-browser.txt`). Real W2UI paint, remote capture latency, live reference-hardware performance, and previous release gates remain open.
+- All 96 Node workflow invocations passed (`../../../tests/results/rc90-regression.txt`). New `live-latency-rc90.mjs`: bounded receipt groups and 256-sample statistics; deterministic 100-ms timer plus simulated 8-ms physical processing, separate simulated 420-ms analysis, no timer starvation and final catch-up; exact matches/deltas for 50 candidates out of 9,050, grid row object reuse, sorting, full-analysis and unsupported-filter fallback, preserved edit draft.
+- Final 500k raw transport/metadata stress passed: 49,352,930 source bytes; 62 bounded batches; exact SHA-256; not a decode/UI latency benchmark. The new browser smoke uses a real loopback WebSocket and W2UI test double; executable missing locally (`../../../tests/results/rc90-browser.txt`). Real W2UI paint, remote capture latency, live reference-hardware performance, and previous release gates remain open.
 
 # RC89 validation
-- All 95 Node workflow invocations passed (../../tests/results/rc89-regression.txt); final stress test with 500,000 records passed (../../tests/results/rc89-final-targeted.txt).
+- All 95 Node workflow invocations passed (../../../tests/results/rc89-regression.txt); final stress test with 500,000 records passed (../../../tests/results/rc89-final-targeted.txt).
 - Production raw receive buffer and File/Blob continuation: 49,352,930 bytes, 62 bounded append batches, maximum 8,192 records, unchanged SHA-256 across original and exported bytes; final duplicate receive arrays 524,288 bytes with 256 KiB test block configuration (not overall RAM). Multi-section mixed-endian PCAPNG, metadata suffix, stream message splitting, incomplete suffix and packet/byte limits. Additional malformed PCAPNG interface and cap-length validation, valid prefix retained.
 - Real file reader stale-tail append race; production live scheduler adapter with simulated full-analysis cost, adaptive cooldown and final analysis-only pass, bounded drain, correct counts, no duplicate imports. Production addCaptures and actual fragmented IPv4 PCAP prove deferred fragment completion across appends.
-- Browser smoke added to CI using real WebSocket, staged fragmented UDP and high-rate backlog; local Chromium cannot launch (exit 127; executable missing, ../../tests/results/rc89-browser.txt). Real browser performance, memory RSS, full decoding throughput, multi-hour and TLS WebSocket tests remain open. No rolling eviction or truly incremental unified analysis.
+- Browser smoke added to CI using real WebSocket, staged fragmented UDP and high-rate backlog; local Chromium cannot launch (exit 127; executable missing, ../../../tests/results/rc89-browser.txt). Real browser performance, memory RSS, full decoding throughput, multi-hour and TLS WebSocket tests remain open. No rolling eviction or truly incremental unified analysis.
 
 # RC88 validation
-- All 94 Node workflow invocations passed (../../tests/results/rc88-regression.txt); final targeted test includes additional production Expert table-controller checks (../../tests/results/rc88-final-targeted.txt).
+- All 94 Node workflow invocations passed (../../../tests/results/rc88-regression.txt); final targeted test includes additional production Expert table-controller checks (../../../tests/results/rc88-final-targeted.txt).
 - Actual media TCP and UDP and IPv4 fragment PCAP fixtures through the production indexUnified/extraDissection/controller; Compiled IR and JS for TCP/UDP/IP, embedded Wasmoon 1.16.0 Lua 5.4 actual WASM for TCP/IP. Two messages completing in one frame count separately; source frame IDs, exact selected tree, sibling-specific filter, completion frame projection, CSV, actual PCAPNG comment export, repeated index and disabled analysis clean-up tested.
 - Event projection cap, retained per-message data, physical/manual annotation preservation, no probe publication, incomplete TCP requests, stale message selection protection, filter-preserving frame navigation through DOM adapter.
-- Full browser CI smoke included. Local Chromium failed to start (exit 127; executable missing, ../../tests/results/rc88-browser.txt). Real browser interaction and live capture performance remain unverified. Wasmoon custom UDP application fragmentation remains unsupported; no automatic comment API Lua-to-JS migration.
+- Full browser CI smoke included. Local Chromium failed to start (exit 127; executable missing, ../../../tests/results/rc88-browser.txt). Real browser interaction and live capture performance remain unverified. Wasmoon custom UDP application fragmentation remains unsupported; no automatic comment API Lua-to-JS migration.
 
 # RC87 validation
-- All 93 Node workflow invocations passed (../../tests/results/rc87-regression.txt). Final targeted test after adding actual media TCP PCAP reconstruction passed (../../tests/results/rc87-final-targeted.txt).
+- All 93 Node workflow invocations passed (../../../tests/results/rc87-regression.txt). Final targeted test after adding actual media TCP PCAP reconstruction passed (../../../tests/results/rc87-final-targeted.txt).
 - Actual Wasmoon 1.16.0 Lua 5.4 embedded WebAssembly, production async RPC route, IR differential prefixes, positive byte requests, one-more-segment, canonical dissect_tcp_pdus, repeated fields and exact spans, complete PDU boundaries/provenance, physical fragments suppressed and TCP gap behavior. Actual media-tcp.pcap passes through production native decoder, stream reconstruction and the async Wasmoon route; both byte-exact PDUs and frame IDs match golden fixture.
-- Real W2UI browser smoke added to CI; local Chromium executable missing (exit 127, ../../tests/results/rc87-browser.txt). Browser interaction and live capture performance remain unverified.
+- Real W2UI browser smoke added to CI; local Chromium executable missing (exit 127, ../../../tests/results/rc87-browser.txt). Browser interaction and live capture performance remain unverified.
 - Explicit limits: replayable dissectors only; no rollback of arbitrary Lua state, no FIN completion, no custom Wasmoon UDP fragmentation or complete Wireshark emulation.
 
 # RC86 validation
-- All 93 Node workflow invocations passed (../../tests/results/rc86-regression.txt); final focused tests in ../../tests/results/rc86-final-targeted.txt.
+- All 93 Node workflow invocations passed (../../../tests/results/rc86-regression.txt); final focused tests in ../../../tests/results/rc86-final-targeted.txt.
 - Real Wasmoon 1.16.0 Lua 5.4 WASM, generic/optimized/native IR, real four-frame PCAP, exact byte ranges, typed ByteArray returns, endian prefix, stringz next offsets, parent TVB bounds, malformed and truncated OIDs, invalid hex, zero-length and large exact arcs, debugger and JS migration regression.
-- Browser smoke added to CI; local Chromium process failed before launch with exit 127 (../../tests/results/rc86-browser.txt). Full UI check remains open.
+- Browser smoke added to CI; local Chromium process failed before launch with exit 127 (../../../tests/results/rc86-browser.txt). Full UI check remains open.
 - OID MIB names, arbitrary precision arcs, range-less fields, further field kinds and full string/time encodings are unsupported. New APIs aren't automatically ported to JavaScript.
 
 # RC85 validation
-- All 92 Node workflow invocations passed; ../../tests/results/rc85-regression.txt. Final focused results: ../../tests/results/rc85-final-targeted.txt.
+- All 92 Node workflow invocations passed; ../../../tests/results/rc85-regression.txt. Final focused results: ../../../tests/results/rc85-final-targeted.txt.
 - Generic/optimized/native fixed layout Lua differential checks, actual Wasmoon/Lua 5.4 worker expert metadata, JS worker and direct callback, actual 10-frame PCAP through production Lua indexing, exact finding filters, CSV formula mitigation, stage/rejection/error guards and generated data removal.
-- Browser smoke added to CI; local Chromium boot failed before application start (exit 127), ../../tests/results/rc85-browser.txt. UI interaction not validated locally.
+- Browser smoke added to CI; local Chromium boot failed before application start (exit 127), ../../../tests/results/rc85-browser.txt. UI interaction not validated locally.
 - Limit: only physical frames; JS opt-in, bounded generated events, built-in severity remains rule-specific.
 
 # RC84 validation
-- All 91 Node workflow invocations passed; ../../tests/results/rc84-regression.txt. Final focused tests: ../../tests/results/rc84-final-targeted.txt.
+- All 91 Node workflow invocations passed; ../../../tests/results/rc84-regression.txt. Final focused tests: ../../../tests/results/rc84-final-targeted.txt.
 - Compiled IR, real Wasmoon/Lua 5.4 and JS callback tests: accepted and rejected packets, generated comments, expert warning, stage guard, independent manual annotation editing and removal. JS worker/ColumnStore and PCAPNG binary comment option tested.
-- Browser UI remains unverified: Chromium executable absent; ../../tests/results/rc84-browser.txt. Global Expert aggregation and reconstructed-message comments are not included.
+- Browser UI remains unverified: Chromium executable absent; ../../../tests/results/rc84-browser.txt. Global Expert aggregation and reconstructed-message comments are not included.
 
 # RC83 validation
-- All 90 Node workflow invocations passed (../../tests/results/rc83-regression.txt). Final focused tests include real two-frame PCAP, exact quoted filters and byte ranges, signed and unsigned wrapping, masks, powers, shifts/rotations, binary round-trips and Watch.
+- All 90 Node workflow invocations passed (../../../tests/results/rc83-regression.txt). Final focused tests include real two-frame PCAP, exact quoted filters and byte ranges, signed and unsigned wrapping, masks, powers, shifts/rotations, binary round-trips and Watch.
 - Compiled IR and actual Wasmoon 1.16.0 WebAssembly/Lua 5.4 worker adapter each passed 290 deterministic arithmetic vectors covering signed/unsigned division, remainder and product, including min/max, division-by-zero and random values. Actual Wasmoon debug watch verified.
-- Real W2UI browser smoke attempted but Chromium binary missing (exit 127 before application launch); ../../tests/results/rc83-browser.txt. Browser smoke added to CI.
+- Real W2UI browser smoke attempted but Chromium binary missing (exit 127 before application launch); ../../../tests/results/rc83-browser.txt. Browser smoke added to CI.
 - Limits: typed wide fields serialized as decimal strings, no full typed numeric ranges or large enum mappings, no class-based JS migration; see LUA-API.md. Browser verification still pending.
 
 # RC82 validation
-- All 89 Node workflow invocations passed (../../tests/results/rc82-regression.txt). Targeted Address tests run in optimized, generic and native-enabled IR, and real Wasmoon/Lua 5.4 WebAssembly in a Node worker adapter. Matching values, comparator/normalization, malformed literal and missing metadata handling, selected FieldInfo and pinfo address context, Watch and byte ranges verified. Final targeted results: ../../tests/results/rc82-final-targeted.txt.
+- All 89 Node workflow invocations passed (../../../tests/results/rc82-regression.txt). Targeted Address tests run in optimized, generic and native-enabled IR, and real Wasmoon/Lua 5.4 WebAssembly in a Node worker adapter. Matching values, comparator/normalization, malformed literal and missing metadata handling, selected FieldInfo and pinfo address context, Watch and byte ranges verified. Final targeted results: ../../../tests/results/rc82-final-targeted.txt.
 - Real two-frame PCAP fixture (valid and truncated) decoded through the native packet decoder and IR with native FieldInfo and Ethernet metadata. Filter tested. PacketExplorer-specific fragment callback string metadata regression checked.
-- Full W2UI Chromium test attempted; missing Chromium binary (exit 127 before application launch), ../../tests/results/rc82-browser.txt. Browser smoke added to CI.
+- Full W2UI Chromium test attempted; missing Chromium binary (exit 127 before application launch), ../../../tests/results/rc82-browser.txt. Browser smoke added to CI.
 - Limits: literal addresses only, no DNS/other families/actual Wireshark userdata, no Address class JS conversion; standard Lua address values now typed, use tostring for old string use. See LUA-API.md.
 
 # RC81 validation
-- All 88 Node workflow invocations passed (../../tests/results/rc81-regression.txt). Final targeted test includes the real PCAP fixture and exact quoted equality/inequality at one-nanosecond separation.
-- Actual Wasmoon 1.16.0 WebAssembly/Lua 5.4 in a Node worker adapter and Compiled IR produce matching epoch and negative 1ns delta, correct explicit and implicit endian byte ranges, generated item and invalid nanosecond rejection. Both debug Watches show the exact NSTime value. See ../../tests/results/rc81-final-targeted.txt.
-- Real W2UI browser smoke attempted but Chromium executable unavailable (exit 127 before launch); ../../tests/results/rc81-browser.txt. Browser smoke included in GitHub CI.
+- All 88 Node workflow invocations passed (../../../tests/results/rc81-regression.txt). Final targeted test includes the real PCAP fixture and exact quoted equality/inequality at one-nanosecond separation.
+- Actual Wasmoon 1.16.0 WebAssembly/Lua 5.4 in a Node worker adapter and Compiled IR produce matching epoch and negative 1ns delta, correct explicit and implicit endian byte ranges, generated item and invalid nanosecond rejection. Both debug Watches show the exact NSTime value. See ../../../tests/results/rc81-final-targeted.txt.
+- Real W2UI browser smoke attempted but Chromium executable unavailable (exit 127 before launch); ../../../tests/results/rc81-browser.txt. Browser smoke included in GitHub CI.
 - Limits: time values represented as decimal strings; dates, numeric/range filter semantics, other encodings, capture timestamp precision and Lua-to-JS migration not implemented. See LUA-API.md and RELEASE-AUDIT.md.
 
 # RC80 validation
-- All 87 Node workflow invocations passed; ../../tests/results/rc80-regression.txt. Final targeted tests repeated after final documentation and module-role check (../../tests/results/rc80-final-targeted.txt).
+- All 87 Node workflow invocations passed; ../../../tests/results/rc80-regression.txt. Final targeted tests repeated after final documentation and module-role check (../../../tests/results/rc80-final-targeted.txt).
 - Actual Wasmoon 1.16.0 WebAssembly/Lua 5.4 runtime in browser-shaped Node worker adapter decoded the same ten-frame telemetry PCAP via nested modules, including repeated require identity and unused module, nil/false export, missing, duplicate, reserved, cyclic and late-loading cases. Real debug hook reached nested imported filenames and caller stack. Compiled IR example, role detection and project manifest/diagnostics controller regressions passed.
-- Real W2UI browser test (tests/wasmoon-modules-rc80-browser.py) attempted; Chromium executable missing before app launch (exit 127), ../../tests/results/rc80-browser.txt. CI added for full browser test.
+- Real W2UI browser test (tests/wasmoon-modules-rc80-browser.py) attempted; Chromium executable missing before app launch (exit 127), ../../../tests/results/rc80-browser.txt. CI added for full browser test.
 - Remaining limitations: Wasmoon first-time module initialization limited to activation, aggregate packet/route counters, trusted-only runtime, no native TCP reassembly, previous protocol/browser/packaging/license gates in RELEASE-AUDIT.md.
 
 # RC79 — validation
-- All 86 Node workflow invocations passed (../../tests/results/rc79-regression.txt). Final targeted RC79 tests repeated after adding production indexer test and Help (../../tests/results/rc79-final-targeted.txt).
+- All 86 Node workflow invocations passed (../../../tests/results/rc79-regression.txt). Final targeted RC79 tests repeated after adding production indexer test and Help (../../../tests/results/rc79-final-targeted.txt).
 - Real embedded Wasmoon 1.16.0 Wasm ran native Field.new and FieldInfo, repeated/missing values, packet context isolation, IPv6/CHAR, GUID and framenum on Node browser-shaped worker adapter. Actual IR/compiler/migration/debugger and native decoded telemetry PCAP indexer also exercised.
-- New real W2UI browser smoke attempted; Chromium executable missing (exit 127 before application launch). Log ../../tests/results/rc79-browser.txt. No actual browser validation or exhaustive Wireshark conformance claimed.
+- New real W2UI browser smoke attempted; Chromium executable missing (exit 127 before application launch). Log ../../../tests/results/rc79-browser.txt. No actual browser validation or exhaustive Wireshark conformance claimed.
 - Scope and remaining limitations: LUA-API.md and RELEASE-AUDIT.md RC79 addendum.
 
 # RC78 — validation
-- 85 Node workflow commands passed, including actual Wasmoon runtime and RC78 folder/stream/reference controller regression. Log: ../../tests/results/rc78-regression.txt.
-- Real W2UI test extended for stream filter/export, reference draft and folder picker. Attempt blocked before page launch: /usr/lib/chromium/chromium is missing (exit 127). Log: ../../tests/results/rc78-browser.txt. No actual browser/UI success claimed.
+- 85 Node workflow commands passed, including actual Wasmoon runtime and RC78 folder/stream/reference controller regression. Log: ../../../tests/results/rc78-regression.txt.
+- Real W2UI test extended for stream filter/export, reference draft and folder picker. Attempt blocked before page launch: /usr/lib/chromium/chromium is missing (exit 127). Log: ../../../tests/results/rc78-browser.txt. No actual browser/UI success claimed.
 - Protocol and Lua parity findings are documented in RELEASE-AUDIT.md. They do not establish exhaustive conformance.
 
 ## RC77 — Live filter editing
-- Production filter controller regression tests repeated refreshes with valid/unapplied or invalid/incomplete draft, unchanged caret, committed view, queued Apply/Enter/Reset snapshot, invalid explicit submission and background fallback. Existing tests unchanged; all 84 configured Node commands passed (../../tests/results/rc77-regression.txt). Executable inline scripts parsed.
-- Actual staged WebSocket capture browser test with W2UI adapter configured in CI; local Chromium executable missing (../../tests/results/rc77-browser.txt). Real browser focus and remote SSH example were not exercised locally.
+- Production filter controller regression tests repeated refreshes with valid/unapplied or invalid/incomplete draft, unchanged caret, committed view, queued Apply/Enter/Reset snapshot, invalid explicit submission and background fallback. Existing tests unchanged; all 84 configured Node commands passed (../../../tests/results/rc77-regression.txt). Executable inline scripts parsed.
+- Actual staged WebSocket capture browser test with W2UI adapter configured in CI; local Chromium executable missing (../../../tests/results/rc77-browser.txt). Real browser focus and remote SSH example were not exercised locally.
 
 ## RC76 — OPC UA password visibility and detail layer settings
 - Production application pipeline with synthetic PCAP tests complete single-chunk and multi-chunk ActivateSessionRequest, encrypted-token labeling, default hidden/opt-in disclosure, no password in index/decoded metadata, exact byte range and original frame mapping, unknown-policy candidate, invalid UTF-8/all truncated prefixes.
-- Settings migration/defaults, validation, stable layer ordering and reference metadata hiding tested. All 83 configured Node regression commands passed (../../tests/results/rc76-regression.txt). All executable inline scripts parsed. Chromium UI interaction test configured in CI; local Chromium executable missing (../../tests/results/rc76-browser.txt). Real browser/W2UI and user capture not checked.
+- Settings migration/defaults, validation, stable layer ordering and reference metadata hiding tested. All 83 configured Node regression commands passed (../../../tests/results/rc76-regression.txt). All executable inline scripts parsed. Chromium UI interaction test configured in CI; local Chromium executable missing (../../../tests/results/rc76-browser.txt). Real browser/W2UI and user capture not checked.
 
 ## RC75 — Dialog usability and TCP Performance
 - 37 static dialogs inspected for headings and actions; shared control CSS and title naming, generic analysis grid host-resize lifecycle. The two dynamically created named dialogs use existing window controls; unnamed transient editors receive shared native dialog CSS.
 - TCP production controller test verifies search, scope, retransmission/window/partial-capture filters, selected stream and zoom preservation, no-results actions and directional statistics from synthetic measurements.
-- All 82 configured Node regression commands exited successfully (../../tests/results/rc75-regression.txt); executable inline scripts parsed. Browser fixture test configured in CI (desktop/mobile layout, TCP filtering, chart and frame navigation). Local Chromium binary missing: actual browser and W2UI visual check not performed (../../tests/results/rc75-browser.txt).
+- All 82 configured Node regression commands exited successfully (../../../tests/results/rc75-regression.txt); executable inline scripts parsed. Browser fixture test configured in CI (desktop/mobile layout, TCP filtering, chart and frame navigation). Local Chromium binary missing: actual browser and W2UI visual check not performed (../../../tests/results/rc75-browser.txt).
 - No real-life user capture benchmark; TCP sequence/ACK/window measurement algorithms unchanged.
 
 ## RC74 — Columns usability
 - Production column editor controller tested using minimal DOM/W2UI adapters: search, group selection, indexed/registered/saved fields, 200-result paging bound, no-result state, add/edit/title/width validation, exact preview value, drag/reorder/width and remove, final settings validation (tests/columns-rc74.mjs).
-- Browser click/save/cancel test configured (tests/columns-rc74-browser.py), but local Chromium executable missing before interaction (../../tests/results/rc74-browser.txt). Actual W2UI/browser layout remains unverified.
-- All 81 configured Node regression commands completed with exit status zero; all executable inline scripts parsed. See ../../tests/results/rc74-regression.txt.
+- Browser click/save/cancel test configured (tests/columns-rc74-browser.py), but local Chromium executable missing before interaction (../../../tests/results/rc74-browser.txt). Actual W2UI/browser layout remains unverified.
+- All 81 configured Node regression commands completed with exit status zero; all executable inline scripts parsed. See ../../../tests/results/rc74-regression.txt.
 
 ## RC73 — Protocol field byte ranges and legacy Lua bytes
-- All 80 configured Node regression commands completed with exit status zero (../../tests/results/rc73-regression.txt); final targeted and syntax checks.
+- All 80 configured Node regression commands completed with exit status zero (../../../tests/results/rc73-regression.txt); final targeted and syntax checks.
 - Exact UA service field spans across Read/Write, arrays, nested ExtensionObjects, explicit StatusCodes, truncation and unique whole-frame mapping. Actual app message controller checked with synthetic capture and grid/DOM adapters.
 - TRDP PD fixture verifies original dataset raw/scaled/array ranges and truncated dataset rejection; reconstructed detail controller on the same captured UDP bytes, MD header and Modbus PDU offsets.
-- Lua test plugin runs in IR and converted JavaScript, and real Wasmoon 1.16.0 worker adapter; exact lowercase hex and byte ranges (../../tests/results/rc73-wasmoon.txt).
-- Chromium click/highlight test configured, but local Chromium executable missing before interaction (../../tests/results/rc73-browser.txt). Real browser and user's capture/plugin remain untested.
+- Lua test plugin runs in IR and converted JavaScript, and real Wasmoon 1.16.0 worker adapter; exact lowercase hex and byte ranges (../../../tests/results/rc73-wasmoon.txt).
+- Chromium click/highlight test configured, but local Chromium executable missing before interaction (../../../tests/results/rc73-browser.txt). Real browser and user's capture/plugin remain untested.
 
 ## RC72 — Frame navigation and midstream OPC UA
-- All 78 configured Node regression commands completed with exit status zero; all executable inline scripts parsed. See ../../tests/results/rc72-regression.txt.
+- All 78 configured Node regression commands completed with exit status zero; all executable inline scripts parsed. See ../../../tests/results/rc72-regression.txt.
 - Production navigation/controller tests cover existing sorted/paged view, excluded target, return, no filter mutation and nanosecond reference precision.
 - Synthetic four-frame capture (no SYN/OPN, invalid prefix, split header, reverse response and 23-byte TCP gap) verifies three chunks and service rows, exact frame IDs and binary reread, service value 42.5 and no automatic transactions for unverified candidates.
 - Negative cases cover known secured policy, incomplete chunk, random bytes and trailing service bytes.
-- Chromium/W2UI-adapter test configured; local Chromium executable missing before any interaction (../../tests/results/rc72-browser.txt). No real user capture or real browser/W2UI validation claimed.
+- Chromium/W2UI-adapter test configured; local Chromium executable missing before any interaction (../../../tests/results/rc72-browser.txt). No real user capture or real browser/W2UI validation claimed.
 
 ## RC71 — Multi-engine debugger
-- All 75 configured Node regression commands completed with exit status zero (../../tests/results/rc71-regression.txt); final targeted tests and executable inline scripts checked.
-- Actual Wasmoon 1.16.0: source lines, native debug.sethook, locals/upvalues, call stack, capture-backed memory, exact decode result, bounded trace preserving result, and production isolated replay controller under browser-shaped worker adapter (../../tests/results/rc71-wasmoon-debug.txt).
-- JS logging threshold, search, guard, old psPrint, disabled worker eligibility retained; exact JS checkpoint line/variables, stack, payload memory, field parity and 1024 point bound (../../tests/results/rc71-js-debug.txt).
-- Existing IR debugger modal/watch/stack/breakpoint and memory tests passed; Chromium/W2UI integration script configured, local Chromium executable unavailable (../../tests/results/rc71-browser.txt).
+- All 75 configured Node regression commands completed with exit status zero (../../../tests/results/rc71-regression.txt); final targeted tests and executable inline scripts checked.
+- Actual Wasmoon 1.16.0: source lines, native debug.sethook, locals/upvalues, call stack, capture-backed memory, exact decode result, bounded trace preserving result, and production isolated replay controller under browser-shaped worker adapter (../../../tests/results/rc71-wasmoon-debug.txt).
+- JS logging threshold, search, guard, old psPrint, disabled worker eligibility retained; exact JS checkpoint line/variables, stack, payload memory, field parity and 1024 point bound (../../../tests/results/rc71-js-debug.txt).
+- Existing IR debugger modal/watch/stack/breakpoint and memory tests passed; Chromium/W2UI integration script configured, local Chromium executable unavailable (../../../tests/results/rc71-browser.txt).
 - No arbitrary JS auto-instrumentation/VM suspension or state-history replay claimed.
 
 ## RC70 — Real WebAssembly Lua
-- All 74 configured Node regression commands completed with exit status zero (../../tests/results/rc70-regression.txt); all executable inline scripts parse.
+- All 74 configured Node regression commands completed with exit status zero (../../../tests/results/rc70-regression.txt); all executable inline scripts parse.
 - Actual upstream Wasmoon JS/WASM (not a Lua mock) in a browser-shaped Node VM/worker adapter: exact asset SHA-256, native WASM validation, Lua 5.4 bit operation, UDP route/fields, byte ranges, unmatched port, JS-load failure, retry and cleanup. Real telemetry PCAP: 10 frames, sequences 100–106 and 108–109, value 10 and expected short-frame diagnostic.
-- Actual dropdown/reload controller with DOM adapter: no installed plugins, activation gating, failed runtime stops legacy runtime and displays diagnostic, explicit IR return; separate final test log (../../tests/results/rc70-wasmoon-real.txt).
-- Chromium UI integration test configured with W2UI adapter and external network blocked; local Chromium executable missing (../../tests/results/rc70-wasmoon-browser.txt). Installation attempt also blocked. Real browser and W2UI behavior not claimed.
+- Actual dropdown/reload controller with DOM adapter: no installed plugins, activation gating, failed runtime stops legacy runtime and displays diagnostic, explicit IR return; separate final test log (../../../tests/results/rc70-wasmoon-real.txt).
+- Chromium UI integration test configured with W2UI adapter and external network blocked; local Chromium executable missing (../../../tests/results/rc70-wasmoon-browser.txt). Installation attempt also blocked. Real browser and W2UI behavior not claimed.
 
 ## RC69 — Industrial timing
-- All 73 configured Node regression commands completed with exit status zero (../../tests/results/rc69-regression.txt). Inline scripts and module syntax checked.
+- All 73 configured Node regression commands completed with exit status zero (../../../tests/results/rc69-regression.txt). Inline scripts and module syntax checked.
 - Synthetic 24-frame nanosecond capture: TRDP modular wrap, sequence gap and late recovery, original timestamp regression, PROFINET modular tick wrap and distinct VLANs, distinct EtherCAT datagram patterns and different WKC values. Exact timestamp precision, XML/default/manual reference, statistics, histogram, indexed fields, caps and cancellation passed.
 - Actual Timing application controller with Node DOM and grid adapters: scan/commit, filters, stream/sample grids, histogram bin selection, packet navigation, CSV, capture reindex invalidation.
-- Isolated Node timing benchmark: 380,000 synthetic predecoded observations in one stream, 818.84 ms, heap delta 196.93 MiB before GC and 92.91 MiB after GC. Excludes real PCAP import, browser, grid and timing column commit (../../tests/results/rc69-timing-benchmark.json).
-- Browser test configured; local Chromium executable missing before any interaction (../../tests/results/rc69-browser.txt). Real browser/W2UI and industrial wire capture comparison remain open.
+- Isolated Node timing benchmark: 380,000 synthetic predecoded observations in one stream, 818.84 ms, heap delta 196.93 MiB before GC and 92.91 MiB after GC. Excludes real PCAP import, browser, grid and timing column commit (../../../tests/results/rc69-timing-benchmark.json).
+- Browser test configured; local Chromium executable missing before any interaction (../../../tests/results/rc69-browser.txt). Real browser/W2UI and industrial wire capture comparison remain open.
 
 ## RC68 — QUIC v1 and HTTP/3
-- All 71 configured Node regression commands completed with exit status zero (../../tests/results/rc68-regression.txt). All inline scripts and module pass syntax checks.
+- All 71 configured Node regression commands completed with exit status zero (../../../tests/results/rc68-regression.txt). All inline scripts and module pass syntax checks.
 - RFC 9001 Appendix A.1 initial key, IV and header protection vectors plus A.3 complete server Initial protected packet and expected ACK/CRYPTO plaintext passed. Independent Node AES-256-GCM short packet and Python cryptography AES-128-GCM synthetic QUIC v1 packet producer with independent AES-ECB header protection passed.
 - 10-frame synthetic fixture includes split CRYPTO, coalesced Initial/Handshake, interleaved/out-of-order streams, SETTINGS, QPACK static/literal/Huffman, dynamic-reference diagnostic, FIN-complete bodies, corrupted packet and wrong-key rejection. Handshake messages and secrets are synthetic, not an actual endpoint TLS transcript.
 - Actual indexUnified/indexTransactions/selection functions under Node with grid and DOM adapters verify two HTTP/3 matched transactions, three reconstructed bodies, independent stream filters, compressed QPACK byte highlight and key clearing (public Initial remains). Bulk decode parity, packet-number rollover, overlap/gap and 2,000 malformed inputs passed.
-- New Chromium test configured; local executable missing before any interaction (../../tests/results/rc68-browser.txt). Real browser/W2UI, real QUIC endpoint corpus, QUIC v2, migration, key updates, dynamic QPACK and large-QUIC performance are not verified.
+- New Chromium test configured; local executable missing before any interaction (../../../tests/results/rc68-browser.txt). Real browser/W2UI, real QUIC endpoint corpus, QUIC v2, migration, key updates, dynamic QPACK and large-QUIC performance are not verified.
 
 ## RC67 — PROFINET RT/DCP and EtherCAT
-- All 69 configured Node commands exited successfully (../../tests/results/rc67-regression.txt). Core and module script syntax checked.
+- All 69 configured Node commands exited successfully (../../../tests/results/rc67-regression.txt). Core and module script syntax checked.
 - Synthetic 20-frame fixture includes RT class 1/2 cycles (including rollover, invalid data and VLAN), Alarm ID, DCP Identify/Get/Set/Hello, indexed device properties and response error, EtherCAT multi-datagram frames, position/logical/register addressing, WKC 0/1/3, padding, unsupported type, bad chaining, malformed DCP padding and real snaplen truncation.
 - Exact byte offsets, indexed/canonical display filters, column-batch parity, all truncation prefixes and 3,000 deterministic malformed inputs passed. Industrial overview text, protocol hierarchy and Expert Overview filters tested against actual functions.
-- Browser smoke test is configured; local Chromium executable missing before page interaction (../../tests/results/rc67-browser.txt). No new real W2UI, hardware, tshark comparison or industrial throughput claim.
+- Browser smoke test is configured; local Chromium executable missing before page interaction (../../../tests/results/rc67-browser.txt). No new real W2UI, hardware, tshark comparison or industrial throughput claim.
 
 ## RC66 — Native HTTP/2 and HPACK
-- All 68 configured Node regression commands completed with exit status zero (../../tests/results/rc66-regression.txt). All inline scripts and the ES module pass syntax checks.
+- All 68 configured Node regression commands completed with exit status zero (../../../tests/results/rc66-regression.txt). All inline scripts and the ES module pass syntax checks.
 - Independent libnghttp2 fixture header blocks and RFC 7541 Huffman example, dynamic-table and malformed HPACK tests, multiplexed frames, CONTINUATION, padded DATA, trailers, body reconstruction, intermediate responses and 2,000 malformed inputs passed.
 - The 108-frame fixture uses independent locally generated HPACK blocks and Python ssl/OpenSSL TLS 1.3 ALPN h2. Both cleartext and encrypted TCP sessions are segmented, with parallel streams and distinct bodies. Actual application index and transaction functions under Node with grid and DOM adapters verify four matched transactions, exact compressed GET header representation (0x82), stream-specific filters, body bytes and removal of TLS-derived HTTP/2 rows when keys are cleared.
-- New Chromium integration test with a W2UI test double is configured; local launch fails before page interaction because /usr/lib/chromium/chromium is unavailable (../../tests/results/rc66-browser.txt). Real browser/W2UI verification and an independent external capture corpus remain open.
+- New Chromium integration test with a W2UI test double is configured; local launch fails before page interaction because /usr/lib/chromium/chromium is unavailable (../../../tests/results/rc66-browser.txt). Real browser/W2UI verification and an independent external capture corpus remain open.
 - No complete HTTP/2 conformance, HTTP/1 Upgrade, HTTP/3, QUIC or gRPC coverage is claimed.
 
 ## RC65 — TLS metadata, session analysis and authenticated decryption
-- All 66 configured Node commands completed with exit status zero (../../tests/results/rc65-regression.txt). Core, inline scripts and module pass syntax checks.
+- All 66 configured Node commands completed with exit status zero (../../../tests/results/rc65-regression.txt). Core, inline scripts and module pass syntax checks.
 - Fixture generated using Python ssl/OpenSSL MemoryBIO, without external network or real user secrets: actual TLS 1.2 and TLS 1.3 sessions, split TCP record headers, certificates with two DNS SANs, ALPN, bidirectional application data, TLS 1.3 authenticated close_notify. The supplied test key log contains only five fixture secrets.
 - Both actual fixture sessions negotiated AES-256-GCM. The independent AES-128 Node crypto record producer exercises TLS 1.2/1.3 key derivation, epoch/counter handling, authentication and payload recovery. Wrong key and corrupt-record rejection, 2,000 deterministic mutated handshake inputs, truncation prefixes, bulk/individual column parity and canonical filters passed.
 - Real application indexUnified/indexTransactions/selection functions tested under Node with grid and DOM adapters. Exact SNI hex range, two Hello transactions, authenticated Finished directions, certificate fields, selected ALPN, plaintext message rows, and removal on clearing keys passed.
-- New TLS browser test is configured. Local Chromium launch failed before page interaction because /usr/lib/chromium/chromium is missing (../../tests/results/rc65-browser.txt). No new real W2UI/browser-client verification is claimed. No certificate trust validation, TLS CBC/CCM/ChaCha20, renegotiation, TLS 1.3 0-RTT/HRR/KeyUpdate, QUIC or HTTP/2 decoding.
+- New TLS browser test is configured. Local Chromium launch failed before page interaction because /usr/lib/chromium/chromium is missing (../../../tests/results/rc65-browser.txt). No new real W2UI/browser-client verification is claimed. No certificate trust validation, TLS CBC/CCM/ChaCha20, renegotiation, TLS 1.3 0-RTT/HRR/KeyUpdate, QUIC or HTTP/2 decoding.
 - No secrets from real users or external traffic used; the example TLS secrets are intentionally included solely to reproduce the local test.
  
 ## RC64 — Classic S7comm
-- All 63 configured Node commands completed with exit status zero (../../tests/results/rc64-regression.txt). Core and module JavaScript syntax checked.
+- All 63 configured Node commands completed with exit status zero (../../../tests/results/rc64-regression.txt). Core and module JavaScript syntax checked.
 - Synthetic 16-frame capture covers COTP connect/confirm, negotiated S7 setup, three TCP segments for one request, two PDUs in one segment, COTP-fragmented response, header error, timeout and orphan. Tests validate structured fields, multi-item aliases, exact field ranges, reassembly boundaries, Decode As/Data override, column parity and every captured truncation prefix. An additional 2,000 deterministic mutated S7/TPKT inputs did not throw.
-- Actual indexUnified/indexTransactions/selection functions tested under Node with grid and DOM adapters: virtual row, reconstructed bytes, byte highlight offset 18 length 2, canonical display filter, request/response links, latency and S7 result classification (../../tests/results/rc64-app.txt).
-- New Playwright test (tests/s7-browser.py) is configured but local Chromium launch failed before page interaction because /usr/lib/chromium/chromium is missing (../../tests/results/rc64-browser.txt). No new real W2UI, real PLC or tshark comparison claim. RC63 browser evidence remains applicable only to RC63.
+- Actual indexUnified/indexTransactions/selection functions tested under Node with grid and DOM adapters: virtual row, reconstructed bytes, byte highlight offset 18 length 2, canonical display filter, request/response links, latency and S7 result classification (../../../tests/results/rc64-app.txt).
+- New Playwright test (tests/s7-browser.py) is configured but local Chromium launch failed before page interaction because /usr/lib/chromium/chromium is missing (../../../tests/results/rc64-browser.txt). No new real W2UI, real PLC or tshark comparison claim. RC63 browser evidence remains applicable only to RC63.
 
 ## RC63 — Dialogs and touch navigation
 
 - Chromium 131, Playwright mobile emulation, real w2ui 2.0.0 CSS and JS provided locally. The mobile test checked 35 dialog shells for horizontal overflow and control bounds at 320×640, 360×740 and 740×360. It exercised Plugins, Columns, Named Filters, Virtual Fields, Performance & Storage and Help. A shell check does not exercise every feature in each dialog.
 - The touch scenario uploads the existing Lua debugger module and entry, enables them, imports debug.pcap, selects a packet and filters for dbgproto.value. The selected bytes at offsets 28 and 29 survive the switch from portrait to landscape, desktop and back. The test steps through the Lua helper, selects its caller, watches buf, checks the highlight and filter across rotation and operates maximize and restore.
-- Desktop Chromium also passed the real w2ui grid, Settings, resizing, stack, sorting, filtering, text selection and memory checks. Browser output is in ../../tests/results/rc63-browser.txt. No physical phone, native mobile keyboard or other browser engines were tested.
-- Node regression log is in ../../tests/results/rc63-regression.txt.
+- Desktop Chromium also passed the real w2ui grid, Settings, resizing, stack, sorting, filtering, text selection and memory checks. Browser output is in ../../../tests/results/rc63-browser.txt. No physical phone, native mobile keyboard or other browser engines were tested.
+- Node regression log is in ../../../tests/results/rc63-regression.txt.
 
 ## RC62 — PacketExplorer UI and debugger
 
-- All 61 Node commands from the smoke test workflow passed, including named and recursive Lua frames, caller variables and memory, the three message-row modes, conversion, and the settings validator. See ../../tests/results/rc62-regression.txt.
+- All 61 Node commands from the smoke test workflow passed, including named and recursive Lua frames, caller variables and memory, the three message-row modes, conversion, and the settings validator. See ../../../tests/results/rc62-regression.txt.
 - Chromium 131 with actual w2ui 2.0.0 JS and CSS routed from local copies passed tests/lua-watch-browser.py. The test imports and enables a helper module and a dissector, opens a PCAP and checks frame navigation, filtering, sorting, memory selection, text selection by mouse, dialog geometry, grid reflow and all Settings categories. The new name appears in the header and title.
-- The separate IP-reassembly browser test with the grid adapter passed for Lua and JS. It expands the decode result before inspecting its contents. See ../../tests/results/rc62-browser.txt.
+- The separate IP-reassembly browser test with the grid adapter passed for Lua and JS. It expands the decode result before inspecting its contents. See ../../../tests/results/rc62-browser.txt.
 - Dialog interaction tests focus on Settings and Lua Debugger. Other dialogs, native mobile touch and non-Chromium browsers have not been comprehensively tested.
 
 ## RC61 — Lua debugger Memory Watch
 
-- All 60 configured Node test commands completed without failure (../../tests/results/rc61-regression.txt). Targeted tests are in ../../tests/results/rc61-targeted.txt. The HTML scripts and module passed Node syntax checks.
+- All 60 configured Node test commands completed without failure (../../../tests/results/rc61-regression.txt). Targeted tests are in ../../../tests/results/rc61-targeted.txt. The HTML scripts and module passed Node syntax checks.
 - The memory watch tests exercise the actual 1,301-byte UDP fixture, exact payload with nonzero backing offset, 512-byte paged hex/ASCII, cross-page highlight, bounds, immutable snapshot copy, independently allocated ByteArray and aliases, lexical shadowing, loop stepping and auxiliary snapshot limits. They also verify full IP-reassembled datagram bytes and all four UDP/TCP MEDIA message buffers. Normal decoding and tree results remain unchanged.
-- Actual UI controller functions are tested with DOM adapters, including page and offset jumps, byte selection, variable selection, stepping back, out-of-scope watches, auxiliary buffers and close. The browser test is extended for actual Memory Watch interactions in CI. Local Chromium launch failed before page interaction because the executable was missing (../../tests/results/rc61-browser.txt); real-browser rendering is unverified.
+- Actual UI controller functions are tested with DOM adapters, including page and offset jumps, byte selection, variable selection, stepping back, out-of-scope watches, auxiliary buffers and close. The browser test is extended for actual Memory Watch interactions in CI. Local Chromium launch failed before page interaction because the executable was missing (../../../tests/results/rc61-browser.txt); real-browser rendering is unverified.
 - Memory Watch is read-only and uses payload-relative offsets. It supports the existing Compiled IR debugger, with the original trace limits. Auxiliary buffer snapshots are bounded to 2 MiB / 1,024 backing arrays; the complete input TVB is navigable.
 
 ## RC60 — Settings validator / Lua protocol marker regression
 
 - Reproduced the exact RC59 error `Invalid Lua field: cTelemetry` by compiling the shipped Chunked Telemetry Lua source with case-preserving mixed-case names and validating its generated catalog.
-- All 59 configured Node test commands completed without failure (../../tests/results/rc60-regression.txt). Targeted configuration and RC58 protocol-field/row tests are in ../../tests/results/rc60-targeted.txt. The HTML script blocks and module passed Node syntax checks.
+- All 59 configured Node test commands completed without failure (../../../tests/results/rc60-regression.txt). Targeted configuration and RC58 protocol-field/row tests are in ../../../tests/results/rc60-targeted.txt. The HTML script blocks and module passed Node syntax checks.
 - tests/protocol-catalog-rc60.mjs exercises actual compiled plugin activation, actual Settings save/export/import handlers with UI adapters (including a draft opened before plugin activation), startup configuration load, workspace validation and both lowercase/mixed-case Proto names, real Chunked Telemetry PDU values, named filters, columns, colors, and tree-only accepted/rejected protocol markers. Ordinary namespaced fields, legacy-compatible catalog markers, JS/Designer and native TRDP compatibility remain valid; arbitrary/reserved bare field entries are rejected.
-- The browser integration tests now distinguish 17 actual Chunked Telemetry fields from the extra protocol marker and exercise the real Settings export/save after activation. Local Chromium launch still fails before any page interaction because the executable is missing (../../tests/results/rc60-browser.txt); no real-browser execution is claimed. Already overwritten settings cannot be restored by this fix.
+- The browser integration tests now distinguish 17 actual Chunked Telemetry fields from the extra protocol marker and exercise the real Settings export/save after activation. Local Chromium launch still fails before any page interaction because the executable is missing (../../../tests/results/rc60-browser.txt); no real-browser execution is claimed. Already overwritten settings cannot be restored by this fix.
 
 ## RC59 — Source-level Lua trace debugger
 
-- All 58 configured Node test commands completed without failure (../../tests/results/rc59-regression.txt). Targeted debugger, RC58 plugin tabs and RC57 print regression checks were also rerun (../../tests/results/rc59-targeted.txt). The full HTML module and inline scripts passed Node syntax checks.
+- All 58 configured Node test commands completed without failure (../../../tests/results/rc59-regression.txt). Targeted debugger, RC58 plugin tabs and RC57 print regression checks were also rerun (../../../tests/results/rc59-targeted.txt). The full HTML module and inline scripts passed Node syntax checks.
 - Debugger tests compare exact decoded values and TreeItem output with the original active IR engine, including the three-frame debugger example, out-of-order fragmented IP/UDP example and all four complete UDP/TCP MEDIA payloads. Scope and original-name checks include local shadowing vs outer bindings, module/helper source and call depth, Tvb offsets with nonzero backing-buffer offsets, loop iteration, table previews, zero/false/nil, return-0 rejection, error line and bounded trace. The native telemetry example also matches. Normal indexing keeps the uninstrumented compiler and native plans.
-- The actual dialog controller is exercised with DOM adapters: open, variable rendering, selected packet/datagram/message stage, source-line breakpoints, Continue, Step into/over/out/back, restart, clear, close, unsupported engine and end of trace. The IP-reassembled UDP browser test includes actual modal and breakpoint interactions in CI. A local Chromium launch failed before page interaction because the Chromium binary is missing (../../tests/results/rc59-browser.txt); real-browser rendering is unverified.
+- The actual dialog controller is exercised with DOM adapters: open, variable rendering, selected packet/datagram/message stage, source-line breakpoints, Continue, Step into/over/out/back, restart, clear, close, unsupported engine and end of trace. The IP-reassembled UDP browser test includes actual modal and breakpoint interactions in CI. A local Chromium launch failed before page interaction because the Chromium binary is missing (../../../tests/results/rc59-browser.txt); real-browser rendering is unverified.
 - RC59 is a recorded selected-payload statement trace, not a live suspended VM. Trace is limited to 1,024 statement points and 48 variables per point; no legacy Wasmoon, converted JS source mapping, framing-probe debugging or variable editing is claimed.
 
 ## RC58 — IP-fragmented UDP application rows, protocol filters and plugin tabs
 
-- All 57 configured Node test commands completed without failure (../../tests/results/rc58-regression.txt). Targeted checks are recorded in ../../tests/results/rc58-targeted.txt. The new file-backed test exercises eight real raw-IPv4 frames, out-of-order IP reassembly, native JavaScript, compiled Lua and the exact generated JavaScript. It verifies the virtual application row after the completion frame, UDP payload length and bytes, nested fields with no flat duplicate, a four-byte highlighted field (11 22 33 44) crossing the input fragment boundary, and physical-frame offsets for ordinary UDP. Also tested: selected byte ranges beyond the initial hex window, canonical and stage-qualified filter names, protocol-only matches, rejected/incomplete messages, autocomplete, named filters, columns, sibling isolation and reindex.
+- All 57 configured Node test commands completed without failure (../../../tests/results/rc58-regression.txt). Targeted checks are recorded in ../../../tests/results/rc58-targeted.txt. The new file-backed test exercises eight real raw-IPv4 frames, out-of-order IP reassembly, native JavaScript, compiled Lua and the exact generated JavaScript. It verifies the virtual application row after the completion frame, UDP payload length and bytes, nested fields with no flat duplicate, a four-byte highlighted field (11 22 33 44) crossing the input fragment boundary, and physical-frame offsets for ordinary UDP. Also tested: selected byte ranges beyond the initial hex window, canonical and stage-qualified filter names, protocol-only matches, rejected/incomplete messages, autocomplete, named filters, columns, sibling isolation and reindex.
 - Plugin settings test checks the three panels, unique control IDs, expected placement, keyboard navigation, scroll reset, diagnostics state and default tab. Native Lua 5.4 with the exact embedded compatibility shim verifies accepted/rejected protocol presence, nested trees, source offsets through sub-Tvb, generated/hidden fields and detail-only callbacks. This is not a full native Wireshark or Wasmoon WebAssembly test.
 - The application tests exercise actual record, column and selected-detail functions with DOM/grid stubs. A new browser integration test for IP-fragmented UDP is configured in CI; the local Chromium executable is unavailable, so real-browser/W2UI rendering has not been verified. The user's own capture and Lua source were not available. No breakpoint/step debugger is implemented in this release.
 
 ## RC57 — Dissector print debugging
 
-- All 55 configured Node test commands returned exit status zero (../../tests/results/rc57-regression.txt). Targeted print test also verifies exact generated Lua/JS output and indexed/detail parity over the four-frame UDP PCAP, a short payload rejected after logging, empty/boolean/nil/multi-argument print, formatting/initialization/helper calls, disable/clear, bounded retention, native TCP prefix probe byte requests, worker eligibility and a fake Wasmoon worker bridge. Actual diagnostics handlers were exercised using DOM stubs (../../tests/results/rc57-example-parity.txt).
-- Exact embedded Wasmoon compatibility shim was exercised with native Lua 5.4 and injected Lua stand-ins for the host print hooks (../../tests/results/rc57-native-lua.txt); initialization, frame/length, early return, format, nil/boolean and disabled state match. Not a complete Wasmoon WebAssembly or Wireshark runtime test.
+- All 55 configured Node test commands returned exit status zero (../../../tests/results/rc57-regression.txt). Targeted print test also verifies exact generated Lua/JS output and indexed/detail parity over the four-frame UDP PCAP, a short payload rejected after logging, empty/boolean/nil/multi-argument print, formatting/initialization/helper calls, disable/clear, bounded retention, native TCP prefix probe byte requests, worker eligibility and a fake Wasmoon worker bridge. Actual diagnostics handlers were exercised using DOM stubs (../../../tests/results/rc57-example-parity.txt).
+- Exact embedded Wasmoon compatibility shim was exercised with native Lua 5.4 and injected Lua stand-ins for the host print hooks (../../../tests/results/rc57-native-lua.txt); initialization, frame/length, early return, format, nil/boolean and disabled state match. Not a complete Wasmoon WebAssembly or Wireshark runtime test.
 - All HTML script blocks syntax-checked with Node. Full real browser UI / Wasmoon WASM execution remains unverified because local Chromium is not available.
 
 ## RC56 — ByteArray hex and Proto metadata
 
-- 54 configured Node regression commands returned exit status zero (../../tests/results/rc56-regression.txt).
+- 54 configured Node regression commands returned exit status zero (../../../tests/results/rc56-regression.txt).
 - tests/lua-port-rc56.mjs: 1,080 differential payload/detail comparisons (15 cases x 72), exact example regeneration, nine decoded fields, protocol column, invalid bounds/oversize hex and read-only metadata diagnostics. Includes zero bytes, nonzero backing-buffer offsets, literal percent and alphabetic separators, lowercase/default uppercase, alias spelling, local ByteArray values, true Lua truth semantics and static field-prefix construction.
-- Example capture has four Ethernet/IPv4/UDP frames; three decoded messages and one deliberately short rejected payload. The packet decoder, compiled Lua and generated JavaScript agree on values and details (../../tests/results/rc56-example-parity.txt).
-- Native Lua 5.4 with the exact embedded compatibility shim agrees on hex results and metadata, raw reads, native/alias names, bounds and read-only name (../../tests/results/rc56-native-lua.txt). Not a direct Wireshark/tshark execution. Local Chromium remains unavailable; no browser test claimed.
+- Example capture has four Ethernet/IPv4/UDP frames; three decoded messages and one deliberately short rejected payload. The packet decoder, compiled Lua and generated JavaScript agree on values and details (../../../tests/results/rc56-example-parity.txt).
+- Native Lua 5.4 with the exact embedded compatibility shim agrees on hex results and metadata, raw reads, native/alias names, bounds and read-only name (../../../tests/results/rc56-native-lua.txt). Not a direct Wireshark/tshark execution. Local Chromium remains unavailable; no browser test claimed.
 - Full original user dissector not available. The given expressions were reproduced independently.
 
 ## RC55 — Readable loop generation
 
-- All 53 configured Node test commands ran to completion with no logged failure (../../tests/results/rc55-regression.txt). This includes existing native TCP desegment, UDP fragmentation, reassembled-message detail fields, TCP/UDP media dissectors and RC54 lexical/return regressions.
-- 1,872 new deterministic Lua/JS comparisons over 13 cases and 144 combinations per case: screenshot loop, packet lengths, exact field/detail values, stable and mutated loop bounds, helper mutation, descending/non-unit steps, separated and nested scopes, reserved generated names and operator precedence. An additional test loads all seven frames of the supplied UDP PCAP through the packet decoder and tests equality with the original Lua and exact checked-in generated JS (../../tests/results/rc55-example-parity.txt).
-- Lua 5.4 with the PacketExplorer compatibility shim verified 36 additional screenshot-loop payloads (../../tests/results/rc55-native-lua.txt). Not a native Wireshark/tshark execution.
+- All 53 configured Node test commands ran to completion with no logged failure (../../../tests/results/rc55-regression.txt). This includes existing native TCP desegment, UDP fragmentation, reassembled-message detail fields, TCP/UDP media dissectors and RC54 lexical/return regressions.
+- 1,872 new deterministic Lua/JS comparisons over 13 cases and 144 combinations per case: screenshot loop, packet lengths, exact field/detail values, stable and mutated loop bounds, helper mutation, descending/non-unit steps, separated and nested scopes, reserved generated names and operator precedence. An additional test loads all seven frames of the supplied UDP PCAP through the packet decoder and tests equality with the original Lua and exact checked-in generated JS (../../../tests/results/rc55-example-parity.txt).
+- Lua 5.4 with the PacketExplorer compatibility shim verified 36 additional screenshot-loop payloads (../../../tests/results/rc55-native-lua.txt). Not a native Wireshark/tshark execution.
 - Full browser UI execution remains unverified: the local Chromium executable is unavailable. The screenshot was reconstructed as a complete minimal dissector, not the user's full Lua file.
 
 ## RC54 — Lexical binding and classic TCP migration
 
 - 896 deterministic Lua/JS comparisons in tests/lua-port-rc54.mjs (16 fixture bodies × 56 combinations: capture length, nonzero backing-storage offset, packet values and detail enabled/disabled); includes callable TVB/range aliases, nested and explicit same-name declarations, reserved JS identifiers, mutable decoder/helper formal parameters, exact field/range and tree parity, chained TreeItem methods, static and packet-local closure capture, classic numeric and zero returns, independent errors and dependency diagnostics.
 - The separate classic-scope PCAP contains six frames; exactly two rejected payloads and one accepted payload. Source Lua (Compiled IR) and the freshly emitted, byte-identical JS return expected values 0xa511, 34, 51, 7 and 99; payload-relative byte spans stay correct. The native Lua 5.4 library executes the same fixture with the PacketExplorer compatibility layer and independently verifies its expected fields and early zero-return rejection (tests/lua-shim.py). This is not a full native Wireshark/tshark execution.
-- Full 52 Node-command regression (see ../../tests/results/rc54-regression.txt); RC52 native desegment tests include 288 prefix/request/root comparisons, 1188 dynamic framing comparisons, 44 fragment descriptors, 42 full field/tree/rejection comparisons. RC53 message-row tests for Lua/JS/converted still use both binary PCAPs, four reconstructed messages, actual app selection/detail/hex functions and simulated error fallback.
-- Syntax checked with Node. The browser conversion gate was extended to import/convert/download/reimport the classic-scope Lua example and load its PCAP. Local Chromium launch still fails before any browser interaction (missing executable, ../../tests/results/rc54-browser.txt), so full UI/W2UI execution is not claimed. The user's original Lua file was not provided; the reported patterns were reproduced with independent sources.
+- Full 52 Node-command regression (see ../../../tests/results/rc54-regression.txt); RC52 native desegment tests include 288 prefix/request/root comparisons, 1188 dynamic framing comparisons, 44 fragment descriptors, 42 full field/tree/rejection comparisons. RC53 message-row tests for Lua/JS/converted still use both binary PCAPs, four reconstructed messages, actual app selection/detail/hex functions and simulated error fallback.
+- Syntax checked with Node. The browser conversion gate was extended to import/convert/download/reimport the classic-scope Lua example and load its PCAP. Local Chromium launch still fails before any browser interaction (missing executable, ../../../tests/results/rc54-browser.txt), so full UI/W2UI execution is not claimed. The user's original Lua file was not provided; the reported patterns were reproduced with independent sources.
 
 ## RC53 — Message-row selection and Protocol Fields
 
-- Full regression: all 51 Node commands in `.github/workflows/test.yml` passed (see `../../tests/results/rc53-regression.txt`). Module syntax checked with `node --check`. The expanded file-backed message-row tests were then rerun for JS, Lua and freshly converted Lua.
+- Full regression: all 51 Node commands in `.github/workflows/test.yml` passed (see `../../../tests/results/rc53-regression.txt`). Module syntax checked with `node --check`. The expanded file-backed message-row tests were then rerun for JS, Lua and freshly converted Lua.
 - `tests/message-rows.mjs`: two actual example PCAP captures (19 physical frames, 4 distinct message rows), namespaced records, W2UI-shaped click events, actual `renderDetails`/ `setDetailGroups` and `showHex` application functions with stub grid/DOM adapters. Verify visible-record group names, BMP/SND subtrees, every message's own width and exact byte offset/length (26, 4), byte-for-byte hex, filter reset, immediate indexed values, simulated read and detail-decoder failures, rapid async reselection, no repeated native framing probe, toggling, sibling filter and reindex. The test does not claim to execute real W2UI.
 - `tests/message-rows-browser.py` now clicks actual rendered rows and inspects Protocol Fields DOM, field filtering, byte marking, exact hex and exported bytes; supports both DOM-rendering mock and actual W2UI (`--real` / offline HTML). Release-integration CI includes real W2UI Lua and converted examples on Chromium, Chrome and Edge.
-- Local real-browser attempt blocked before launch (`/usr/lib/chromium/chromium` missing, see `../../tests/results/rc53-browser.txt`). The cloud browser declined file URLs. Thus a real-browser visual reproduction of the user's RC52 issue and end-to-end W2UI validation of RC53 remain unverified. The application-level empty-panel failure path was identified and tested with injected failures; a separate W2UI event issue was not proven.
+- Local real-browser attempt blocked before launch (`/usr/lib/chromium/chromium` missing, see `../../../tests/results/rc53-browser.txt`). The cloud browser declined file URLs. Thus a real-browser visual reproduction of the user's RC52 issue and end-to-end W2UI validation of RC53 remain unverified. The application-level empty-panel failure path was identified and tested with injected failures; a separate W2UI event issue was not proven.
 
 ## RC52 — Migration and native Wireshark-style TCP desegment
 
-- All 51 Node scripts in .github/workflows/test.yml passed in the full RC52 regression (../../tests/results/rc52-regression.txt). After the final mixed-framing/legacy-engine guard change, the targeted IR, native desegment, conversion and both converted/Lua message-row tests were rerun successfully. The module syntax was checked with Node.
+- All 51 Node scripts in .github/workflows/test.yml passed in the full RC52 regression (../../../tests/results/rc52-regression.txt). After the final mixed-framing/legacy-engine guard change, the targeted IR, native desegment, conversion and both converted/Lua message-row tests were rerun successfully. The module syntax was checked with Node.
 - The original RC51 media Lua sources reproduce 8 unresolved issues each in RC51. RC52 generates zero unresolved issues for the original UDP and custom-framing TCP sources and for the adapted native-style TCP source. Shipped JS is byte-for-byte actual converter output. The original TCP source is retained under variants/.
 - tests/lua-port-rc52.mjs: 1,188 exact framing-return comparisons, 44 fragment descriptors, 42 full field/tree/rejection comparisons (including nonzero DataView offsets, renamed parameters, malformed inputs and early returns). Numeric modulo, math.min/max, generic helper-loop returns, and unsupported registrations are covered.
 - tests/native-desegment.mjs: 288 prefix/request/root comparisons for native media Lua and its generated JS, full field/detail parity, exact additional-byte requests, nonzero offsets, one-more-segment return, several messages in one TCP segment, incomplete tail, gap and unsupported FIN diagnostics. The original media capture produces exactly two separate completed TCP message rows, even though its completion segment contains both.
 - tests/message-rows.mjs runs actual original binary PCAPs with Lua, shipped JS and code converted during the test: 19 physical frames and 4 virtual MEDIA rows in each run, exact reconstructed bytes and per-message fields/trees, sibling filtering and repeatable reindex. Node stubs exercise application record/column/detail functions, not rendered W2UI DOM.
-- Added browser CI mode to import both Lua entries, use the actual Convert to JS dialog, verify exact generated text, download and import the results, activate only JS and open both captures. Local Playwright could not launch Chromium (missing /usr/lib/chromium/chromium); see ../../tests/results/rc52-browser.txt. Actual Wireshark/tshark is also not installed. No claim of full Wireshark interoperability or browser rendering verification. No FIN-based request execution or generic UDP desegmentation is claimed.
+- Added browser CI mode to import both Lua entries, use the actual Convert to JS dialog, verify exact generated text, download and import the results, activate only JS and open both captures. Local Playwright could not launch Chromium (missing /usr/lib/chromium/chromium); see ../../../tests/results/rc52-browser.txt. Actual Wireshark/tshark is also not installed. No claim of full Wireshark interoperability or browser rendering verification. No FIN-based request execution or generic UDP desegmentation is claimed.
 
 ## RC51 — Virtual message rows and Lua dynamic framing
 
-- All 48 Node regression scripts listed in .github/workflows/test.yml passed (including the two new message-row runs). See ../../tests/results/rc51-regression.txt. The complete HTML module also passed `node --check`.
+- All 48 Node regression scripts listed in .github/workflows/test.yml passed (including the two new message-row runs). See ../../../tests/results/rc51-regression.txt. The complete HTML module also passed `node --check`.
 - Both new tests use actual captured Ethernet/IPv4 bytes, the actual JS or Lua IR plugin engines, the real column store and `indexJs` / `indexUnified`, plus the main grid's actual record/column rendering and selected-message detail functions with UI stubs. Each run verifies 19 original rows + four separate completed MEDIA rows, disjoint IDs, completion-frame placement, distinct 140/148-byte lengths, individual protocol/info, chunk hierarchy, message hex, source frame links, suppression of aggregate frame detail fields, toggle-off, a sibling-specific filter, incomplete/conflicting UDP handling and repeatable reindexing. Both framing callbacks request precisely [3,8], [40,78], [148,148] (available, requested).
-- Added Playwright integration scripts (both JS and Lua modes), but a real browser run was **not possible here**: the available Chromium launcher points to a missing executable (/usr/lib/chromium/chromium), before any page was opened. See ../../tests/results/rc51-browser.txt. The Node tests exercise actual record/column/detail functions with stubs, not W2UI DOM rendering; visual/browser interaction remains to be verified.
+- Added Playwright integration scripts (both JS and Lua modes), but a real browser run was **not possible here**: the available Chromium launcher points to a missing executable (/usr/lib/chromium/chromium), before any page was opened. See ../../../tests/results/rc51-browser.txt. The Node tests exercise actual record/column/detail functions with stubs, not W2UI DOM rendering; visual/browser interaction remains to be verified.
 - Dynamic Lua framing/fragment callbacks are manually mirrored by the JS examples; their automatic Lua-to-JS migration and legacy Wasmoon execution are not claimed. No new incremental UDP live cache or message-level export of physical PCAP records.
 
 ## RC50 validation
@@ -593,21 +593,21 @@ Local: 124/124 Node workflow commands passed; expanded actual PCAP and legacy re
 ## RC49 validation
 
 - PASS `tests/lua-port-rc49.mjs`: 104 Lua IR / generated-JS execution comparisons across 26 distinct buffer parameter names (ordinary, reserved and collision cases), bulk and selected-detail decoding, and zero/nonzero view offsets. Assertions cover native getters, text reads, subtree ranges, columns, helper calls and formal parameter binding; a renamed TCP PDU decoder also compiles and registers with its own buffer name.
-- PASS 24 targeted Node regression scripts (see `../../tests/results/rc49-node.txt`), including full generated Syslog comparisons and actual eight-frame worker PCAP, modular telemetry (3,072 comparisons), chunked reassembly (five matching PDU trees), exact signed/unsigned 64-bit values, worker and startup diagnostics, and 30,000-frame bulk UDP. Regenerated the 24 shipped migrations from retained Lua source without editing emitted JS; 23 complete, one guarded draft with unsupported constructs.
+- PASS 24 targeted Node regression scripts (see `../../../tests/results/rc49-node.txt`), including full generated Syslog comparisons and actual eight-frame worker PCAP, modular telemetry (3,072 comparisons), chunked reassembly (five matching PDU trees), exact signed/unsigned 64-bit values, worker and startup diagnostics, and 30,000-frame bulk UDP. Regenerated the 24 shipped migrations from retained Lua source without editing emitted JS; 23 complete, one guarded draft with unsupported constructs.
 - No new browser UI or end-to-end performance benchmark in RC49. The browser executable remains unavailable in this environment. No Lua adapter, new per-packet copy or extra runtime code was added for buffer naming; the change is limited to generated symbols and helper parameter names. No claim that every possible Lua source is convertible.
 
 ## RC48 validation
 
 - PASS `node tests/plugin-diagnostics-rc48.mjs ../out/PacketExplorer-v0.13.0-rc.47.html`: exact historical startup failure reproduced (`Plugin startup error: Cannot access 'coGroups' before initialization`) using RC47's actual startup and empty-capture reassembly/reset functions in source order. RC48 runs the same reset chain after initializing anomaly/correlation state. The Node harness stubs unrelated UI and storage bindings, not the reset chain.
-- PASS same test: deliberately failing registration, packet, selected-detail and TCP-PDU callbacks report the correct JS source lines; real Syslog PCAP through worker decoder + column storage + actual diagnostics report builder records 8 matching frames, 7 intentional errors and 1 successful frame. Correct Lua scope semantics for `local groups = groups:gsub(...)` under migration. Results `../../tests/results/rc48-startup-comparison.txt`.
-- PASS 23 targeted Node regression scripts (`../../tests/results/rc48-node.txt`), including conversion, 64-bit support, modular and chunked decoders, trees, worker, profiling, core and 30,000-frame bulk UDP. Browser regression `plugin-cold-start-browser.py` covers pre-persisted Lua and JS, post-startup PCAP imports and diagnostics; `js-dissectors-browser.py` now also checks TDZ source attribution and exported errors. Both are in CI. NOT RUN locally: Chromium executable missing (`/usr/lib/chromium/chromium`); see `../../tests/results/rc48-browser.txt`. No fresh browser performance test or actual Wireshark validation.
+- PASS same test: deliberately failing registration, packet, selected-detail and TCP-PDU callbacks report the correct JS source lines; real Syslog PCAP through worker decoder + column storage + actual diagnostics report builder records 8 matching frames, 7 intentional errors and 1 successful frame. Correct Lua scope semantics for `local groups = groups:gsub(...)` under migration. Results `../../../tests/results/rc48-startup-comparison.txt`.
+- PASS 23 targeted Node regression scripts (`../../../tests/results/rc48-node.txt`), including conversion, 64-bit support, modular and chunked decoders, trees, worker, profiling, core and 30,000-frame bulk UDP. Browser regression `plugin-cold-start-browser.py` covers pre-persisted Lua and JS, post-startup PCAP imports and diagnostics; `js-dissectors-browser.py` now also checks TDZ source attribution and exported errors. Both are in CI. NOT RUN locally: Chromium executable missing (`/usr/lib/chromium/chromium`); see `../../../tests/results/rc48-browser.txt`. No fresh browser performance test or actual Wireshark validation.
 
 ## RC47 validation
 
 - PASS tests/lua-port-rc47.mjs: 2,440 differential cases against Lua IR, native code shape checks (no parser or matcher in Syslog decoder, regexes outside decode), prepared static fallback vs dynamic pattern fallback, dollar/percent escapes, zero-length patterns, positions, frontier, balanced and backreference patterns, negative indices and byte classes.
 - PASS tests/lua-port-rc46.mjs: 208 Lua/JS comparisons, 3,292 detail nodes, 18 golden string results, 8 PCAP worker frames, 3 filters, 3 unsupported guards and 2 runtime errors. The test reproduces the screenshot using a synthetic script, not the user's full source.
-- PASS 19 targeted Node scripts (../../tests/results/rc47-node.txt), including chunked TCP reassembly, modular telemetry, JS tree and worker, exact 64-bit values, and Lua budgets/semantics represented by prior targeted tests. PASS native Lua 5.4 compatibility shim and Syslog fixture cross-check. Regenerated integration and plugin examples without manual edits.
-- Performance: tests/rc47-string-benchmark.mjs compares RC46 HTML with RC47 HTML using the actual decodeColumnBatch/psJsWorkerDecoder code in Node v24.24.0 on a 10,828,500-byte synthetic PCAP (100,000 frames, seven repeated Syslog payloads). Alternating order across three pairs after warmup. Timing includes decoding and column-batch creation; metadata preparation, verification, UI, disk and rendering excluded. Medians RC46 2,336.1 ms, RC47 737.4 ms (3.17×). All six runs produced the same SHA-256 over all decoded Syslog fields, status and Info/Protocol. Generated source size including retained Lua comments: 11,350 → 5,368 bytes. Raw runs and checksum: ../../tests/results/rc47-string-benchmark.json. Performance is workload-specific; no full 200 MB import claim.
+- PASS 19 targeted Node scripts (../../../tests/results/rc47-node.txt), including chunked TCP reassembly, modular telemetry, JS tree and worker, exact 64-bit values, and Lua budgets/semantics represented by prior targeted tests. PASS native Lua 5.4 compatibility shim and Syslog fixture cross-check. Regenerated integration and plugin examples without manual edits.
+- Performance: tests/rc47-string-benchmark.mjs compares RC46 HTML with RC47 HTML using the actual decodeColumnBatch/psJsWorkerDecoder code in Node v24.24.0 on a 10,828,500-byte synthetic PCAP (100,000 frames, seven repeated Syslog payloads). Alternating order across three pairs after warmup. Timing includes decoding and column-batch creation; metadata preparation, verification, UI, disk and rendering excluded. Medians RC46 2,336.1 ms, RC47 737.4 ms (3.17×). All six runs produced the same SHA-256 over all decoded Syslog fields, status and Info/Protocol. Generated source size including retained Lua comments: 11,350 → 5,368 bytes. Raw runs and checksum: ../../../tests/results/rc47-string-benchmark.json. Performance is workload-specific; no full 200 MB import claim.
 - NOT RUN: Chromium browser UI because no Chromium executable available in the environment. The existing browser test stays in CI; full suite, actual Wireshark/TShark and real W2UI not validated in this RC. Dynamic patterns and non-specialized operations still have bounded runtime helpers; no general Lua-to-JS compiler claim.
 
 ## RC46 validation
@@ -615,31 +615,31 @@ Local: 124/124 Node workflow commands passed; expanded actual PCAP and legacy re
 - Reproduced the reported screenshot using a newly reconstructed Syslog-text Lua sample: RC45 emitted seven unresolved issues, including “Expected buffer(offset, length)”, missing displayed_message, and downstream set_generated failure. RC46 produces zero unresolved issues for that reconstruction; the user's actual complete script was not supplied.
 - PASS tests/lua-port-rc46.mjs: 208 Lua IR/generated JS packet comparisons, 3,292 exact normalized detail nodes, 18 golden string examples, 3 unsupported guards, 2 runtime error/budget cases; bulk and detail results equal within JS. Repeated fields are compared against the last occurrence in unframed Lua IR, with all JS occurrences independently asserted and matching trees. Actual PCAP frames go through decodeColumnBatch/psJsWorkerDecoder/column storage, all eight validated; three display filters validated.
 - PASS tests/syslog-text-native-lua.py: all eight PCAP packets cross-checked against native Lua 5.4 with the exact embedded compatibility shim, including non-ASCII bytes, embedded NUL, empty data, repeated attributes, tab normalization and the 120-byte truncation. No actual Wireshark/TShark run.
-- PASS CLI conversion, byte-identical result to shipped syslog-text.js. PASS 17 targeted Node scripts (../../tests/results/rc46-node.txt) including modular telemetry, chunked framing, structured trees, worker path, RC45 64-bit support, Lua string/gmatch; PASS native Lua shim regression. Existing shim test extractor was fixed to account for the previously introduced Wasmoon stage marker.
+- PASS CLI conversion, byte-identical result to shipped syslog-text.js. PASS 17 targeted Node scripts (../../../tests/results/rc46-node.txt) including modular telemetry, chunked framing, structured trees, worker path, RC45 64-bit support, Lua string/gmatch; PASS native Lua shim regression. Existing shim test extractor was fixed to account for the previously introduced Wasmoon stage marker.
 - NOT RUN successfully: tests/syslog-text-browser.py (Chromium executable absent in this environment). Included in CI to exercise the real import, conversion/download, reimport, column/filter and selected-tree UI. No claim of browser validation, real W2UI, full suite or new 200 MB performance measurement.
 
 ## RC45 validation
 
 - PASS `lua-port-rc45.mjs`: 42 differential cases, 67 registered fields (64 dynamic attributes), 1,020 matching detail nodes, column content, generated flags and byte ranges.
 - PASS `lua-port-wide.mjs`: 14 differential cases across signed/unsigned boundary values and both communication directions, both endiannesses, exact trees, enum labels, generated field, exact numeric filters and 7 worker packets via bulk column transfer. Native BigInt values normalize to decimal strings. `lua-ir.mjs` also passed.
-- PASS `attribute-wide-browser.py`: 14 packets, actual Lua import and UI conversion of both scripts, unmodified JS import, identical field and displayed Info/Protocol values, adjacent integers above 2^53 distinguishable in actual display filters, selected detail node. Results `../../tests/results/rc45-attribute-wide-browser.json`.
-- PASS 13 targeted Node test scripts (see `../../tests/results/rc45-node.txt`), including earlier 6,600 comparisons updated to verify columns and optional separator behavior; modular and chunked browser integrations rerun successfully. Browser uses W2UI testdouble. No real Wireshark, Wasmoon, real W2Grid or 200 MB benchmark. Full suite not rerun.
+- PASS `attribute-wide-browser.py`: 14 packets, actual Lua import and UI conversion of both scripts, unmodified JS import, identical field and displayed Info/Protocol values, adjacent integers above 2^53 distinguishable in actual display filters, selected detail node. Results `../../../tests/results/rc45-attribute-wide-browser.json`.
+- PASS 13 targeted Node test scripts (see `../../../tests/results/rc45-node.txt`), including earlier 6,600 comparisons updated to verify columns and optional separator behavior; modular and chunked browser integrations rerun successfully. Browser uses W2UI testdouble. No real Wireshark, Wasmoon, real W2Grid or 200 MB benchmark. Full suite not rerun.
 
 ## RC44 validation
 
 - PASS `tests/js-tree.mjs`: all five expected PDUs, 116 normalized Lua/JS detail nodes, text, depth, keys, values, byte ranges, generated flags and expert group/severity. Direct API text, hidden and generated attributes, setLength and bulk/detail field equality. No returned detail tree during bulk.
-- PASS `tests/chunked-tree-browser.py`: complete original Lua import, PCAP, real conversion UI, unmodified generated JS import, 5 PDUs, 17 fields, identical filter results and 5 byte-exact binary exports. First PDU: 38 DOM tree nodes identical after namespace normalization, expandable subtree, exact selected byte range. Results `../../tests/results/rc44-chunked-tree-integration.json`.
+- PASS `tests/chunked-tree-browser.py`: complete original Lua import, PCAP, real conversion UI, unmodified generated JS import, 5 PDUs, 17 fields, identical filter results and 5 byte-exact binary exports. First PDU: 38 DOM tree nodes identical after namespace normalization, expandable subtree, exact selected byte range. Results `../../../tests/results/rc44-chunked-tree-integration.json`.
 - PASS `tests/js-tree-browser.py`: existing direct UDP/TCP JS example import and filters, nested packet detail, grid subtree collapse/expand, two-byte hex highlighting. PASS modular browser integration and original Lua generated-detail browser test. All browser tests used Chromium with W2UI testdouble. No real W2Grid, Wasmoon or Wireshark/TShark run.
-- PASS 15 targeted Node scripts (see `../../tests/results/rc44-node.txt`): five migration scripts, JS tree/dissectors/worker/profiling, Lua generated/compat/IR/native/buffers/enum. The full regression suite was not rerun.
-- PARTIAL performance: `tests/rc44-tree-import.py --baseline ../ps_rc43/index.html --runs 2` completed first pair only; second pair exceeded 45-second environment timeout. Identical 199,880,024-byte capture and tree-capable worker code: RC43 9.289 s, RC44 6.331 s; 380,000 packets, 1,520,000 validated values each, zero fallbacks, 199,891,754 reader bytes per run. Both much slower than historical RC39; one paired run is not proof of speedup or no regression. No new plugin-free run. JSON `../../tests/results/rc44-tree-import.json`.
+- PASS 15 targeted Node scripts (see `../../../tests/results/rc44-node.txt`): five migration scripts, JS tree/dissectors/worker/profiling, Lua generated/compat/IR/native/buffers/enum. The full regression suite was not rerun.
+- PARTIAL performance: `tests/rc44-tree-import.py --baseline ../ps_rc43/index.html --runs 2` completed first pair only; second pair exceeded 45-second environment timeout. Identical 199,880,024-byte capture and tree-capable worker code: RC43 9.289 s, RC44 6.331 s; 380,000 packets, 1,520,000 validated values each, zero fallbacks, 199,891,754 reader bytes per run. Both much slower than historical RC39; one paired run is not proof of speedup or no regression. No new plugin-free run. JSON `../../../tests/results/rc44-tree-import.json`.
 - Limitations: selected PDU reconstruction can be expensive for long streams, IP reassembled datagram trees not yet integrated, no broad Wireshark TreeItem compatibility or unified translator/IR semantics.
 
 ## RC43 validation
 
 - PASS original RC42 chunked integration reproduced with Compiled IR; the user's exact local failure was not reproduced in this environment. RC43 adds explicit PDU counts/error status and unsupported-engine handling.
-- PASS `tests/chunked-strict-integration-browser.py`: load capture first, then activate Lua with strict 4096-step budget. 5/5 PDUs, 17 fields, 109 scalar values, 5 byte-exact exports, unchanged UI-converted JS, identical fields and filters. `../../tests/results/rc43-chunked-strict-integration.json`.
+- PASS `tests/chunked-strict-integration-browser.py`: load capture first, then activate Lua with strict 4096-step budget. 5/5 PDUs, 17 fields, 109 scalar values, 5 byte-exact exports, unchanged UI-converted JS, identical fields and filters. `../../../tests/results/rc43-chunked-strict-integration.json`.
 - PASS `tests/chunked-engine-browser.py`: Wasmoon selection warning and Compiled IR recovery; application reassembly disabled/enabled diagnostics and restored five PDUs. Real Wasmoon runtime not executed.
-- PASS `tests/telemetry-modular-integration-browser.py`: actual normal Lua import auto-recognizes `lib.binary.lua` as library; original modular entry and unmodified UI-generated JS produce identical fields and route diagnostics for 20 packets (10 UDP, 10 TCP), both TCP directions, two short packets; display filter validated. `../../tests/results/rc43-modular-integration.json`.
+- PASS `tests/telemetry-modular-integration-browser.py`: actual normal Lua import auto-recognizes `lib.binary.lua` as library; original modular entry and unmodified UI-generated JS produce identical fields and route diagnostics for 20 packets (10 UDP, 10 TCP), both TCP directions, two short packets; display filter validated. `../../../tests/results/rc43-modular-integration.json`.
 - PASS 3,072 differential cases from `tests/lua-port-rc43.mjs`: standalone, modular, and module-derived field values; both transports/directions, short data, missing/cyclic modules. CLI batch linking verified.
 - PASS 41 Node test scripts (engine comparison excluded), split into separate runs because the first run timed out during the lua-opt benchmark; lua-opt rerun completed. PASS existing `js-worker-browser.py` (20,000 packets + 10,000 failure-path packets). All browser tests used W2UI testdouble.
 - NOT RUN: 200 MB import benchmark, real Wasmoon, real Wireshark/TShark, real W2Grid, full browser suite. No claim that the user's local failure is fully reproduced or fixed.
@@ -648,38 +648,38 @@ Local: 124/124 Node workflow commands passed; expanded actual PCAP and legacy re
 
 - PASS `tests/chunked-integration-browser.py`: 15 Ethernet/TCP frames, five full PDUs, two directions, two connections, split length header, combined messages, exact retransmission, out-of-order, sequence wrap, unknown TLV, invalid sample count and incomplete tail. 17 registered fields, 75 field entries and 109 scalar values per engine. All Lua and unmodified generated JS PDU fields and source frame IDs equal; five binary exports byte-exact. Registry, completion-frame diagnostics and display filters checked.
 - PASS `tests/lua-port-rc42.mjs`: fixed/length-field variants and rejection of four unsupported patterns; original RC40/41 differential tests pass.
-- PASS 40 Node correctness scripts (engine benchmark excluded); `../../tests/results/rc42-node.txt`. PASS existing `decoder-diagnostics-browser.py` and `js-dissectors-browser.py`. Chromium with W2UI testdouble.
-- Logs: `../../tests/results/rc42-chunked-integration.json`, `rc42-chunked-browser.txt`, `rc42-diagnostics-browser.txt`, `rc42-js-browser.txt`.
+- PASS 40 Node correctness scripts (engine benchmark excluded); `../../../tests/results/rc42-node.txt`. PASS existing `decoder-diagnostics-browser.py` and `js-dissectors-browser.py`. Chromium with W2UI testdouble.
+- Logs: `../../../tests/results/rc42-chunked-integration.json`, `rc42-chunked-browser.txt`, `rc42-diagnostics-browser.txt`, `rc42-js-browser.txt`.
 - NOT RUN: real Wireshark/TShark, Wasmoon, real W2Grid, production TCP capture, full browser suite, new 200 MB performance measurement.
 
 ## RC41 validation
 
-- PASS 21 `tests/lua*.mjs` scripts, including previous 6,600 and 2,560 differential comparisons and six guarded-draft checks. Log: `../../tests/results/rc41-lua.txt`.
+- PASS 21 `tests/lua*.mjs` scripts, including previous 6,600 and 2,560 differential comparisons and six guarded-draft checks. Log: `../../../tests/results/rc41-lua.txt`.
 - PASS 2,048 new differential Lua IR / generated JS comparisons: four ASCII/numeric fields, stringz, named global and local procedural helpers, named dissector assignment, field-array aliases, both UDP port directions, two registered ports, short inputs. TCP route generation and framing guard, invalid raw function registration, static multiassignment and local forward declaration also verified. See `tests/lua-port-rc41.mjs`.
-- PASS existing Chromium migration smoke test (W2UI testdouble): enum export/import/filter, source retention, trust opt-in. Log: `../../tests/results/rc41-browser.txt`.
+- PASS existing Chromium migration smoke test (W2UI testdouble): enum export/import/filter, source retention, trust opt-in. Log: `../../../tests/results/rc41-browser.txt`.
 - Not tested: original user's Lua files, full browser/native regression suite, real W2UI, Wasmoon, production captures, fresh 200 MB performance benchmark. TCP framing is not inferred, nor are arbitrary global side effects or recursion supported.
 
 ## RC40 validation
 
-- PASS 38 Node correctness scripts (engine benchmark excluded): `../../tests/results/rc40-node.txt`.
-- PASS 6,600 differential Lua-IR vs generated JS cases, 11 original entry plugins and an added helper fixture, 275 inputs per fixture in both port directions. Six expected error outcomes match; field values identical for other cases after excluding display columns. Expert message fields included. `../../tests/results/rc40-port.json`.
+- PASS 38 Node correctness scripts (engine benchmark excluded): `../../../tests/results/rc40-node.txt`.
+- PASS 6,600 differential Lua-IR vs generated JS cases, 11 original entry plugins and an added helper fixture, 275 inputs per fixture in both port directions. Six expected error outcomes match; field values identical for other cases after excluding display columns. Expert message fields included. `../../../tests/results/rc40-port.json`.
 - PASS 2,560 previous differential cases and six incomplete-draft cases, revised to test truly unsupported constructs.
-- PASS two Chromium scripts with W2UI testdouble: migration export/import/filter with original enum and gmatch PCAPs, invalid-source retention, right-edge size alignment at 1360/1000/665 CSS pixels for mixed Lua/JS plugin rows without row overflow. `../../tests/results/rc40-browser.txt`.
+- PASS two Chromium scripts with W2UI testdouble: migration export/import/filter with original enum and gmatch PCAPs, invalid-source retention, right-edge size alignment at 1360/1000/665 CSS pixels for mixed Lua/JS plugin rows without row overflow. `../../../tests/results/rc40-browser.txt`.
 - Not tested: user's two original Lua scripts (not attached), real W2UI, Wasmoon, production captures, fresh 200 MB performance measurement, all browser tests. No decoder or bulk-load changes intended. Unsupported field-string patterns/unpack, ByteArray/subdissectors, modules/preferences and mixed TCP/UDP framing still produce guarded drafts.
 
 ## RC39 validation
 
-Active JS-worker benchmark: five 380,000-frame imports, four numeric fields per frame, profiling off; 3.313 / 2.926 / 2.953 / 2.848 / 2.944 s (median 2.944 s). All 1,520,000 values per run verified, zero fallbacks or JS errors. Different synthetic UDP payload/port from the Syslog-only comparison; do not infer direct plugin overhead. Results: `../../tests/results/rc39-js-import.json`; reproduce with `python tests/rc39-js-import.py`.
+Active JS-worker benchmark: five 380,000-frame imports, four numeric fields per frame, profiling off; 3.313 / 2.926 / 2.953 / 2.848 / 2.944 s (median 2.944 s). All 1,520,000 values per run verified, zero fallbacks or JS errors. Different synthetic UDP payload/port from the Syslog-only comparison; do not infer direct plugin overhead. Results: `../../../tests/results/rc39-js-import.json`; reproduce with `python tests/rc39-js-import.py`.
 
 - PASS 37 Node scripts, including new `rc39-anomaly.mjs`: optimized and full anomaly scans produce identical counts and ordered findings for empty/reset inputs, sparse appended diagnostics, TCP RTT, TRDP cycle outliers/burst/tail silence and transaction timeouts. Existing standalone engine-comparison benchmark excluded.
-- PASS 8 browser scripts: general browser, analysis settings, basic network, RC21 communication analysis, OPC UA, TRDP PDU/fragment completion, RC38 TCP reconstruction (8,000 PDUs), JS workers / simulated initialization failure. Logs: `../../tests/results/rc39-node.txt`, `../../tests/results/rc39-browser.txt`, `../../tests/results/rc39-tcp-regression.json`.
-- PASS 10 full 380,000-frame imports, five per version; no JS errors or worker fallbacks. Correct UDP destination and payload length for all frames. Measurements in `../../tests/results/rc39-import.json`.
+- PASS 8 browser scripts: general browser, analysis settings, basic network, RC21 communication analysis, OPC UA, TRDP PDU/fragment completion, RC38 TCP reconstruction (8,000 PDUs), JS workers / simulated initialization failure. Logs: `../../../tests/results/rc39-node.txt`, `../../../tests/results/rc39-browser.txt`, `../../../tests/results/rc39-tcp-regression.json`.
+- PASS 10 full 380,000-frame imports, five per version; no JS errors or worker fallbacks. Correct UDP destination and payload length for all frames. Measurements in `../../../tests/results/rc39-import.json`.
 - Not tested: real W2UI, actual user captures, long live sessions, actual Wasmoon runtime, all browser tests, or RAM consumption. Large-TCP and TRDP performance not benchmarked. No new protocol or plugin API.
 
 ## RC38 validation
 
-- PASS 36 Node.js correctness scripts (`../../tests/results/rc38-node.txt`); separate existing engine microbenchmark not rerun to completion.
-- PASS Chromium / W2UI testdouble: OPC UA, Decode As, PDU profiler, JS dissectors, initial JS-worker decoding and fallback, loaded-capture re-index (`../../tests/results/rc38-browser.txt`).
+- PASS 36 Node.js correctness scripts (`../../../tests/results/rc38-node.txt`); separate existing engine microbenchmark not rerun to completion.
+- PASS Chromium / W2UI testdouble: OPC UA, Decode As, PDU profiler, JS dissectors, initial JS-worker decoding and fallback, loaded-capture re-index (`../../../tests/results/rc38-browser.txt`).
 - PASS 20,000 loaded frames across two captures, 13,332 matching sparse routes, bidirectional ports, repeated fields and exact global frame indices. Worker-only initialization failure on re-index: 20,000 affected frames receive explicit errors, no main-thread retry; disabling faulty plugin restores correct values.
 - PASS 16,094 TCP frames / 8,000 PDUs in eight productive streams plus gap/conflict streams: out of order, exact overlap/retransmission, sequence wraparound, gap, conflicting overlap, ordered source-frame and field equality with serial output. Both native and custom framing regressions passed. `tests/rc38-tcp.py`.
 - PASS 380,000-frame re-index benchmark, all values checked in four runs; 24 batches per parallel run, no worker errors. See results JSON and PERFORMANCE.md. TCP performance gain not established.
@@ -697,11 +697,11 @@ Active JS-worker benchmark: five 380,000-frame imports, four numeric fields per 
 
 ## RC36 validation
 
-- PASS all 36 Node scripts (including engine microbenchmark): `../../tests/results/rc36-node.txt`.
+- PASS all 36 Node scripts (including engine microbenchmark): `../../../tests/results/rc36-node.txt`.
 - PASS `js-worker.mjs`: 12,000 mixed frames, 7,273 matching calls; fast and general decoder, VLAN, fragments, route precedence, metadata, repeated fields, error atomicity and multi-batch column merge.
 - PASS `js-worker-browser.py`: 20,000 frames across two captures, ordered global frame IDs and both port directions. 10,000 frames after a simulated worker registration failure retained native fields and received explicit JS error without main-thread retry. This is not a test of the actual 60 s timeout.
 - PASS `js-dissectors-browser.py`: existing UDP and TCP PDU/reassembly filters, disable/reindex.
-- PASS `js-worker-import.py`: single runs, 380,000 packets / 199,880,024 bytes, 2 workers, W2UI testdouble. Identical four numeric values per frame in both plugin modes (1,520,000 per run); worker 380,000 calls and zero fallbacks. 3.257 s baseline; 4.564 s JS main; 3.895 s JS worker. Reader bytes 399,782,074 → 199,891,754. `../../tests/results/js-worker-import.json`. Measured before the capture-local worker setup failure flag correction; normal path unaffected.
+- PASS `js-worker-import.py`: single runs, 380,000 packets / 199,880,024 bytes, 2 workers, W2UI testdouble. Identical four numeric values per frame in both plugin modes (1,520,000 per run); worker 380,000 calls and zero fallbacks. 3.257 s baseline; 4.564 s JS main; 3.895 s JS worker. Reader bytes 399,782,074 → 199,891,754. `../../../tests/results/js-worker-import.json`. Measured before the capture-local worker setup failure flag correction; normal path unaffected.
 - NOT tested: real W2UI, actual user capture, multi-hour live JS, plugin timing per route, large TCP/fragmented-IP reassembly, actual worker timeout, full browser regression suite. Stateless worker opt-in only; short capture, one-worker and re-indexing paths remain main-thread.
 
 ## RC35 validation
@@ -714,29 +714,29 @@ Active JS-worker benchmark: five 380,000-frame imports, four numeric fields per 
 
 # RC34 — High-performance JavaScript dissectors
 
-- PASS all 33 Node regression scripts, including direct JS registration, bidirectional dispatch, repeated values, rejection/error handling, length/custom framing, atomic output on exception (`../../tests/results/rc34-node.txt`).
-- PASS Chromium plugin import disabled by default, explicit activation, three registered routes, 12-packet PCAP, seven packet/PDU display filters, split TCP PDU, two PDUs in one segment, reverse response, custom variable header and disable/reindex (`../../tests/results/rc34-js-browser.txt`). Four complete TCP PDUs observed. W2UI testdouble.
-- PASS existing Syslog/Lua route diagnostics and offline builder Chromium tests (`../../tests/results/rc34-diagnostics-browser.txt`, `rc34-offline.txt`).
-- PASS benchmark: 380,000 UDP packets / 199,880,024 bytes, all 1,520,000 emitted data values checked, 1,000 matches on final sequence filter. Two decode workers, zero fallbacks, no page errors, optional syslog/checksum disabled. Without JS: 3.121 s; with JS: 4.671 s (JS indexing 714.9 ms). `../../tests/results/js-benchmark.json`. Single sequential browser measurements with testdouble, not isolated repeated timing. The benchmark predates final UI/diagnostics-only changes. No JS in native decode workers; enabled run reread the file (~399.8 MB total file reads).
+- PASS all 33 Node regression scripts, including direct JS registration, bidirectional dispatch, repeated values, rejection/error handling, length/custom framing, atomic output on exception (`../../../tests/results/rc34-node.txt`).
+- PASS Chromium plugin import disabled by default, explicit activation, three registered routes, 12-packet PCAP, seven packet/PDU display filters, split TCP PDU, two PDUs in one segment, reverse response, custom variable header and disable/reindex (`../../../tests/results/rc34-js-browser.txt`). Four complete TCP PDUs observed. W2UI testdouble.
+- PASS existing Syslog/Lua route diagnostics and offline builder Chromium tests (`../../../tests/results/rc34-diagnostics-browser.txt`, `rc34-offline.txt`).
+- PASS benchmark: 380,000 UDP packets / 199,880,024 bytes, all 1,520,000 emitted data values checked, 1,000 matches on final sequence filter. Two decode workers, zero fallbacks, no page errors, optional syslog/checksum disabled. Without JS: 3.121 s; with JS: 4.671 s (JS indexing 714.9 ms). `../../../tests/results/js-benchmark.json`. Single sequential browser measurements with testdouble, not isolated repeated timing. The benchmark predates final UI/diagnostics-only changes. No JS in native decode workers; enabled run reread the file (~399.8 MB total file reads).
 - Not tested: actual W2UI or Wasmoon, large TCP/fragmented-IP JS workloads, live JS stream long-run, actual user plugin, third-party CSP configurations, browser memory/CPU isolation. The API executes trusted JS in the main thread; no watchdog. Existing reassembly limits apply. TCP framing errors are recorded in unified reassembly notes; diagnostics are frame-based rather than a PDU count.
 
 # RC33 — IR budget and Wasmoon loading
 
-- PASS 32 Node scripts, including selectable-budget and mocked Wasmoon-loader tests. `../../tests/results/rc33-node.txt`.
+- PASS 32 Node scripts, including selectable-budget and mocked Wasmoon-loader tests. `../../../tests/results/rc33-node.txt`.
 - PASS Chromium UI budget selection, simulated CDN failure, local Blob runtime selection with a fake LuaFactory, and switching back to IR; W2UI testdouble. Also generated-field and offline-build browser tests passed.
 - BLOCKED actual Wasmoon smoke: browser localhost navigation ERR_BLOCKED_BY_ADMINISTRATOR; CDN DNS resolution also unavailable in container. Local authentic Wasmoon JS/WASM execution is not verified. No performance rerun.
 
 # RC32 — Generated Lua TreeItems
 
-- PASS all 30 Node scripts; nine new checks for generated metadata, explicit nil range, boolean false, method chaining, two UDP directions and three compiler options. `../../tests/results/rc32-node.txt`.
-- PASS Chromium plugin import, bidirectional decoding, generated detail without byte range and filter, W2UI testdouble. `../../tests/results/rc32-generated-browser.txt`.
+- PASS all 30 Node scripts; nine new checks for generated metadata, explicit nil range, boolean false, method chaining, two UDP directions and three compiler options. `../../../tests/results/rc32-node.txt`.
+- PASS Chromium plugin import, bidirectional decoding, generated detail without byte range and filter, W2UI testdouble. `../../../tests/results/rc32-generated-browser.txt`.
 - Not tested: actual user plugin, real W2UI, or 200 MB performance. Native bulk PCAP decode unchanged. No general changes to unknown identifiers or nil handling.
 
 # RC31 — Syslog and decoder registration diagnostics
 
-- PASS all 29 Node scripts; 21 explicit UDP 9999 direction/fallback cases, eight structured-data fixtures with field filters and worker-column parity. Existing basic protocol tests passed. `../../tests/results/rc31-node.txt`.
-- PASS Chromium (W2UI testdouble): registered Lua route and accepted state, native/lua route counts, rejected vs no fields, first reason, JSON diagnostic export, five Structured Data display filters. `../../tests/results/rc31-diagnostics-browser.txt`.
-- PASS synthetic 380,000 packet / 199,880,024 byte import: 3.348 s elapsed, 3.300 s app load, two workers, zero fallbacks/errors. No active Lua plugins or Decode As mappings; optional Syslog/checksum disabled. `../../tests/results/rc31-syslog-380k-default.json`. This measurement preceded the final registration-table-only UI change.
+- PASS all 29 Node scripts; 21 explicit UDP 9999 direction/fallback cases, eight structured-data fixtures with field filters and worker-column parity. Existing basic protocol tests passed. `../../../tests/results/rc31-node.txt`.
+- PASS Chromium (W2UI testdouble): registered Lua route and accepted state, native/lua route counts, rejected vs no fields, first reason, JSON diagnostic export, five Structured Data display filters. `../../../tests/results/rc31-diagnostics-browser.txt`.
+- PASS synthetic 380,000 packet / 199,880,024 byte import: 3.348 s elapsed, 3.300 s app load, two workers, zero fallbacks/errors. No active Lua plugins or Decode As mappings; optional Syslog/checksum disabled. `../../../tests/results/rc31-syslog-380k-default.json`. This measurement preceded the final registration-table-only UI change.
 - Not tested: user's original payload, large enabled Syslog/Structured Data workload, real W2UI, complete RFC conformance, all plugin failure states in browser. TCP Syslog framing not implemented.
 
 # RC30 — Lua gmatch and generic iterators
@@ -749,23 +749,23 @@ Active JS-worker benchmark: five 380,000-frame imports, four numeric fields per 
 # RC29 — Lua buffers and standard constructor compatibility
 
 - PASS 54 targeted checks in default, generic and optimized-only modes (`tests/lua-buffers.mjs`). New plugin and fixture are synthetic; covers multiple assignment/return, enum labels, read-only ByteArray, IPv6, Lua subdissectors and raw data detail fallback.
-- PASS all 28 Node scripts (`../../tests/results/rc29-node.txt`).
+- PASS all 28 Node scripts (`../../../tests/results/rc29-node.txt`).
 - PASS original Wiki Trivial Protocol test (21 compatibility checks including original example) and Chromium plugin import, bidirectional UDP, filters and details (`rc29-wiki.txt`, `rc29-buffers-browser.txt`). W2UI testdouble, no Wasmoon/page errors. Wiki source is not redistributed.
 - PASS 380,000 packet synthetic UDP syslog import, 199,880,024 bytes, 3.053 s elapsed / 2.988 s app import, 2 workers, zero fallbacks/errors. No active Lua plugins; optional Syslog/checksum disabled (`rc29-syslog-380k-default.json`).
 - Not verified: real W2UI, large Lua-enabled captures, wider external corpus or actual Wireshark/TShark parity. Only the original Trivial example was externally sourced; broader examples (including MultiProto) still need native dissector and other APIs. No support for mutable ByteArray, Field.new, TCP desegmentation or full Lua semantics.
 
 # RC28 — Wireshark Lua compatibility
 
-- PASS 21 compatibility checks including the unmodified Wireshark Wiki Trivial Protocol example in generic, optimized and native-selection modes (the example uses generic/optimized IR); 18 bundled checks without external source. `../../tests/results/rc28-wiki.txt`.
-- PASS all 27 Node scripts (`../../tests/results/rc28-node.txt`), including native differential regression. Column conversion parity corrected during development.
-- PASS Chromium plugin import/activation for own example and original Wiki example; bidirectional UDP, numeric filter, original text output and byte highlighting, no Wasmoon/page errors. W2UI testdouble (`../../tests/results/rc28-compat-browser.txt`).
-- PASS 380,000 packet synthetic UDP syslog import, 199,880,024 bytes, 3.328 s elapsed / 3.270 s app import, 2 workers, zero fallbacks/errors. No Lua plugin active; optional Syslog/checksum disabled. W2UI testdouble (`../../tests/results/rc28-syslog-380k-default.json`).
+- PASS 21 compatibility checks including the unmodified Wireshark Wiki Trivial Protocol example in generic, optimized and native-selection modes (the example uses generic/optimized IR); 18 bundled checks without external source. `../../../tests/results/rc28-wiki.txt`.
+- PASS all 27 Node scripts (`../../../tests/results/rc28-node.txt`), including native differential regression. Column conversion parity corrected during development.
+- PASS Chromium plugin import/activation for own example and original Wiki example; bidirectional UDP, numeric filter, original text output and byte highlighting, no Wasmoon/page errors. W2UI testdouble (`../../../tests/results/rc28-compat-browser.txt`).
+- PASS 380,000 packet synthetic UDP syslog import, 199,880,024 bytes, 3.328 s elapsed / 3.270 s app import, 2 workers, zero fallbacks/errors. No Lua plugin active; optional Syslog/checksum disabled. W2UI testdouble (`../../../tests/results/rc28-syslog-380k-default.json`).
 - Real Wireshark/TShark parity across external dissectors, real W2UI, long-running Lua decoding and 200 MB with a Lua plugin active not verified. Other official Wiki examples (postdissector/chained dissector) remain unsupported.
 
 # RC27 — Lua IR enum mappings
 
 - PASS 45 enum checks across three compiler modes (`tests/lua-enum.mjs`): numeric, signed, hex, boolean, bitmask, little endian, explicit value, direct Lua table lookup, unknowns, empty labels, snapshot behavior, short packets, safe 64-bit values and invalid/colliding registrations.
-- PASS all 26 Node scripts (`../../tests/results/rc27-node.txt`).
+- PASS all 26 Node scripts (`../../../tests/results/rc27-node.txt`).
 - PASS Chromium `tests/lua-enum-browser.py`: five synthetic packets, seven numeric/text filters, plugin disable/re-enable, no page errors or Wasmoon requests; W2UI test double. Initial test expectation for the fourth packet was corrected to include its false Ready bit.
 - Not measured: 200 MB end-to-end import or high-volume enum plugin overhead in RC27; no change to the native PCAP bulk decoder. Real W2UI and user capture remain unverified.
 
@@ -786,7 +786,7 @@ Active JS-worker benchmark: five 380,000-frame imports, four numeric fields per 
 
 # RC24 — Decode As
 
-- PASS all 25 `tests/*.mjs` (see `../../tests/results/rc24-node.txt`). New test covers alternate ports, real transport header fields, Modbus direction and reassembly, explicit Data, rule ordering, disabled/invalid/duplicate rules and column-store parity.
+- PASS all 25 `tests/*.mjs` (see `../../../tests/results/rc24-node.txt`). New test covers alternate ports, real transport header fields, Modbus direction and reassembly, explicit Data, rule ordering, disabled/invalid/duplicate rules and column-store parity.
 - PASS `tests/decode-as-browser.py`: 1,017 records, 2 actual decode workers, settings editing, loaded-source re-decode, DNS display filter/details, segmented OPC UA and Modbus, local settings persistence and reset. W2UI test double.
 - PASS `tests/workspace.py`: existing workspace and bidirectional time navigation roundtrip (W2UI double); no Decode As mapping in this workspace fixture.
 - PASS `python tests/syslog-load.py --count 380000 --frame-size 510 --direct`: 199,880,024 bytes / 380,000 records, 3.267 s elapsed (3.222 s app import); 2 workers, zero fallbacks/errors, no custom mappings, standard analyses on, optional Syslog text/checksum validation off. See results/rc24-syslog-380k-default.json.
@@ -800,7 +800,7 @@ Local tests executed against RC23:
 - `tests/live-stability.py`: real local WebSocket / Chromium with W2UI double, 5,000 + 2,000 packets, 2 MiB redundant receive blocks released; byte-exact full download. Forced packet cap of 5 records, valid prefix drained and exported byte-exact, receive error retained. No page errors.
 - `tests/websocket-source.py`: snapshots, mixed-endian PCAPNG, invalid text, manual stop, one-byte messages, byte-limit rejection.
 - All `tests/*.mjs` passed. Five browser scripts (append, continuous, live controls, live views, RC22 filter/expert) passed. See results/rc23-node.txt and results/rc23-browser.txt.
-- `python tests/syslog-load.py --count 380000 --frame-size 510 --direct`: 199,880,024 bytes, 380,000 packets, 3.352 s elapsed (3.295 s app load), two workers, zero fallbacks/errors, W2UI double; optional Syslog text and checksum validation off. See ../../tests/results/rc23-syslog-380k-default.json.
+- `python tests/syslog-load.py --count 380000 --frame-size 510 --direct`: 199,880,024 bytes, 380,000 packets, 3.352 s elapsed (3.295 s app load), two workers, zero fallbacks/errors, W2UI double; optional Syslog text and checksum validation off. See ../../../tests/results/rc23-syslog-380k-default.json.
 
 Not verified: real W2UI (prior local network gate blocked), actual peak process memory, multi-hour live traffic/WSS, Windows pipe cancellation, real industrial captures and user reference hardware. Per-session bounds do not cap total app RAM; no ring buffer or backpressure protocol. No public release yet.
 
@@ -809,14 +809,14 @@ Not verified: real W2UI (prior local network gate blocked), actual peak process 
 - PASS rc22-browser.py: Chromium with W2UI test double; protocol filter catalog, payload field search, insertion, substring autocomplete, 54 available expert rules, grouped findings, context-menu filter returns frame 7.
 - PASS rc21.mjs, filter-rc17.mjs (40 valid/8 invalid), bulk-udp.mjs (30,000 records), core.mjs, basic-network.mjs, standard-headers.mjs, industrial.mjs, industrial-analysis.mjs, opcua.mjs, input-hardening.mjs (50), lua-native.mjs (6,895), lua-opt.mjs (4,649), lua-bitops.mjs (32/4 in three modes).
 - 199,880,024 bytes / 380,000 UDP records: 3.796 s wall clock, 3.7325 s import; two workers, zero fallbacks/errors, standard analyses enabled, optional Syslog text/checksums off; W2UI test double. No direct comparison with user hardware. The new expert scan is excluded from import and has not been separately benchmarked at this size.
-- BLOCKED real W2UI smoke: localhost navigation ERR_BLOCKED_BY_ADMINISTRATOR; CDN DNS resolution unavailable; no cached upstream W2UI assets. No real-library verification, no real captures or full suite rerun. See ../../tests/results/rc22-*. The public release gate stays open.
+- BLOCKED real W2UI smoke: localhost navigation ERR_BLOCKED_BY_ADMINISTRATOR; CDN DNS resolution unavailable; no cached upstream W2UI assets. No real-library verification, no real captures or full suite rerun. See ../../../tests/results/rc22-*. The public release gate stays open.
 
 # RC21 targeted checks
 
 - PASS rc21.mjs: handshake RTT, previous-send interval, spurious retransmission, keep-alive/ACK, reused tuple, supervision TLVs, MRP/PD gaps, capture isolation and cycle override.
 - PASS rc21-browser.py: Chromium with W2UI test double, actual TCP/supervision display filters and MRP/TRDP view (40 ms observed interval, 30 ms excess over 10 ms nominal).
 - PASS core.mjs, industrial-analysis.mjs, industrial-analysis-browser.py, bulk-udp.mjs (30,000 records).
-- 199,880,024 bytes / 380,000 UDP records: 3.079 s wall-clock, 3.025 s application import, two workers, zero fallbacks/errors. Standard analyses on, optional Syslog text and checksums off. See ../../tests/results/rc21-syslog-380k-default.json. Not real W2UI or a direct hardware comparison.
+- 199,880,024 bytes / 380,000 UDP records: 3.079 s wall-clock, 3.025 s application import, two workers, zero fallbacks/errors. Standard analyses on, optional Syslog text and checksums off. See ../../../tests/results/rc21-syslog-380k-default.json. Not real W2UI or a direct hardware comparison.
 - Limitations: synthetic fixtures, no real-grid test, no sender-internal RTO or proven communication outage, no complete supervision profile coverage/timeout analysis, no full regression suite rerun.
 
 # RC20 targeted checks
@@ -824,7 +824,7 @@ Not verified: real W2UI (prior local network gate blocked), actual peak process 
 - PASS industrial-analysis.mjs: 20 synthetic frames, PRP/HSR pair matching, 65535→0 wraparound, missing/duplicate candidates, size mismatch, capture isolation, row cap, PTP requester identity/transport nibble/one-step/correction, MRP transitions, LLDP withdrawal and interface isolation.
 - PASS industrial-analysis-browser.py: Chromium, W2UI test double; four new views, pair-window changes, related-frame button, topology canvas, search, no page errors.
 - PASS industrial.mjs, industrial-browser.py, core.mjs, basic-network.mjs, filter-rc17.mjs, opcua.mjs, standard-headers.mjs, bulk-udp.mjs (30,000 records), input-hardening.mjs (50 cases), lua-native.mjs and lua-opt.mjs.
-- Synthetic 199,880,024-byte / 380,000-record UDP Syslog capture: 3.479 s wall-clock, 3.424 s application import, two decode workers, zero fallbacks/errors, normal analyses enabled, optional Syslog text and checksums disabled. Chromium with W2UI test double. See ../../tests/results/rc20-syslog-380k-default.json. Not a real-W2UI benchmark or direct hardware comparison.
+- Synthetic 199,880,024-byte / 380,000-record UDP Syslog capture: 3.479 s wall-clock, 3.424 s application import, two decode workers, zero fallbacks/errors, normal analyses enabled, optional Syslog text and checksums disabled. Chromium with W2UI test double. See ../../../tests/results/rc20-syslog-380k-default.json. Not a real-W2UI benchmark or direct hardware comparison.
 - Limitations: pair candidates are based on observed identity/sequence/window, not payload comparison; no multi-capture clock alignment for these views, no confirmed loss/outage duration or absolute PTP offset/path delay, no actual physical LLDP adjacency reconstruction, and no new TCP keep-alive/spurious retransmission algorithm. New analyses tested with synthetic capture only. Release gates remain open.
 
 # RC19 targeted checks
@@ -832,7 +832,7 @@ Not verified: real W2UI (prior local network gate blocked), actual peak process 
 - PASS industrial.mjs: thirteen synthetic frames, STP/RSTP, LACP, MRP, DCP, HSR/PRP, SNMP, PTP, Modbus TCP; indexed members, split PDU, transaction events, bulk parity, every shorter capture prefix and display filters.
 - PASS industrial-browser.py: Chromium with W2UI test double; actual filters, indexed SNMP values, Modbus reassembly, Modbus/SNMP transaction analysis and Industrial Network Observations view.
 - PASS basic-network.mjs, filter-rc17.mjs, opcua.mjs, standard-headers.mjs, bulk-udp.mjs (30,000 records), core.mjs, input-hardening.mjs (50 cases), lua-native.mjs (6,895 comparisons), lua-opt.mjs (4,649 comparisons).
-- 199,880,024 bytes / 380,000 UDP records: 3.204 s wall-clock including test-double grid; 3.155 s application import, two workers, zero fallbacks/errors. Standard analysis options active, optional Syslog text and checksums disabled. See ../../tests/results/rc19-syslog-380k-default.json. Measurement before final industrial-only alias and observation-view changes; normal UDP path unchanged by those changes.
+- 199,880,024 bytes / 380,000 UDP records: 3.204 s wall-clock including test-double grid; 3.155 s application import, two workers, zero fallbacks/errors. Standard analysis options active, optional Syslog text and checksums disabled. See ../../../tests/results/rc19-syslog-380k-default.json. Measurement before final industrial-only alias and observation-view changes; normal UDP path unchanged by those changes.
 - No real W2UI benchmark, external capture conformance test, dedicated MSTI fixture, full PRP/HSR supervision/duplicate analysis or physical topology reconstruction. No claim of complete Wireshark equivalence.
 
 # RC18 targeted checks
@@ -840,7 +840,7 @@ Not verified: real W2UI (prior local network gate blocked), actual peak process 
 - PASS standard-headers.mjs: nine-frame multi-section PCAPNG fixture, both metadata parsers, VLAN, DSCP/ECN, TCP flags and raw sequence, stream timing, correct/bad/absent/truncated checksums, filter expressions.
 - PASS standard-headers-browser.py: Chromium with W2UI test double, actual header display filters, interface metadata, optional checksum toggle and packet detail.
 - PASS bulk-udp.mjs (30,000 records), basic-network.mjs and basic-network-browser.py, filter-rc17.mjs and filter-rc17-browser.py, core.mjs, input-hardening.mjs (50 checks), opcua.mjs (20 service bodies), lua-native.mjs (6,895 comparisons) and lua-opt.mjs (4,649 comparisons). Some regression tests ran before final metadata cache/declared sequence-length fixes; final bulk and new header tests rerun.
-- Final 199,880,024-byte / 380,000-record synthetic PCAP: 2.998 s application import time, 3.041 s wall time including display, actual Chromium, two workers, zero fallbacks/errors, all prior default analyses enabled, optional Syslog text and checksum validation disabled. W2UI test double, not real grid. See ../../tests/results/rc18-syslog-380k-default.json. User hardware, PCAPNG persistent sidecar browser workflow and large test with validation on remain unverified.
+- Final 199,880,024-byte / 380,000-record synthetic PCAP: 2.998 s application import time, 3.041 s wall time including display, actual Chromium, two workers, zero fallbacks/errors, all prior default analyses enabled, optional Syslog text and checksum validation disabled. W2UI test double, not real grid. See ../../../tests/results/rc18-syslog-380k-default.json. User hardware, PCAPNG persistent sidecar browser workflow and large test with validation on remain unverified.
 
 # RC17 targeted checks
 
@@ -855,7 +855,7 @@ Not verified: real W2UI (prior local network gate blocked), actual peak process 
 - PASS `basic-network-browser.py`: real Chromium with W2UI test double, indexed filters and details, DNS transaction links, reassembled DNS and optional Syslog enable/disable, RFC3164/5424 UDP test capture.
 - PASS `analysis-settings.py`: Fast mode and all-on restore, Open/Append/cancel.
 - PASS `bulk-udp.mjs`: 30,000 mixed records. PASS `opcua.mjs`: 20 services and indexed fields. PASS `lua-bitops.mjs`: 32 semantics + 4 errors, three modes. PASS `input-hardening.mjs`: 50 checks. PASS `core.mjs` (HTTP / SOME-IP framing).
-- Synthetic 199,880,024 bytes / 380,000 UDP Syslog frames: 3.769 seconds via Open directly, 2 workers, zero fallbacks or page errors, all pre-RC16 analysis options enabled, new optional Syslog decoding disabled; see `../../tests/results/rc16-syslog-380k-default.json`. Benchmark before final DHCP indexed-path correction and help edit, which do not alter common import path. Actual W2UI rendering, user hardware and capture, and full-performance run with optional Syslog enabled not tested. No claim of full Wireshark protocol coverage or complete decoder regression suite.
+- Synthetic 199,880,024 bytes / 380,000 UDP Syslog frames: 3.769 seconds via Open directly, 2 workers, zero fallbacks or page errors, all pre-RC16 analysis options enabled, new optional Syslog decoding disabled; see `../../../tests/results/rc16-syslog-380k-default.json`. Benchmark before final DHCP indexed-path correction and help edit, which do not alter common import path. Actual W2UI rendering, user hardware and capture, and full-performance run with optional Syslog enabled not tested. No claim of full Wireshark protocol coverage or complete decoder regression suite.
 
 # RC15 targeted checks
 
@@ -863,7 +863,7 @@ Not verified: real W2UI (prior local network gate blocked), actual peak process 
 - PASS `lua-ir`, `lua-native` (6,895 comparisons), `lua-opt` (4,649 comparisons), `lua-for`, `lua-field-array`, `lua-ipairs`, `lua-while-repeat`, `lua-pairs-length`, `lua-table`, `lua-worker`, `lua-string` (58 semantics + 18 errors), `core`, `input-hardening` (50 checks) and `bulk-udp` (30,000 records).
 - PASS `opcua.mjs`: 20 service bodies and truncations, nested Variant arrays, correlated indexed WriteRequest values, per-result StatusCodes and indexed display predicates.
 - PASS `opcua-browser.py` and `payload-ua-browser.py`: Chromium with W2UI test double, indexed packet details, TCP/UDP payload text, hex, existence and Boolean filters on file-backed captures.
-- Synthetic 199,880,024-byte PCAP, 380,000 UDP syslog packets: 4.633 seconds wall clock via Open directly, all analysis features enabled, 2 workers, zero fallbacks and page errors; 380,000 displayed. Measured before final help/validation/IR export edits, which do not modify the import path. W2UI test double, not real grid rendering; user's capture and hardware not tested. See `../../tests/results/rc15-syslog-380k-full.json`.
+- Synthetic 199,880,024-byte PCAP, 380,000 UDP syslog packets: 4.633 seconds wall clock via Open directly, all analysis features enabled, 2 workers, zero fallbacks and page errors; 380,000 displayed. Measured before final help/validation/IR export edits, which do not modify the import path. W2UI test double, not real grid rendering; user's capture and hardware not tested. See `../../../tests/results/rc15-syslog-380k-full.json`.
 - No real OPC UA server capture, full Lua 5.4 compatibility or actual W2UI release-gate claim.
 
 # RC.11 targeted checks
@@ -889,7 +889,7 @@ Not verified: real W2UI (prior local network gate blocked), actual peak process 
 
 # RC.4 performance tests
 
-Synthetic 199,880,024-byte classic PCAP with 380,000 UDP syslog packets; Chromium 144, two actual decode workers, W2UI test double, direct import. Full analysis: 4.323 s; Fast mode: 2.461 s. All 380,000 records in view, UDP destination and data length checked, no page errors or worker fallbacks. 30,000 mixed UDP/fragment/native-port rows compared against reference decode. Actual W2UI rendering, original user capture and target PC remain unverified. See ../../tests/results/rc4-syslog-380k-*.json.
+Synthetic 199,880,024-byte classic PCAP with 380,000 UDP syslog packets; Chromium 144, two actual decode workers, W2UI test double, direct import. Full analysis: 4.323 s; Fast mode: 2.461 s. All 380,000 records in view, UDP destination and data length checked, no page errors or worker fallbacks. 30,000 mixed UDP/fragment/native-port rows compared against reference decode. Actual W2UI rendering, original user capture and target PC remain unverified. See ../../../tests/results/rc4-syslog-380k-*.json.
 
 # RC.3 targeted regression
 
@@ -897,7 +897,7 @@ All eight Node test scripts passed (including 50 input-hardening tests and 11,54
 
 # RC.2 local regression — 2026-12-14
 
-Eight Node scripts, native Lua 5.4 shim, and eight browser scripts completed successfully. See [Node log](../../tests/results/rc2-node.txt) and [browser log](../../tests/results/rc2-browser.txt). Includes 50 input-hardening checks, 4,649 IR and 6,895 native differential cases, workspace and four WebSocket suites. Browser tests still substitute W2UI; the offline assembly test uses a mock. No actual W2UI, Wasmoon, Windows, WSS, real-world sustained load or GitHub Actions success is asserted. Performance results from preview.9 remain historical, not remeasured here.
+Eight Node scripts, native Lua 5.4 shim, and eight browser scripts completed successfully. See [Node log](../../../tests/results/rc2-node.txt) and [browser log](../../../tests/results/rc2-browser.txt). Includes 50 input-hardening checks, 4,649 IR and 6,895 native differential cases, workspace and four WebSocket suites. Browser tests still substitute W2UI; the offline assembly test uses a mock. No actual W2UI, Wasmoon, Windows, WSS, real-world sustained load or GitHub Actions success is asserted. Performance results from preview.9 remain historical, not remeasured here.
 
 # RC.1 verification — December 14, 2026
 
