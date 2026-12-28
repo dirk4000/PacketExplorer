@@ -4,10 +4,13 @@
 - [x] MIT selected, copyright holder Dirk Heinrich confirmed.
 - [x] RC153 165 local checks and full automated external review (100 normal, 100 instrumented, six reference captures), independently revalidated.
 - [x] Exact-build v0.13.0 local and external automated qualification: 165 local, 100 normal, 100 instrumented, six reference captures. Independent evidence validation completed.
-- [ ] Representative real hardware, sustained live/WSS and resource review.
+- [x] Sustained synthetic live test on the target HP EliteBook 8470p (Core i5-3340M, Windows 10 Pro 22H2, 8 GB RAM). The 900-second Chromium loopback run for `fd7dfec` received 450,000 byte-exact frames, matched 225,000, and recorded zero faults. The sampled Chromium process group peaked at 709.4 MiB working set and 601.3 MiB private bytes.
+- [ ] Representative capture-device traffic and sustained WSS acceptance, including resource review in the intended environment.
 - [x] W2UI 2.0.0 upstream MIT notice recorded and wired into offline builds. See [dependency review](THIRD-PARTY.md).
-- [ ] Re-run private reference CI with the updated diagnostics. Local tshark 5.0.0 completed all six comparisons, but all returned exit code 2 because the current map contains three unavailable TRDP field names. The OPC UA midstream and S7comm captures also have unresolved field differences. The existing qualification applies to its recorded build and test-suite identity.
-- [ ] Private GitHub staging CI, genuine browser screenshots, exact dependency provenance and distribution rights.
+- [x] Private staging CI and genuine browser screenshots. Smoke and real dependency jobs passed for `fd7dfec`. Documentation and reference CI passed for the same application at `665d77c`.
+- [x] Exact-build automated requalification of `fd7dfec`: 165 local checks, 100 normal and 100 instrumented Chromium checks, and six tshark 4.6.4 captures with 1,210 matches and 71 wire-verified adjudications. The qualification applies to the recorded application and test-suite hashes.
+- [x] Align the Lua attribution with the source recorded for the published Wasmoon package. See [dependency review](THIRD-PARTY.md).
+- [ ] Qualify the exact application bytes after the notice update and verify linked Emscripten runtime notices and distribution rights.
 - [ ] Explicit owner publication approval; create tag v0.13.0 and publish only afterward.
 
 # RC153 – current publication gates
