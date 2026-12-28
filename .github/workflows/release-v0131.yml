@@ -21,8 +21,9 @@ jobs:
         run: python tools/chromium_test_runner.py --full --coverage --install --reports-dir reports/release-v0.13.1 --timeout 900 --soak-seconds 45
       - name: Build and verify source package
         run: |
-          python tools/package_release.py --out PacketExplorer-v0.13.1-source.zip
-          python tools/package_release.py --verify PacketExplorer-v0.13.1-source.zip
+          python tools/package_release.py --out ../PacketExplorer-v0.13.1-source.zip
+          python tools/package_release.py --verify ../PacketExplorer-v0.13.1-source.zip
+          cp ../PacketExplorer-v0.13.1-source.zip PacketExplorer-v0.13.1-source.zip
           python -c "from pathlib import Path; assert Path('index.html').read_bytes() == Path('dist/PacketExplorer-v0.13.1.html').read_bytes()"
           sha256sum PacketExplorer-v0.13.1-source.zip dist/PacketExplorer-v0.13.1.html > PacketExplorer-v0.13.1-SHA256SUMS.txt
           sha256sum --check PacketExplorer-v0.13.1-SHA256SUMS.txt
