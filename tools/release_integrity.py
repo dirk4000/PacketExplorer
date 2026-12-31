@@ -10,7 +10,7 @@ def sha(data): return hashlib.sha256(data).hexdigest()
 
 def suite_digest(root=ROOT):
     paths = [root/'.github/workflows/test.yml', root/'shim.lua', root/'PacketExplorer-WebSocket-Server.py']
-    for sub in ('tests','examples','tools'):
+    for sub in ('tests','examples','tools','src'):
         paths.extend(p for p in (root/sub).rglob('*') if p.is_file() and not p.is_symlink() and not set(p.relative_to(root).parts)&IGNORE_DIRS and not p.is_relative_to(root/'tests/results') and p.suffix not in {'.pyc','.log'})
     h=hashlib.sha256()
     for p in sorted(paths, key=lambda x:x.relative_to(root).as_posix()):
@@ -23,7 +23,7 @@ def build_identity(root=ROOT):
     return {'build':m.group(1).decode('ascii'),'index_sha256':sha(html),'test_suite_sha256':suite_digest(root)}
 
 def package_paths(root):
-    allowed_dirs={'.github','dist','docs','examples','tests','tools'}
+    allowed_dirs={'.github','dist','docs','examples','tests','tools','src'}
     for p in sorted(root.rglob('*'),key=lambda x:x.relative_to(root).as_posix()):
         if not p.is_file(): continue
         rel=p.relative_to(root)

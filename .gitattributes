@@ -1,1 +1,4 @@
 W2UI-NOTICES.txt -text
+index.html -text
+dist/*.html -text
+src/** -text

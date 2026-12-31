@@ -1,0 +1,12 @@
+
+#timingDialog{width:min(1420px,96vw);height:min(920px,94vh);overflow:auto}
+#timingDialog .timingControls{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#timingDialog input[type=number]{width:90px;max-width:100%}
+#timingDialog input[type=search]{width:min(280px,100%);min-width:120px}
+#timingDialog .timingGrid{height:clamp(150px,24vh,240px);min-height:150px;position:relative}
+#timingDialog .timingSampleGrid{height:clamp(155px,26vh,265px);min-height:155px;position:relative}
+#timingDialog .timingStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:7px;margin:6px 0}
+#timingDialog .timingStat{border:1px solid var(--line);border-radius:5px;padding:7px 9px;min-width:0}
+#timingDialog .timingStat strong{font-size:15px;display:block;font-variant-numeric:tabular-nums}
+#timingDialog #timingDetail,#timingDialog #timingSummary{overflow-wrap:anywhere;margin:5px 0}
+@media(max-width:700px){#timingDialog .timingControls label{max-width:100%;white-space:normal}#timingDialog .timingStats{grid-template-columns:repeat(2,minmax(0,1fr))}}

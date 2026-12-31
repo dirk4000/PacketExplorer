@@ -1,0 +1,84 @@
+# Community contribution preparation
+
+## Reference and distribution
+
+The v0.13.1 GitHub release points to `be45749281e2de05a3423baab089948c9914af2f`.
+This work starts from `65624e9500d67b0aee4bfb83c0f101929f659693`.
+The two commits differ only in the release checklist and source manifest.
+The published HTML asset, root `index.html`, and the versioned download in
+`dist/` share SHA-256 `d10a348ca1b963bf83dddf85ba48be941a6b66bee09b24b9c5eade6a2fca0a8a`.
+The published source ZIP has SHA-256
+`1ed4f8752067ec521a0d57b96998281e04f636b8998efdbd74929dcf08634d5e`.
+
+Pages builds a documentation homepage and a separate `analyzer.html` from
+the root application. The hosted demo loads the bundled synthetic topology
+fixture. The versioned download uses pinned W2UI CDN assets and includes
+Wasmoon 1.16.0 JS, WASM and notices. The optional existing offline builder
+embeds local W2UI assets and disables Wasmoon in that edition.
+
+## Script and style boundaries
+
+| Original block order | Runtime and dependency |
+| --- | --- |
+| W2UI stylesheet link and 21 style blocks | Ordered cascade across the head and body. Named overrides cover professional UI, analysis, details, narrow settings and mobile. |
+| `core` | Classic inline script. Parsing, indexed data, filters, protocol models and transport reassembly are shared with the main module and worker contexts. |
+| `jsDissectorCore`, `luaPort`, `luaIR` | Classic inline scripts in this order. They establish shared bindings used by the UI and various plugin paths. |
+| `wasmoonLicense`, `wasmoonEmbeddedJS`, `wasmoonEmbeddedWASM`, `luaWorker` | Inert script bodies. The runtime reads the embedded assets and worker text on demand. |
+| Application module | Browser module with pinned W2UI imports. Creates the UI, worker URLs and runtime services using the previous shared bindings. |
+
+The module builds worker programs from DOM script text: indexing uses its own
+worker body, decoding combines core and JS dissectors, column and bitmap
+benchmarks embed core, and TCP background analysis copies core. Plugin
+execution and debugging combine core, JS and Lua runtime text as applicable.
+Wasmoon execution and source validation use the Lua worker body with
+runtime asset URLs. The JS source location check also has a worker path.
+Each generated program needs its own bindings in its worker context.
+
+Test launchers, browser coverage, extraction-based Node tests, the documentation
+renderer, Pages, the offline builder and package verification consume the
+root HTML or its script markers. The first source publication preserves the
+entire byte layout, including ordering, script attributes and line offsets.
+
+## First build
+
+```sh
+node tools/build.mjs --check
+node tools/build.mjs --target single --out reports/build/review/index.html
+```
+
+The build reads the HTML template and ordered fragment lists under `src/`.
+It requires Node and local source files. Choose a fresh output path.
+The root HTML remains the checked compatibility artifact for the existing
+tests and distribution tools. Smoke CI checks its bytes against a fresh
+in-memory build. An external three-file web target requires separate
+browser and worker parity validation.
+
+## Initial measurements
+
+Reference commit `65624e9`, Windows 10 build 19045, Intel Core i5-3340M
+(four logical processors), Node 24.11.1, Python 3.12.10 and Chromium
+143.0.7499.4. Chromium used the verified local W2UI 2.0.0 assets. Each
+scenario used one warm-up process and five measured processes without coverage.
+
+| Scenario | Median | Min to max |
+| --- | ---: | ---: |
+| Industrial timing, 380,000 predecoded observations | 909.40 ms | 805.69 to 1,037.46 ms |
+| SDU indexing, 100,000 synthetic frames | 4,677.73 ms | 4,138.08 to 6,410.47 ms |
+| SDU cold filter | 1,273.29 ms | 963.57 to 1,760.99 ms |
+| SDU warm filter | 1,307.82 ms | 928.23 to 1,869.24 ms |
+| Chromium with real W2UI, 10,000 synthetic frames, wall-clock load | 1,089.14 ms | 1,019.37 to 1,396.40 ms |
+
+Both configured decode workers were active in all five measured browser runs.
+Local raw reports are under `reports/modular-baseline/`. Reproduce the
+individual samples with:
+
+```sh
+node --expose-gc tests/industrial-timing-benchmark.mjs
+node --expose-gc tests/sdu-performance-rc108.mjs 100000 4
+python tests/sdu-performance-rc108-browser.py --assets upstream-w2ui --counts 10000 --sdus 4
+```
+
+The first two rows are engine measurements. Browser load includes the
+test workflow with real W2UI. Full performance acceptance still requires
+controlled A/B runs for the future web artifact, representative large
+capture imports, UI interactions and sustained live resource measurements.

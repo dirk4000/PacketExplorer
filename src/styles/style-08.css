@@ -1,0 +1,197 @@
+
+/* Reachable menus and readable packet panes on narrow and short screens. */
+#detailSwitch{display:none}
+.menuPanel{max-height:var(--menu-space,70dvh);overscroll-behavior:contain;overflow-y:auto;left:var(--menu-shift,0px)}
+.menuPanel button{flex:none}
+dialog.peWindow.peSized .peTitle h2{min-width:0;overflow-wrap:anywhere}
+#syDialog #syFoot{flex-wrap:wrap}
+#syDialog #syStatus{overflow-wrap:anywhere;min-width:0}
+#packetExportDialog.peWindow .pxBody{grid-template-columns:minmax(0,1fr)}
+#packetExportDialog.peWindow .pxBody>label:not(#pxDirectLabel){grid-template-columns:104px minmax(0,1fr)}
+#packetExportDialog.peWindow .pxBody select{min-width:0;width:100%}
+@media (max-width:850px){
+ .compactToolbar{flex-wrap:wrap}
+ .compactToolbar .profilebar select{max-width:140px}
+ .menuPanel{max-width:calc(100vw - 16px)}
+ .menuPanel button{white-space:normal;overflow-wrap:anywhere}
+}
+@media (max-width:700px){
+ body>header{gap:6px;justify-content:space-between;padding:7px 10px}
+ body>header strong{font-size:17px}
+ body>header small{font-size:0}
+ body>header small::after{content:attr(data-build);font-size:11px}
+ .compactToolbar,.filterbar{padding:6px 8px;gap:5px}
+ .compactToolbar .profilebar{gap:6px;flex:auto;justify-content:flex-end}
+ .compactToolbar .profilebar select{max-width:38vw!important}
+ .compactToolbar .topMenu summary,.compactToolbar button,.filterbar button{padding:7px 9px}
+ .compactToolbar .menuPanel button{min-height:38px;text-align:left}
+ .filterbar .filterbox{min-width:min(165px,52vw)}
+ .filterbar #filter{padding:8px 7px;font-size:13px}
+ .filterbar .quickNamed{flex:1;min-width:56px;max-width:160px}
+ .filterbar .msgToggle{white-space:nowrap;font-size:12px}
+ #split{height:14px}
+ #split:after{width:53px;height:4px}
+ #lower{height:50%;min-height:155px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:0;isolation:isolate}
+ #detailSwitch{display:flex;align-items:stretch;border:1px solid var(--line);border-bottom:0;border-radius:7px 7px 0 0;background:#f4f7fb}
+ #detailSwitch button{border:0;border-radius:0;background:transparent;flex:1;font-size:12px;font-weight:600;color:#49647c;min-height:35px;border-bottom:2px solid transparent;padding:6px}
+ #detailSwitch button[aria-pressed=true]{color:#115da7;background:white;border-color:#126ac2}
+ #lower .panel{grid-area:2/1;border-radius:0 0 6px 6px}
+ #lower .panel h3{display:none}
+ #lower[data-pane=fields] #bytePane,#lower[data-pane=bytes] #fieldPane{visibility:hidden;pointer-events:none}
+ #detailSwitch small{font-size:11px;font-weight:400;margin-left:4px}
+ #lower .detailTools{padding:4px 6px}
+ #lower .detailTools button{height:31px;width:31px}
+ #lower .detailTools input{height:31px}
+ #lower #hex{font-size:11.5px}
+ .workspace{padding:6px}
+ .status{padding:5px 8px;min-height:25px;flex:none}
+ .status #message{min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+ #syDialog #syFoot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:8px 12px 12px}
+ #syDialog #syFoot button{min-height:34px;white-space:normal;padding:5px}
+ #syStatus{grid-column:1/-1;max-height:56px;overflow:auto}
+ #syDialog #syBody{padding:8px 12px}
+ #syDialog #syBody :is(label,input,select){max-width:100%;min-width:0;flex-wrap:wrap}
+ #settingsDialog #settingsBody .settingRow{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #settingsDialog #settingsBody .settingRow>*{min-width:0;max-width:100%}
+ #settingsDialog #settingsBody .settingRow button{white-space:normal}
+ #settingsDialog #settingsBody .virtualRow{grid-template-columns:minmax(0,1fr)}
+ #settingsDialog #settingsBody .virtualRow>*{grid-column:1}
+ #settingsDialog .settingsFoot{row-gap:5px}
+ #settingsDialog #settingsError:not(:empty){flex-basis:100%;order:-1;overflow:auto;max-height:75px}
+ #packetExportDialog.peWindow .pxBody>label:not(#pxDirectLabel){grid-template-columns:minmax(0,1fr);gap:6px}
+ #packetExportDialog.peWindow select{padding:7px}
+ #packetExportDialog.peWindow .actions{flex-wrap:wrap}
+ #scopeDialog.peWindow{padding:4px}
+ #scopeDialog .scope-body>*{flex-shrink:0}
+ #scopeDialog .scope-footer{gap:6px;padding-right:6px}
+ #scopeDialog .scope-footer button{white-space:normal}
+ #scopeDialog .scope-shell h2{gap:6px}
+ #scopeDialog .scope-panel :is(input,select){min-width:0;max-width:100%}
+ .peWindow .peTitle h2,.peWindow h2.peTitle,#packetExportDialog.peWindow .peTitle h2{font-size:16px;flex:1;min-width:0;overflow-wrap:anywhere}
+ .peWindow .peTitle{gap:6px}
+ .peWindow .peTitle button{padding:6px 9px;min-height:32px}
+ .peWindow .peTitle button.peMax{width:34px;height:34px}
+ #packetCommentDialog.peWindow:not(.peSized){height:min(460px,94dvh)!important}
+ #packetCommentDialog.peWindow{padding:14px}
+ #helpDialog.peWindow .helpHead>div{flex:1;min-width:0}
+ #helpDialog .helpLayout{display:flex;flex-direction:column;min-height:0}
+ #helpDialog .helpSide{flex:none;padding:7px 9px;gap:6px;border:0;border-bottom:1px solid var(--line)}
+ #helpDialog .helpNav{flex-direction:row;overflow-x:auto;gap:4px}
+ #helpDialog .helpNav button{flex:none;white-space:nowrap;padding:7px 9px}
+ #helpDialog .helpArticle{flex:1;min-height:0;padding:12px 14px}
+ #helpDialog .helpFooter{padding-right:18px}
+ #luaDebuggerDialog.peWindow .dashHead h2{flex:0 0 auto}
+}
+@media (max-width:420px){
+ #luaDebuggerDialog.peWindow .dashHead{display:grid;grid-template-columns:1fr auto auto;gap:4px 8px}
+ #luaDebuggerDialog.peWindow #luaDebuggerStatus{grid-row:2;grid-column:1/-1;border-left:0;padding:0;line-height:1.4}
+ #luaDebuggerDialog.peWindow .debuggerLocation label:first-child{width:100%;flex:1 0 100%}
+ #luaDebuggerDialog.peWindow #luaDebuggerFile{flex:1;max-width:calc(100% - 55px)}
+ #luaDebuggerDialog.peWindow .watchHead{gap:7px}
+ #luaDebuggerDialog.peWindow .luaMemoryTools label{min-width:0;max-width:100%}
+ #luaDebuggerDialog.peWindow #luaDebuggerMemoryStatus{flex-basis:100%;font-size:11px}
+ #settingsDialog.peWindow .settingsHead{padding:7px 12px}
+ #settingsDialog.peWindow #settingsCategory{padding-left:9px;overflow-wrap:normal}
+ #settingsDialog.peWindow .settingsFoot{gap:4px;padding:8px 14px 8px 6px}
+ #settingsDialog.peWindow .settingsFoot button{padding:7px 6px;font-size:12px}
+ .peWindow .peTitle{flex-wrap:wrap}
+}
+@media (max-height:530px),(max-width:700px){
+ body{overflow-y:auto}
+ body>.workspace{flex:1 0 300px;min-height:300px}
+ body>.workspace #grid{min-height:100px}
+ body>.workspace #lower{min-height:150px;max-height:calc(100% - 114px)}
+ body>header,body>.toolbar,body>.filterbar,body>.pages,body>.status{flex-shrink:0}
+ #ctDialog.peWindow,#mxDialog.peWindow,#fpDialog.peWindow,#ptDialog.peWindow,#topoDialog.peWindow,#anDialog.peWindow,#coDialog.peWindow,#syDialog.peWindow,#customDialog.peWindow{overflow:auto!important}
+ #ctDialog #ctShell,#mxDialog #mxShell,#fpDialog #fpShell,#ptDialog #ptShell,#topoDialog #topoShell,#anDialog #anShell,#coDialog #coShell,#syDialog #syShell{min-height:470px}
+ .peWindow .dashHead,.peWindow .analysisTools{flex-shrink:0}
+ #settingsDialog.peWindow .settingsNav{overscroll-behavior:contain}
+}
+@media (max-height:460px){
+ #settingsDialog.peWindow :is(.settingsHead,.settingsFoot),#luaDebuggerDialog.peWindow .dashHead{padding:4px 12px;min-height:40px}
+ #settingsDialog .settingsContent{padding:8px 12px}
+ #settingsDialog.peWindow .pluginSubtabs{margin-top:-8px;padding-top:0}
+ #settingsDialog.peWindow .pluginSubtabs button{padding:7px}
+ #settingsDialog.peWindow .settingsFoot{padding-right:22px}
+ #scopeDialog.peWindow{padding:0 6px}
+ #scopeDialog .scope-shell h2{font-size:15px}
+ #scopeDialog #scopeProgress{max-height:32px;overflow:auto}
+}
+#scopeDialog .scope-shell h2.peTitle{flex:0 0 auto;flex-wrap:nowrap}
+#packetExportDialog.peWindow .peTitle h2{flex:1}
+#luaDebuggerDialog.peWindow #luaDebuggerSource{position:relative}
+@media(max-width:700px){
+ #settingsDialog #settingsBody .vfHelp,#settingsDialog .vfHelp tbody{display:block;width:100%}
+ #settingsDialog .vfHelp tr:has(th){display:none}
+ #settingsDialog .vfHelp tr:has(td){display:grid;grid-template-columns:minmax(0,1fr) 40px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+ #settingsDialog .vfHelp tr td{border:0;grid-column:1;padding:3px 6px;overflow-wrap:anywhere}
+ #settingsDialog .vfHelp tr td:first-child{font-weight:600}
+ #settingsDialog .vfHelp tr td:last-child{grid-row:1/4;grid-column:2;padding:0}
+ #settingsDialog .vfHelp tr td button{width:36px;height:36px;padding:0}
+ #luaDebuggerDialog.peWindow .luaMemoryHex{font-size:clamp(10px,3vw,12px);padding:8px;min-height:44px}
+ #luaDebuggerDialog.peWindow .luaDebuggerToolbar{padding:7px;gap:6px}
+ #luaDebuggerDialog.peWindow .luaDebuggerToolbar button{padding:7px 8px}
+ #luaDebuggerDialog.peWindow #luaDebuggerContinue{margin-left:0}
+ #luaDebuggerDialog.peWindow #luaDebuggerStack button{min-height:34px}
+ #luaDebuggerDialog.peWindow .luaDebuggerLine{min-height:25px}
+ #luaDebuggerDialog.peWindow .luaDebuggerLine button{min-height:25px}
+ #luaDebuggerDialog.peWindow :is(.luaDebuggerToolbar,.debuggerLocation,summary,.memoryWatchLink){scroll-margin-top:96px}
+ #luaDebuggerDialog.peWindow .luaDebuggerLayout{flex-basis:550px}
+ #luaDebuggerDialog.peNarrow .luaDebuggerVars{height:345px}
+}
+
+/* RC75: shared dialog chrome; retain each dialog's own grid geometry. */
+dialog{color:var(--ink);max-width:calc(100vw - 12px);max-height:calc(100dvh - 12px)}
+dialog .dashHead{min-width:0;gap:8px;align-items:center}
+dialog .dashHead h2{min-width:0;font-size:18px;line-height:1.3;overflow-wrap:anywhere;flex:1}
+dialog .dashHead button{flex:none}
+dialog .analysisTools,dialog .timelineTools,dialog .dashControls{min-width:0;gap:8px;flex-shrink:0}
+dialog :is(.analysisTools,.timelineTools,.dashControls) label{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%;flex-wrap:wrap}
+dialog :is(.analysisTools,.timelineTools,.dashControls) :is(input,select,button){min-width:0;max-width:100%;min-height:30px}
+dialog :is(.analysisTools,.timelineTools,.dashControls) input[type=search]{min-width:min(160px,100%)}
+dialog :is(button,input,select,textarea,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+dialog :is(.analysisTools,.timelineTools,.dashControls) button:disabled{opacity:.55}
+dialog.analysisDialog>p{margin:4px 0;line-height:1.45}
+dialog.analysisDialog>pre{overflow-wrap:anywhere}
+dialog [hidden]{display:none!important}
+#tcpPerfDialog{width:min(1480px,97vw);height:min(880px,94dvh);padding:0!important;overflow:hidden!important;background:#f5f8fb}
+#tcpPerfDialog[open]{gap:0;display:flex;flex-direction:column}
+#tcpPerfDialog>.dashHead{padding:10px 16px;background:white;border-bottom:1px solid var(--line);margin:0;flex:none}
+.tcpPerfBody{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;overflow:auto;padding:12px;gap:12px}
+.tcpPerfStreams,.tcpPerfInspect{background:white;border:1px solid var(--line);border-radius:8px;min-width:0;padding:12px;display:flex;flex-direction:column;gap:8px}
+.tcpPerfStreams{flex:1 0 220px;min-height:220px}
+.tcpPerfInspect{flex:2 0 405px;min-height:405px}
+.tcpPerfToolbar{gap:8px 14px!important}
+#tcpPerfSearch{flex:1;min-width:160px}
+#tcpPerfSummary{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+#tcpPerfGrid{flex:1;min-height:144px;position:relative;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.tcpPerfSelection{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.tcpPerfSelection h3{margin:0;font-size:14px;min-width:0;overflow-wrap:anywhere}
+.tcpPerfDir{flex:1;min-width:0}
+#tcpPerfDirection{flex:1;width:0;min-width:120px;max-width:100%}
+.tcpPerfMeasure{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,300px);gap:12px;flex:1;min-height:0}
+.tcpPerfChart{min-width:0;min-height:0;flex:1;display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-radius:5px;padding:8px}
+#tcpPerfLegend{display:flex;flex-wrap:wrap;gap:4px 14px;min-height:17px;font-size:11px;color:var(--ink)}
+#tcpPerfLegend span{display:inline-flex;align-items:center;gap:5px}
+#tcpPerfLegend i{width:9px;height:9px;border-radius:2px;display:inline-block}
+#tcpPerfPlot{display:block;width:100%;flex:1;height:0;min-height:208px;touch-action:none}
+.tcpPerfCursorBar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.tcpPerfCursorBar small{color:var(--muted)}
+.tcpPerfStats{min-width:0;overflow:auto;background:#f7f9fc;padding:10px;border:1px solid var(--line);border-radius:5px}
+.tcpPerfStats h3{margin:0 0 8px;font-size:13px}
+#tcpPerfDetails{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;margin:0;font-size:12px;line-height:1.3}
+#tcpPerfDetails dt{color:var(--muted);overflow-wrap:anywhere}
+#tcpPerfDetails dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+#tcpPerfDetails .tcpMetricGroup{grid-column:1/-1;font-weight:650;border-top:1px solid var(--line);padding-top:7px;margin-top:3px;color:var(--ink)}
+#tcpPerfDetails .tcpMetricIssue{color:#a33c23;font-weight:650}
+#tcpPerfQuality{font-size:11px;color:#7a5531;line-height:1.45;margin:8px 0 0}
+.tcpPerfHelp{font-size:12px;color:var(--muted)}
+.tcpPerfHelp summary{cursor:pointer}
+.tcpPerfHelp small{display:block;padding:6px 0;line-height:1.5}
+#tcpPerfDialog.peNarrow .tcpPerfMeasure{grid-template-columns:minmax(0,1fr)}
+#tcpPerfDialog.peNarrow .tcpPerfInspect{flex:0 0 auto}
+#tcpPerfDialog.peNarrow #tcpPerfPlot{height:250px;flex:none}
+#tcpPerfDialog.peNarrow .tcpPerfStreams{flex:0 0 280px}
+@media(max-width:850px){.tcpPerfMeasure{grid-template-columns:minmax(0,1fr)}.tcpPerfInspect{flex:0 0 auto}#tcpPerfPlot{height:250px;flex:none}.tcpPerfStreams{flex:0 0 280px}}
+@media(max-width:560px){dialog .dashHead{flex-wrap:wrap}dialog .dashHead h2{font-size:15px}.tcpPerfBody{padding:6px;gap:8px}.tcpPerfStreams,.tcpPerfInspect{padding:8px}.tcpPerfDir{flex:1 0 100%}#tcpPerfSearch{flex:1 0 100%}}
+

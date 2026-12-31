@@ -1,0 +1,47 @@
+
+dialog.peAnalysisSurface[open]{display:flex;flex-direction:column;gap:0;overflow:hidden;padding:0;background:#f0f4f7}
+.peAnalysisSurface>.dashHead{background:white;padding:10px 15px;margin:0;flex:none;border-bottom:1px solid var(--line)}
+.peAnalysisBody{flex:1;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;padding:12px;display:flex;flex-direction:column;gap:10px}
+.peAnalysisBody>*{flex-shrink:0;min-width:0}
+.peAnalysisBody>.analysisTools{background:white;border:1px solid var(--line);border-radius:5px;padding:8px}
+.peAnalysisBody>.analysisTools input[type=search],.peAnalysisBody>.analysisTools input[id$=Search]{flex:1;min-width:min(160px,100%)}
+.peAnalysisSummary{margin:0!important;padding:8px 10px;background:#e8f1f7;border:1px solid #c7d9e5;border-radius:4px;font-size:12px;line-height:1.55;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.peAnalysisCard{background:white;border:1px solid var(--line);border-radius:6px;min-width:0;padding:10px;display:flex;flex-direction:column;gap:8px}
+.peAnalysisCard>h3,.peCardHeader>h3{margin:0;font-size:13px;font-weight:650;color:var(--ink);min-width:0;overflow-wrap:anywhere}
+.peCardHeader{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.peCardHeader button{font-size:12px;padding:5px 8px}
+.peAnalysisResultGrid{height:clamp(170px,28vh,310px);position:relative;border:1px solid var(--line);border-radius:4px;overflow:hidden;min-width:0}
+.peAnalysisColumns{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px;align-items:start;min-width:0}
+.peAnalysisColumns>section,.peAnalysisColumns>div,.peAnalysisColumns>pre{min-width:0}
+.peAnalysisCard .peDetailText{margin:0;max-height:340px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.55;background:#f5f8fa;border:1px solid var(--line);border-radius:4px}
+.peAnalysisCard canvas{display:block;max-width:100%;min-width:0}
+.peAnalysisBody>details,.peMeasurementNotes{border:1px solid var(--line);background:white;border-radius:5px;padding:8px 10px;line-height:1.5}
+.peMeasurementNotes summary,.peAnalysisBody>details summary{cursor:pointer;font-weight:600}
+.peMeasurementNotes small{display:block;padding-top:6px;color:var(--muted)}
+#unifiedTreeBytes{margin:0;font-size:12px;border:1px solid var(--line);border-radius:4px}
+#unifiedEvents{max-height:22vh!important;margin:0!important;background:#f4f8fa}
+#unifiedEvents h3{margin:0;font-size:13px}
+#unifiedEvents p{margin:4px 0}
+#txRules{min-height:90px;max-width:100%;height:100px!important}
+#txWarning{line-height:1.5;color:var(--muted)}
+#expertOverview.peExpertSurface{gap:7px;min-height:0}
+#expertOverview>.analysisTools,#expertOverview>.peMeasurementNotes{flex:none}
+#expertOverview #expertSearch{flex:1;min-width:min(150px,100%)}
+.peExpertTable{flex:1;min-height:100px;overflow:auto;border:1px solid var(--line);border-radius:5px}
+.peExpertTable table{min-width:790px;font-size:12px}
+.peExpertTable th{z-index:2;background:#eaf1f5;text-align:left;white-space:nowrap}
+.peExpertTable td{vertical-align:top}
+.peExpertTable tr:nth-child(even){background:#f6f9fb}
+.peExpertTable tr:hover td{background:#e8f2f8}
+.peExpertTable td:last-child{white-space:normal;min-width:145px}
+.peExpertTable td:last-child button{padding:4px 6px;font-size:11px;margin:1px 2px 1px 0}
+#expertAction{margin:0;min-height:0}
+#expertOverview .peMeasurementNotes{padding:5px 8px;font-size:12px}
+#expertOverview .peAnalysisSummary{flex:none}
+#tcpPerfDetails{margin-top:5px}
+#tcpPerfDialog .tcpPerfBody{gap:10px}
+#tcpPerfDialog .tcpPerfStreams,#tcpPerfDialog .tcpPerfInspect{padding:10px}
+#tcpPerfDialog .tcpPerfStats{scrollbar-gutter:stable}
+.peAnalysisSurface.peNarrow .peAnalysisColumns{grid-template-columns:minmax(0,1fr)}
+@media(max-width:850px){.peAnalysisColumns{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.peAnalysisBody{padding:7px;gap:7px}.peAnalysisCard{padding:7px}.peAnalysisSurface>.dashHead{padding:7px 10px}.peAnalysisBody>.analysisTools{padding:6px}.peAnalysisResultGrid{height:200px}.peAnalysisSummary{font-size:11px}.peExpertTable{min-height:80px}}

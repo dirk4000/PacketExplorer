@@ -1,0 +1,31 @@
+
+dialog.peWindow{box-sizing:border-box;max-width:min(100vw - 12px,100%);overscroll-behavior:contain}
+dialog.peWindow.peSized[open]{width:var(--pe-width)!important;height:var(--pe-height)!important;max-width:calc(100vw - 12px)!important;max-height:calc(100dvh - 12px)!important}
+dialog.peWindow.pePlaced[open]{position:fixed;inset:var(--pe-top) auto auto var(--pe-left);margin:0}
+dialog.peWindow.peFull[open]{border-radius:7px}
+.peWindow .peTitle{touch-action:none;cursor:move;-webkit-user-select:none;user-select:none}
+.peWindow.peFull .peTitle{cursor:default}
+.peWindow .peTitle:is(h2,h3){display:flex;align-items:center;justify-content:space-between}
+.peWindow .peTitle button.peMax{position:relative;display:grid;place-items:center;flex:none;width:31px;height:30px;padding:0;color:#455f7a;border:1px solid transparent;border-radius:6px;background:transparent;margin:0}
+.peWindow .peTitle .peMax:hover{background:#e5effa;color:#0d559d;border-color:#cddced}
+.peWindow .peTitle .peMax::before,.peWindow.peFull .peMax::after{content:"";width:13px;height:12px;border:1.5px solid currentColor;border-radius:2px;box-sizing:border-box}
+.peWindow.peFull .peMax::before{transform:translate(2px,-2px)}
+.peWindow.peFull .peMax::after{position:absolute;background:white;transform:translate(-1px,1px)}
+.peWindow .peGrip:not([hidden]){display:block;position:absolute;bottom:0;right:0;z-index:15;width:17px;height:17px;border:none;border-radius:0;padding:0;background:linear-gradient(135deg,transparent 45%,#96aabe 46% 52%,transparent 53% 62%,#96aabe 63% 69%,transparent 70%);cursor:nwse-resize;touch-action:none;-webkit-user-select:none;user-select:none}
+.peWindow .peGrip:hover,.peWindow .peGrip:focus-visible{filter:brightness(.65);outline-offset:-3px}
+.peWindow.peFull .peGrip,.peWindow .peGrip[hidden]{display:none!important}
+#settingsDialog.peWindow .settingsFoot{padding-right:22px}
+#settingsDialog.peNarrow .settingsLayout{grid-template-columns:158px minmax(0,1fr)}
+#settingsDialog.peNarrow .settingsContent{padding:12px}
+#settingsDialog.peNarrow .pluginSubtabs{margin-top:-12px}
+#settingsDialog.peNarrow .pluginRow{grid-template-columns:22px minmax(0,1fr) 10ch}
+#settingsDialog.peNarrow .pluginActions{grid-column:2/-1;justify-content:start}
+#luaDebuggerDialog.peNarrow .luaDebuggerLayout{display:flex;flex-direction:column;flex:1 0 510px;margin:0 8px}
+#luaDebuggerDialog.peNarrow .luaDebuggerSource{height:200px;flex:auto}
+#luaDebuggerDialog.peNarrow .luaDebuggerVars{height:300px;flex:auto}
+#luaDebuggerDialog.peNarrow .dashHead{gap:7px;padding:8px}
+#luaDebuggerDialog.peNarrow #luaDebuggerStatus{font-size:11px}
+#luaDebuggerDialog.peNarrow .luaDebuggerMemoryPanel{margin:8px}
+#luaDebuggerDialog.peWindow .dashHead{position:sticky;top:0;z-index:5}
+#luaDebuggerDialog.peWindow #luaDebuggerFile{max-width:min(37vw,300px)}
+@media(max-width:560px){#settingsDialog.peWindow .settingsFoot{padding-right:13px}#luaDebuggerDialog.peWindow .dashHead{flex-wrap:nowrap}#luaDebuggerDialog.peWindow .dashHead h2{font-size:15px}#luaDebuggerDialog.peWindow #luaDebuggerStatus{padding-left:6px;max-height:56px;overflow:auto}}

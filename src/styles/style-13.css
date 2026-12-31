@@ -1,0 +1,37 @@
+
+/* Intrinsic select width depends on the longest option and can exceed a mobile card.
+   Use bounded, wrapping controls; keep data-table scrolling local to its own viewport. */
+#settingsDialog #settingsPluginPanel,#settingsDialog #settingsStoragePanel,#settingsDialog #settingsBody{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#settingsDialog #settingsPluginPanel :is(.pluginSubpanel,.pluginBlock,.pluginEditor,.debugLaunch,details,.actions){min-width:0;max-width:100%;box-sizing:border-box}
+#settingsDialog #settingsPluginPanel .actions>*{min-width:0;max-width:100%;box-sizing:border-box}
+#settingsDialog #settingsPluginPanel :is(label,button,select,input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea,pre){max-width:100%;min-width:0;box-sizing:border-box}
+#settingsDialog #settingsPluginPanel :is(button,label,p,summary,code){overflow-wrap:anywhere}
+#settingsDialog #settingsPluginPanel button{white-space:normal}
+#settingsDialog .pluginRuntimeControls>label{display:flex;flex-direction:column;gap:4px;align-items:stretch;flex:1 1 190px}
+#settingsDialog .pluginRuntimeControls select{width:100%;min-width:0;max-width:100%}
+#settingsDialog #settingsPluginPanel .pluginEditor input{width:100%;display:block}
+#settingsDialog #settingsPluginPanel .pluginEditor label{display:block}
+#settingsDialog #settingsPluginPanel pre{white-space:pre-wrap;overflow-wrap:anywhere}
+#settingsDialog #storageControls label{flex-wrap:wrap;min-width:0;max-width:100%}
+#settingsDialog #storageControls :is(select,input){min-width:0;max-width:100%}
+#settingsDialog #settingsBody .settingTop>*{min-width:0;max-width:100%}
+#settingsDialog #settingsBody :is(.psColumnPicker,.psColumnPanel){min-width:0;max-width:100%}
+#settingsDialog.peNarrow .pluginSubtabs{gap:4px}
+#settingsDialog.peNarrow .pluginSubtabs button{flex:1 1 0;min-width:0;padding:8px 4px;white-space:normal}
+@media(max-width:560px){
+ #settingsDialog #settingsPluginPanel .pluginSubtabs{gap:4px;flex-wrap:wrap}
+ #settingsDialog #settingsPluginPanel .pluginSubtabs button{flex:1 1 0;min-width:0;padding:7px 4px}
+ #settingsDialog #settingsPluginPanel .pluginBlock,#settingsDialog #settingsPluginPanel .pluginEditor,#settingsDialog #settingsPluginPanel .debugLaunch,#settingsDialog #settingsPluginPanel .pluginSubpanel>details{padding:10px;min-width:0}
+ #settingsDialog .pluginRuntimeControls>label{flex:1 1 100%;width:100%}
+ #settingsDialog .pluginRuntimeControls>button{flex:1 1 120px}
+ #settingsDialog #settingsPluginPanel .pluginRow{grid-template-columns:22px minmax(0,1fr) minmax(0,8ch);gap:5px}
+ #settingsDialog #settingsPluginPanel .pluginActions{grid-column:1/-1}
+ #settingsDialog #settingsPluginPanel .pluginSize{white-space:normal;overflow-wrap:anywhere}
+ #settingsDialog #settingsPluginPanel .pluginActions button{flex:1 1 auto}
+ #settingsDialog #settingsPluginPanel .debugLaunch>*{min-width:0;max-width:100%}
+ #settingsDialog #settingsPluginPanel .debugLaunch button{flex:1 1 100%}
+ #settingsDialog #settingsBody .psColumnSearchRow input{min-width:0!important}
+ #settingsDialog #settingsBody .psColumnProperties{grid-template-columns:minmax(0,1fr)}
+ #settingsDialog #storageControls label:has(select){align-items:stretch;flex-direction:column}
+ #settingsDialog #storageControls select{width:100%}
+}

@@ -1,0 +1,77 @@
+
+#peMobileActions,.peTouchPan,.peIcon,#peFocusReveal{display:none}
+@media (max-width:700px), (pointer:coarse) and (max-height:530px){
+ body>header{gap:6px;flex-wrap:wrap}
+ body>header .right{display:none}
+ body.pe-mobile-has-capture>header small{display:none}
+ body.pe-mobile-has-capture>header strong{font-size:15px}
+ #peMobileActions{display:flex;gap:4px;margin-left:auto}
+ .peIcon{display:block;width:21px;height:21px;flex:none;pointer-events:none}
+ .peDesktopLabel{display:none}
+ #peMobileActions button{position:relative;display:grid;place-items:center;width:40px;height:40px;padding:0;background:#28445d;border:1px solid #6c8499;color:white}
+ #peMobileFileCount:not([hidden]){position:absolute;top:2px;right:2px;min-width:14px;max-width:28px;height:15px;padding:0 2px;border-radius:8px;background:#e8f2ff;color:#183d60;font:600 10px/15px system-ui;text-align:center;pointer-events:none}
+ .compactToolbar #open,.compactToolbar #gotoFrame,.compactToolbar #help,.filterbar #apply,.filterbar #filterReferenceOpen,.filterbar #reset{display:grid;place-items:center;min-width:36px;width:36px;height:40px;padding:0;flex:none}
+ .filterbar .filterLabel{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .filterbar .quickNamed{flex:0 1 64px;width:64px;min-width:52px;max-width:100%;height:40px;padding:4px}
+ .filterbar #reset{font-size:22px;line-height:1}
+
+ #peMobileActions button[aria-expanded=true]{background:#e8f2ff;color:#183d60}
+ body.pe-mobile-menu-closed>#peToolbar{display:none}
+ body:not(.pe-mobile-files-open)>#files{display:none}
+ body:not(.pe-mobile-details-open)>.workspace>#split,body:not(.pe-mobile-details-open)>.workspace>#lower{display:none}
+ body>.workspace{flex:1 1 0;min-height:120px}
+ body.pe-mobile-details-open>.workspace{min-height:145px}
+ body.pe-mobile-details-open>.workspace #grid{min-height:44px}
+ body.pe-mobile-details-open>.workspace #lower{min-height:85px;max-height:calc(100% - 62px);height:60%;flex:0 0 auto}
+ body.pe-mobile-details-open>.workspace #split{height:18px;min-height:18px}
+ body.pe-mobile-details-open>.workspace #split:after{width:64px;height:5px}
+ body.pe-mobile-focus:not(.pe-mobile-chrome-open)>header,body.pe-mobile-focus:not(.pe-mobile-chrome-open)>#peToolbar,body.pe-mobile-focus:not(.pe-mobile-chrome-open)>.filterbar,body.pe-mobile-focus:not(.pe-mobile-chrome-open)>#files,body.pe-mobile-focus:not(.pe-mobile-chrome-open)>#packetNavigation,body.pe-mobile-focus:not(.pe-mobile-chrome-open)>.status{display:none}
+ body.pe-mobile-focus>#peFocusReveal{display:flex;width:100%;height:18px;min-height:18px;padding:0;border:0;border-radius:0;background:#142d40;align-items:center;justify-content:center;flex:none;touch-action:none}
+ #peFocusReveal span{width:45px;height:4px;border-radius:4px;background:#a5b7c8}
+ #peMobileFocus[aria-pressed=true]{background:#e8f2ff;color:#183d60}
+ body.pe-mobile-focus>.workspace{padding:2px 4px}
+ .w2ui-grid .w2ui-resizer{min-width:12px;touch-action:none}
+ .w2ui-grid .w2ui-grid-columns td[col]{touch-action:pan-y}
+
+ .filterbar{flex-wrap:wrap}
+ .filterbar .msgToggle{display:none}
+ .filterbar #filter{font-size:16px}
+ .filterbar .filterbox{flex:1 1 0;min-width:100px}
+ #lower{min-width:0;height:50%;min-height:120px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:0;isolation:isolate}
+ #detailSplit{display:none}
+ #detailSwitch{display:flex;align-items:stretch}
+ #detailSwitch button{flex:1;min-height:34px}
+ #lower .panel{grid-area:2/1}
+ #lower .panel h3{display:none}
+ #lower[data-pane=fields] #bytePane,#lower[data-pane=bytes] #fieldPane{visibility:hidden;pointer-events:none}
+ #topoDialog.peWindow{width:calc(100vw - 8px)!important;max-width:calc(100vw - 8px)!important;height:calc(100dvh - 8px)!important;max-height:calc(100dvh - 8px)!important;overflow:hidden!important}
+ #topoDialog #topoShell{min-height:0;height:100%}
+ #topoShell .dashHead{padding:5px 8px;gap:4px}
+ #topoTools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px;padding:4px 6px;flex:none}
+ #topoTools select,#topoTools input{width:100%;min-width:0;min-height:32px;padding:4px 6px}
+ #topoTools label{display:flex;align-items:center;gap:4px;white-space:nowrap;font-size:11px}
+ #topoTools label select{width:auto;flex:1;min-width:0}
+ #topoMain{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+ #topoMain[data-details=open]{grid-template-rows:minmax(0,1fr) minmax(64px,36%)}
+ #topoWork{padding:4px;min-height:0}
+ #topoDetail{border-left:0;border-top:1px solid var(--line);padding:7px 10px;min-height:0}
+ #topoGraphNote{padding:3px 1px;font-size:10px;line-height:1.2}
+ #topoGraphControls button{min-width:34px;height:32px}
+ #topoGraphBar{gap:3px;flex-wrap:wrap}
+ #topoGraphNote{flex:1 1 100%;padding-bottom:0}
+ #topoGraphControls{margin-left:auto}
+ #topoFooter{padding:4px 6px;gap:4px;flex:none}
+ #topoCount{font-size:10px;padding:2px 0;flex:1 0 100%;line-height:1.2}
+ #topoFooter button,#topoDetailToggle{display:grid;place-items:center;min-width:36px;width:36px;height:34px;padding:0;flex:none}
+ .tlRow{grid-template-columns:minmax(76px,29%) minmax(0,1fr)}
+ .tlLabel{overflow-wrap:anywhere;padding:4px}
+ .tlRow canvas,.dashCard canvas,#ctCanvas{touch-action:pan-y!important}
+ .dashCharts{grid-template-columns:minmax(0,1fr)}
+ .dashCard{min-width:0}
+ .dashCard canvas{width:100%;height:auto}
+ #timelineDialog,#dashboardDialog{max-height:94dvh;min-width:0;width:calc(100vw - 12px);padding:8px;overflow:auto}
+ #timelineDialog .timelineTools,#dashboardDialog .dashHead{gap:4px}
+ #timelineDialog button,#dashboardDialog button{min-height:34px}
+ .peTouchPan:not([hidden]){display:block;width:100%;height:34px;flex:none;margin:0;accent-color:#2875b9;touch-action:pan-x}
+ .timePan:not([aria-disabled=true]){height:28px;min-height:28px;touch-action:pan-x}
+}
