@@ -92,6 +92,14 @@ with tempfile.TemporaryDirectory() as td, sync_playwright() as pw:
    assert str(e['width']) in widthrow.inner_text(),widthrow.inner_text()
    widthrow.click();p.wait_for_function("document.querySelectorAll('#hex .marked').length===8")
    assert sorted(set(p.locator('#hex .marked').evaluate_all('nodes=>nodes.map(n=>Number(n.dataset.offset))')))==[26,27,28,29]
+   # W2UI's default Delete shortcut opens a modal for selected rows.
+   # The protocol detail grid is read-only and must retain the byte selection.
+   before_delete=tree.locator('tr[recid]').count()
+   p.locator('#grid_packetDetails_focus').focus()
+   p.keyboard.press('Delete')
+   assert not tree.locator('.w2ui-message').count()
+   assert tree.locator('tr[recid]').count()==before_delete
+   assert sorted(set(p.locator('#hex .marked').evaluate_all('nodes=>nodes.map(n=>Number(n.dataset.offset))')))==[26,27,28,29]
    p.locator('#detailSearch').fill('')
    # Read the hex pane DOM, keeping the first occurrence of each offset (before its ASCII twin).
    actual_hex=p.locator('#hex').evaluate("el=>{const m=new Map();for(const n of el.querySelectorAll('[data-offset]'))if(!m.has(n.dataset.offset))m.set(n.dataset.offset,n.textContent);return [...m.entries()].sort((a,b)=>Number(a[0])-Number(b[0])).map(x=>x[1]).join('')}")

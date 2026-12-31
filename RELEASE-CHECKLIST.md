@@ -1,6 +1,7 @@
 # v0.14.0 - community development
 
 - [x] Portable build assembles the community source tree.
+- [x] Cancel W2UI Delete in the read-only Protocol Fields grid; preserve rows and byte selection.
 - [ ] Review the illustrated training and documentation Pages artifact.
 - [ ] Qualify the exact v0.14.0 build before publication.
 - [ ] Obtain explicit publication approval.
