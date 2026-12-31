@@ -24,22 +24,22 @@
     "styles/style-08.css"
   ],
   "style-09": [
-    "styles/style-09.css"
+    "styles/professional-ui.css"
   ],
   "style-10": [
-    "styles/style-10.css"
+    "styles/professional-analysis.css"
   ],
   "style-11": [
-    "styles/style-11.css"
+    "styles/protocol-details.css"
   ],
   "style-12": [
     "styles/style-12.css"
   ],
   "style-13": [
-    "styles/style-13.css"
+    "styles/narrow-settings.css"
   ],
   "style-14": [
-    "styles/style-14.css"
+    "styles/mobile.css"
   ],
   "style-15": [
     "styles/style-15.css"
@@ -87,6 +87,8 @@
     "workers/lua-worker.js"
   ],
   "application": [
-    "ui/application.js"
+    "ui/application.js",
+    "debugger/debugger-ui.js",
+    "ui/after-debugger.js"
   ]
 }
