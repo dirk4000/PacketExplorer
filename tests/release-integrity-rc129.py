@@ -23,12 +23,33 @@ with tempfile.TemporaryDirectory() as tmp:
         for n,data in with_data:
             if n!='README.md':z.writestr(n,data)
     rejects(lambda:verify_zip(incomplete),'Manifest file list mismatch')
-    for name in ('.github/workflows/test.yml','shim.lua','PacketExplorer-WebSocket-Server.py'):
-        f=src/name;f.parent.mkdir(parents=True,exist_ok=True);f.write_text('source')
-    before=suite_digest(src);results=src/'tests/results';results.mkdir();(results/'runtime.json').write_text('first')
-    assert suite_digest(src)==before
-    (results/'runtime.json').write_text('second');assert suite_digest(src)==before
-    (src/'tests/test.txt').write_text('changed');assert suite_digest(src)!=before
+    suite_inputs = {
+        '.gitattributes': 'src/** -text',
+        '.github/workflows/test.yml': 'name: Smoke',
+        '.github/workflows/reference-validation.yml': 'name: Reference',
+        'shim.lua': '-- shim',
+        'PacketExplorer-WebSocket-Server.py': '# capture server',
+        'src/build-manifest.json': '{"core":["core/example.js"]}',
+        'src/core/example.js': '// application source',
+        'tools/build.mjs': '// builder',
+        'tests/test.txt': 'fixture',
+    }
+    for name, content in suite_inputs.items():
+        path = src / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding='utf-8')
+    baseline = suite_digest(src)
+    runtime_report = src / 'tests/results/runtime.json'
+    runtime_report.parent.mkdir()
+    for content in ('first', 'second'):
+        runtime_report.write_text(content, encoding='utf-8')
+        assert suite_digest(src) == baseline
+    for name, content in suite_inputs.items():
+        path = src / name
+        path.write_text(content + '\nchanged', encoding='utf-8')
+        assert suite_digest(src) != baseline, name
+        path.write_text(content, encoding='utf-8')
+        assert suite_digest(src) == baseline, name
     # Structure and identity only; synthetic test reports are not release evidence.
     identity=build_identity();browser=t/'browser.zip';required=['one','two'];mk=lambda name:{'name':name,'status':'PASS','exit_code':0,'log':name+'.log'}
     base={**identity,'requested':required,'results':[mk(n) for n in required],'setup':[mk('chromium-preflight'),mk('setup-w2ui-assets')],'not_run':[],'counts':{'PASS':2,'FAIL':0,'TIMEOUT':0,'ERROR':0}}
