@@ -191,11 +191,83 @@ The screenshot was taken mid-replay with a test-assigned loopback port.
 
 ![Live WebSocket dialog during replay with complete packets, backlog and browser receive-to-grid statistics](docs/images/training/live-capture.png)
 
-## Final exercise
+## Core course exercise
 
 Export the filtered TRDP capture from lab 6. Reopen it and recreate the
 seven-link topology from lab 2. Write down the filter, one directed link,
 its packet count and the file you analyzed. This is enough information for
 another trainee to reproduce your observation.
+
+Continue with the advanced labs to preserve an investigation, inspect a
+decoded field across time, and share a custom decoder test vector.
+
+<a id="lab-workspace"></a>
+
+## 9. Restore an investigation from a workspace
+
+**Question.** Can another analyst reopen the same view and see your finding?
+
+1. Load [topology-demo.pcap](examples/topology-demo.pcap) and apply `trdp`.
+2. Right-click frame 1, choose **Add packet comment**, enter
+   `Training: cyclic traffic from PLC-A` and save it.
+3. Choose **File ? Analysis workspace (ZIP)**. Save the archive, then open the analyzer in a
+   separate browser profile or private window. Use **Open files** to open the ZIP.
+4. Review the bundle, keep the workspace entries selected and confirm the
+   restore. In the new view, right-click frame 1 and choose **Edit packet
+   comment** to read the annotation.
+
+**Check.** The restored capture contains 440 physical packets. The
+`trdp` filter shows 416 matches and frame 1 still has the comment. A workspace
+can contain raw captures and plugin sources. Review the contents before
+sharing and restore trusted workspaces in a disposable session if it already
+contains an investigation you want to keep.
+
+![Workspace import preview showing the contents of the synthetic investigation](docs/images/training/workspace-import.png)
+
+![Restored packet comment on frame 1 with the TRDP filter still applied](docs/images/training/workspace-restored.png)
+
+<a id="lab-signals"></a>
+
+## 10. Plot a decoded field in Signal Timeline
+
+**Question.** How does the sequence counter evolve for one cyclic stream?
+
+1. Load [topology-demo.pcap](examples/topology-demo.pcap). Apply
+   `trdp.comid == 1001`.
+2. Choose **Signals ? Signals** to open Signal Timeline, then choose **? Signals**
+   in the dialog. Add a signal with field `trdp.sequence` and title
+   **TRDP sequence**. Leave the unit empty and use the line style.
+3. Save the settings and reopen Signal Timeline if needed. Click the plot
+   with **Cursor A** selected, then move the cursor and read the selected
+   sample. Compare its capture time with the packet list.
+
+**Check.** The track contains 120 samples with sequence values 0 to 119.
+The plotted samples come from
+the filtered view, so applying a different ComID can change or empty the
+track. A plot shows the observed field values and timestamps per capture.
+
+![TRDP sequence plotted on the shared time axis with Cursor A selected](docs/images/training/signal-timeline.png)
+
+<a id="lab-designer"></a>
+
+## 11. Share a Protocol Designer test vector
+
+**Question.** How can a contributor reproduce a decoder expectation without
+a capture file?
+
+1. Open **Protocol Designer** from **Tools** and choose **+ New**.
+   The new draft has one `UINT8` field named `value` at payload offset 0.
+2. Open **Test & generate**, enter `2A` in the hex payload field and select
+   **Decode**. Locate the field ending in `.value`.
+3. Choose **Save test vector**. Then choose **Check test vector** and reopen the
+   downloaded JSON to verify that the schema and expected output agree.
+
+**Check.** The byte `2A` decodes to decimal 42. The test vector check shows
+**PASS** with no differences. This lab uses a local draft and synthetic bytes.
+You can close the designer after the check.
+
+![Protocol Designer showing hexadecimal 2A decoded as decimal 42](docs/images/training/protocol-decode.png)
+
+![Protocol Designer showing the successful test-vector check for a one-byte UINT8 payload](docs/images/training/protocol-designer.png)
 
 [Browser screenshot provenance](docs/images/training/provenance.json)

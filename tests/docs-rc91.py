@@ -52,12 +52,15 @@ for f in data['figures']:
             assert struct.unpack('>II', original[16:24]) == (1840,1060)
 course, user_guide = pages[site/'TRAINING.html'], pages[site/'USER-GUIDE.html']
 labs = {i for i in course.ids if i.startswith('lab-')}
-assert labs == {'lab-capture','lab-topology','lab-timing','lab-transactions','lab-opcua','lab-export','lab-plugins','lab-live'}
+assert labs == {'lab-capture','lab-topology','lab-timing','lab-transactions','lab-opcua','lab-export','lab-plugins','lab-live','lab-workspace','lab-signals','lab-designer'}
 assert all(f'TRAINING.html#{lab}' in user_guide.links for lab in labs)
 assert 'USER-GUIDE-HISTORY.html' in user_guide.links
 training_images = site/'docs/images/training'
 training_provenance = json.loads((training_images/'provenance.json').read_text(encoding='utf-8'))
-assert len(training_provenance['screenshots']) == 11
+training_links = {link for link in course.links if link.startswith('docs/images/training/') and link.endswith('.png')}
+recorded_links = {f"docs/images/training/{item['file']}" for item in training_provenance['screenshots']}
+assert len(training_provenance['screenshots']) == len(recorded_links) == 16
+assert training_links == recorded_links
 for record in training_provenance['screenshots']:
     image = training_images/record['file']
     assert f"docs/images/training/{image.name}" in course.links

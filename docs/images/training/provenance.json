@@ -72,6 +72,36 @@
       "fixture": "examples/s7comm.pcap",
       "test": "tests/analysis-dialogs-rc93-browser.py",
       "sha256": "2e14e215183c06ff3159fd7125a53d72cdc9f0a09120eba9d279d9805b978532"
+    },
+    {
+      "file": "workspace-import.png",
+      "fixture": "examples/topology-demo.pcap",
+      "sha256": "65fdd8aab21e2edeb0e6a07a47d408ce0c8f0dc4f32f64f58dcd14a13e35e621",
+      "test": "tests/doc-screenshots.py"
+    },
+    {
+      "file": "workspace-restored.png",
+      "fixture": "examples/topology-demo.pcap",
+      "sha256": "3fb14691d400dfbeeac3991049bda47b35e1c48aa0f1ec6568e5e41efec814d8",
+      "test": "tests/doc-screenshots.py"
+    },
+    {
+      "file": "signal-timeline.png",
+      "fixture": "examples/topology-demo.pcap",
+      "sha256": "d5734396ae44834a2bccb63744e652f20f42139f6928b65b3015e9a18cb83833",
+      "test": "tests/doc-screenshots.py"
+    },
+    {
+      "file": "protocol-decode.png",
+      "fixture": null,
+      "sha256": "463157a5421c46696a86fab64c920f7465004cb792b31fbc533afc4a51bab8c6",
+      "test": "tests/doc-screenshots.py"
+    },
+    {
+      "file": "protocol-designer.png",
+      "fixture": null,
+      "sha256": "11d84a555290296781b2d183bd45f240ad74946e6d88b3f7d6c09f001875980a",
+      "test": "tests/doc-screenshots.py"
     }
   ]
 }

@@ -16,7 +16,7 @@ assert js.is_file() and css.is_file(),'Real W2UI distribution is required'
 assert b'w2ui 2.0.0' in js.read_bytes()[:2048].lower(), 'Unexpected W2UI asset'
 args.out.mkdir(parents=True,exist_ok=False)
 source=(root/'index.html').read_text(encoding='utf-8');version=re.search(r'data-build="([^"]+)"',source).group(1)
-html=source.replace('https://cdn.jsdelivr.net/npm/w2ui@2.0.0/','http://localhost/w2ui/').replace('</script></body></html>','''\nwindow.docSmoke={get packets(){return packets},get busy(){return busy},get view(){return view},get debug(){return luaDebuggerState},get luaIR(){return luaIR},get plugins(){return plugins},get ct(){return ctModel},get topology(){return topoModel},get cursor(){return liveCursor},get loading(){return liveLoading},get latency(){return liveLatency},analysisFilter,selectPacket};\n</script></body></html>''')
+html=source.replace('https://cdn.jsdelivr.net/npm/w2ui@2.0.0/','http://localhost/w2ui/').replace('</script></body></html>','''\nwindow.docSmoke={get packets(){return packets},get busy(){return busy},get view(){return view},get debug(){return luaDebuggerState},get luaIR(){return luaIR},get plugins(){return plugins},get ct(){return ctModel},get topology(){return topoModel},get cursor(){return liveCursor},get loading(){return liveLoading},get latency(){return liveLatency},get signals(){return tlSeries},get bundleBusy(){return bundleBusy},analysisFilter,selectPacket};\n</script></body></html>''')
 alias=json.loads((root/'docs/images/topology-data.json').read_text(encoding='utf-8'))['aliases'];capture=root/'examples/topology-demo.pcap';manifest=[];errors=[]
 with sync_playwright() as pw:
     opts={'channel':args.browser} if args.browser!='chromium' else {}
@@ -37,7 +37,7 @@ with sync_playwright() as pw:
         if dialog:assert p.locator(dialog).is_visible(),dialog
         p.evaluate('document.fonts.ready');p.wait_for_function('!docSmoke.busy')
         p.screenshot(path=str(args.out/(name+'.png')),animations='disabled');data=(args.out/(name+'.png')).read_bytes();assert data.startswith(b'\x89PNG\r\n\x1a\n')
-        manifest.append({'file':name+'.png','fixture':str(fixture.relative_to(root)),'caption':caption,'sha256':hashlib.sha256(data).hexdigest()})
+        manifest.append({'file':name+'.png','fixture':fixture.relative_to(root).as_posix() if fixture else None,'caption':caption,'sha256':hashlib.sha256(data).hexdigest()})
     p=page()
     p.locator('#captureInput').set_input_files(str(capture))
     p.wait_for_function('!document.getElementById("scopeLoad").disabled')
@@ -84,6 +84,71 @@ with sync_playwright() as pw:
         try:
             click(p,'#liveOpen');p.locator('#liveUrl').fill(f'ws://127.0.0.1:{server.socket.getsockname()[1]}/capture');p.locator('#liveAppend').check();p.select_option('#liveInterval','100');p.locator('#liveConnect').click();p.wait_for_function('!docSmoke.busy&&!docSmoke.loading&&docSmoke.cursor.records===100&&docSmoke.latency.last!==null');snap(p,'live-capture',capture,'Actual loopback WebSocket capture with measured browser receive-to-grid batch statistics.','#liveDialog')
         finally:stop.set();p.close();server.shutdown()
+    # Restore a real workspace ZIP in a clean browser context.
+    p=page();load(p,capture,440)
+    assert p.evaluate('docSmoke.analysisFilter("trdp")')
+    p.wait_for_function('docSmoke.view.length===416')
+    first=p.locator('#grid_packets_rec_1 td[col="1"]').first
+    first.click(button='right')
+    p.get_by_role('button',name='Add packet comment',exact=True).click()
+    p.locator('#packetCommentText').fill('Training: cyclic traffic from PLC-A')
+    p.locator('#packetCommentSave').click()
+    p.wait_for_function('docSmoke.packets[0].f["frame.comment"]==="Training: cyclic traffic from PLC-A"')
+    with p.expect_download() as downloaded:click(p,'#workspaceExport')
+    with TemporaryDirectory() as work:
+        workspace=Path(work)/'training-workspace.zip'
+        downloaded.value.save_as(workspace)
+        restored=page();restored.locator('#captureInput').set_input_files(str(workspace))
+        restored.wait_for_function('document.getElementById("bundleDialog").open')
+        snap(restored,'workspace-import',capture,'Workspace ZIP preview before restoring the synthetic investigation.','#bundleDialog')
+        restored.locator('#bundleApply').click()
+        restored.wait_for_function('!docSmoke.busy&&!docSmoke.bundleBusy&&docSmoke.packets.length===440&&docSmoke.view.length===416')
+        assert restored.locator('#filter').input_value()=='trdp'
+        assert restored.evaluate('docSmoke.packets[0].f["frame.comment"]')=='Training: cyclic traffic from PLC-A'
+        restored.locator('#grid_packets_rec_1 td[col="1"]').first.click(button='right')
+        restored.get_by_role('button',name='Edit packet comment',exact=True).click()
+        snap(restored,'workspace-restored',capture,'Packet comment and TRDP display filter restored in a fresh browser context.','#packetCommentDialog')
+        restored.close()
+    p.close()
+
+    # Build a plotted signal through the profile editor and select an actual data point.
+    p=page();load(p,capture,440)
+    assert p.evaluate('docSmoke.analysisFilter("trdp.comid == 1001")')
+    click(p,'#timeline');p.locator('#timelineDialog').wait_for()
+    p.locator('#tlEdit').click()
+    p.locator('.settingTop button').filter(has_text='Signal').first.click()
+    p.get_by_label('Signal field',exact=True).select_option('trdp.sequence')
+    p.locator('.tlSetting input[title="Titel"]').fill('TRDP sequence')
+    p.locator('.tlSetting input[title="Unit"]').fill('')
+    p.locator('#saveSettings').click()
+    p.locator('#settingsDialog').wait_for(state='hidden')
+    if not p.locator('#timelineDialog').is_visible():click(p,'#timeline')
+    p.wait_for_function('docSmoke.signals.length===1 && docSmoke.signals[0].points.length===120')
+    assert p.evaluate('docSmoke.signals[0].points[0].y===0 && docSmoke.signals[0].points.at(-1).y===119')
+    track=p.locator('canvas[aria-label="TRDP sequence"]')
+    track.click(position={'x':90,'y':20})
+    p.wait_for_function('document.getElementById("tlReadA").textContent.includes("s")')
+    snap(p,'signal-timeline',capture,'TRDP ComID 1001 sequence plotted as a signal, with a selected cursor.','#timelineDialog')
+    p.close()
+
+    # Preview the default one-byte schema and round-trip a downloadable test vector.
+    p=page();click(p,'#customButton');p.locator('#customNew').click()
+    p.locator('#tdTestTab').click()
+    p.locator('#customHex').fill('2A');p.locator('#customPreview').click()
+    p.wait_for_function('document.getElementById("customResult").textContent.includes("custom.protocol.value")')
+    assert p.evaluate('JSON.parse(document.getElementById("customResult").textContent).some(g=>g.fields.some(f=>f.key==="custom.protocol.value"&&f.v===42))')
+    p.locator('#customResult').scroll_into_view_if_needed()
+    snap(p,'protocol-decode',None,'Protocol Designer decodes hexadecimal 2A into the UINT8 value 42.','#customDialog')
+    with p.expect_download() as downloaded:p.locator('#customVector').click()
+    with TemporaryDirectory() as work:
+        vector=Path(work)/'protocol-vector.json'
+        downloaded.value.save_as(vector)
+        p.locator('#customVectorFile').set_input_files(str(vector))
+        p.wait_for_function('document.getElementById("customStatus").textContent.startsWith("PASS:")')
+        assert json.loads(p.locator('#customResult').inner_text())=={'passed':True,'differences':[]}
+        p.locator('#customResult').scroll_into_view_if_needed()
+        snap(p,'protocol-designer',None,'Protocol Designer confirms the exported test vector for a one-byte UINT8 payload.','#customDialog')
+    p.close()
     assert not errors,errors;b.close()
 (args.out/'manifest.json').write_text(json.dumps({'build':version,'browser':args.browser,'fixtureData':'synthetic, shipped in repository','w2ui':{'js_sha256':hashlib.sha256(js.read_bytes()).hexdigest(),'css_sha256':hashlib.sha256(css.read_bytes()).hexdigest()},'screenshots':manifest},indent=2)+'\n')
 print('PASS',len(manifest),'real UI screenshot candidates; review before publishing')
