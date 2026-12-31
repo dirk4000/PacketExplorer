@@ -1,5 +1,6 @@
+import { grabProductText, productLine, readProductHtml } from "./helpers/product-html.mjs";
 import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
-const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const html=readProductHtml();
 const core=html.match(/<script id="core">([\s\S]*?)<\/script>/)[1];
 const ctx=vm.createContext({console,TextDecoder,TextEncoder,performance,assert,setTimeout,clearTimeout});
 vm.runInContext(core,ctx);
@@ -38,4 +39,4 @@ await vm.runInContext(`(async()=>{
 assert.match(html,/if\(live\)\{await refreshLivePacketFilter\(!preserveView,true,[^}]+\)\}else if/);
 assert.match(html,/liveChunkNo\+\+;await flushDisplayFilter\(\)/);
 assert.match(html,/displayFilterRunning\|\|document\.querySelector/);
-assert.match(html,/\$\('apply'\)\.onclick=\(\)=>\{hideSuggest\(\);requestDisplayFilter\(\)\}/);
+assert.match(html,/\$\((['"])apply\1\)\.onclick=\(\)=>\{hideSuggest\(\);requestDisplayFilter\(\);?\}/);

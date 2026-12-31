@@ -1,14 +1,15 @@
+import { grabProductText, productLine, readProductHtml } from "./helpers/product-html.mjs";
 import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
-const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8'),mod=html.split('<script type="module">')[1].split('</script>')[0];
+const html=readProductHtml(),mod=html.split('<script type="module">')[1].split('</script>')[0];
 vm.runInThisContext(html.match(/<script id="core">([\s\S]*?)<\/script>/)[1]);
-const line=prefix=>{const l=mod.split('\n').find(x=>x.startsWith(prefix));assert(l,prefix);return l};
+const line = (prefix) => productLine(mod, prefix);
 const ui=new Map(),$=id=>{if(!ui.has(id))ui.set(id,{value:'',textContent:'',files:[],click(){this.clicked=true}});return ui.get(id)};
 let reloads=0,changes=0,saves=0,resets=0,allowed=true;
 const cx=vm.createContext({$,runtimeTrust:{js:"ask",wasmoon:"ask"},BASE_FIELDS,TRDP_LUA_COMPAT,busy:false,liveSocket:null,liveLoading:false,livePending:()=>false,PS_OFFLINE_BUILD:false,status(s){cx.lastStatus=s},confirm:()=>allowed,localStorage:{setItem(){saves++}},reloadPlugins:async()=>{reloads++},changePlugins:async()=>{changes++},resetWasmoonTest(){resets++},wasmoonFiles:null,wasmoonSource:'bundled'});
 vm.runInContext(['function psRuntimeAllowed(', 'function psRuntimeConsent(', 'function pluginChangeAllowed(', 'let committedLuaEngine=', 'function validateLuaFieldName(', 'function validatePluginLimits(', "$('luaEngine').onchange=", "$('luaBudget').onchange=", "$('wasmoonLocal').onclick=", "$('wasmoonInput').onchange=", "$('wasmoonCDN').onclick=", "$('wasmoonBundled').onclick=", "$('activateLua').onclick=()=>", 'async function importBundle()'].map(line).join('\n'),cx);
 for(const k of ['frame.len','js.foo.value','filter.x','virtual.x','trdp.data.x','trdp.xml.x'])assert.throws(()=>cx.validateLuaFieldName(k),/Reserved field/);
 for(const k of ['trdp.comid','trdp.sequence','trdp.dataset_length','demo.bytes'])assert.doesNotThrow(()=>cx.validateLuaFieldName(k));
-assert.equal((mod.match(/validateLuaFieldName\(k\);/g)||[]).length,2,'both activation paths share validation');
+assert.equal((mod.match(/validateLuaFieldName\(k\)(?=[;}])/g)||[]).length,2,'both activation paths share validation');
 const entry={id:'1',name:'ok.lua',code:'return {}',kind:'lua'};
 assert.doesNotThrow(()=>cx.validatePluginLimits([entry]));
 assert.throws(()=>cx.validatePluginLimits(Array(257).fill(entry)),/256/);

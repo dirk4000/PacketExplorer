@@ -1,9 +1,10 @@
+import { grabProductText, productLine, readProductHtml } from "./helpers/product-html.mjs";
 import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
-const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const html=readProductHtml();
 for(const id of ['core','luaIR'])vm.runInThisContext(html.match(new RegExp('<script id="'+id+'">([\\s\\S]*?)</script>'))[1]);
-const grab=(a,b)=>{const start=html.indexOf(a),end=html.indexOf(b,start+1);assert(start>=0&&end>start);return html.slice(start,end)};
+const grab = (a, b) => grabProductText(html, a, b);
 const detailHelpers=grab('function psVisibleTree(','async function psLuaDetail(')+grab('function detailValue(','const detailGrid=')+grab('function detailSelectionFields(','function toggleDetailRow(');
 const entries=['debug.lua','dbg.helper.lua'].map((name,i)=>({name,module:!!i,code:fs.readFileSync(new URL('../examples/debugger/'+name,import.meta.url),'utf8')}));
 const b=fs.readFileSync(new URL('../examples/debugger/debug.pcap',import.meta.url)),raw=b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),m=[...parseCapture(raw)][0],p=decode(raw,m);
@@ -34,7 +35,7 @@ console.log('PASS RC143 touch pan control: persistent slider, updated zoom domai
 // RC145: responsive removal of the inline control without changing the saved
 // default; exercise the actual General Settings option and draft-only handler.
 const mobileCSS=html.match(/<style id="mobile-rc143">([\s\S]*?)<\/style>/)[1];
-assert.match(mobileCSS,/@media \(max-width:700px\), \(pointer:coarse\) and \(max-height:530px\)\{[\s\S]*?\.filterbar \.msgToggle\{display:none\}/);
+assert.match(mobileCSS,/@media\s*\(max-width:\s*700px\),\s*\(pointer:\s*coarse\)\s+and\s*\(max-height:\s*530px\)\s*\{[\s\S]*?\.filterbar\s+\.msgToggle\s*\{\s*display:\s*none\s*;?\s*\}/);
 assert.equal(defaultConfig().messageRows,true);assert.equal(migrateConfig({...defaultConfig(),messageRows:false}).messageRows,false);
 const settingCode=grab("const messageRows=node('input',{id:'settingsMessageRows'","const reassembly=node('input'");
 const buildSetting=new Function('draft','node','body',settingCode+';return messageRows');
@@ -44,9 +45,9 @@ option=buildSetting(d,fakeNode,{append(){}});assert.equal(option.checked,false);
 console.log('PASS RC145 mobile hides inline Messages control; General Settings default, draft change, saved false and re-enable');
 // RC146: translation hints are English and icon controls keep accessible names.
 assert.match(html,/<html lang="en" translate="no" class="notranslate">/);
-assert.match(html,/<meta name="google" content="notranslate">/);
+assert.match(html,/<meta name="google" content="notranslate"\s*\/?>/);
 for(const id of ['peMobileMenu','peMobileFiles','peMobileDetails','open','gotoFrame','help','apply','filterReferenceOpen']){
- const button=html.match(new RegExp('<button[^>]*id="'+id+'"[^>]*>[\\s\\S]*?</button>'))?.[0];assert(button,id);assert.match(button,/aria-label="[^"]+"/);assert.match(button,/<svg class="peIcon"[^>]*aria-hidden="true"/);
+ const button=html.match(new RegExp('<button[^>]*id="'+id+'"[^>]*>[\\s\\S]*?</button>'))?.[0];assert(button,id);assert.match(button,/aria-label="[^"]+"/);assert.match(button,/<svg\b(?=[^>]*\bclass="peIcon")(?=[^>]*\baria-hidden="true")[^>]*>/);
 }
 assert.match(mobileCSS,/\.peDesktopLabel\{display:none\}/);
 assert.match(mobileCSS,/\.peIcon\{display:block/);
@@ -134,7 +135,7 @@ listeners.wheel(ev(1,160,225,{deltaY:-100}));assert(c151.zoom>z);assert(prevente
 topoCameraMove(gestureSvg,{x:.5,y:.5},{x:-10,y:15},100);assert.equal(c151.zoom,8);assert(c151.x>=0&&c151.x+c151.w<=world.w+1e-8);assert(c151.y>=0&&c151.y+c151.h<=world.h+1e-8);
 gestureSvg.clientWidth=700;gestureSvg.clientHeight=300;topoCameraConfigure(gestureSvg,{w:880,h:380},world,true);assert.equal(gestureSvg.topoCamera.zoom,8);assert(Math.abs(gestureSvg.topoCamera.w/gestureSvg.topoCamera.h-700/300)<1e-8);
 topoCameraFit(gestureSvg);assert.equal(gestureSvg.topoCamera.zoom,1);assert(gestureSvg.topoCamera.w>=world.w-1e-8&&gestureSvg.topoCamera.h>=world.h-1e-8);
-assert.match(html,/if\(c\)svg.setAttribute\('viewBox',`0 0 \$\{c.worldW\} \$\{c.worldH\}`\)/);
+assert.match(html,/if\(c\)\{?svg\.setAttribute\((['"])viewBox\1,`0 0 \$\{c\.worldW\} \$\{c\.worldH\}`\)/);
 console.log('PASS RC151 dense topology (20 nodes, three aspect ratios, hub and ring), anchored pinch, drag and tap separation, pointer transfer, wheel, camera bounds, fit, resize and full-world SVG export');
 
 // RC152: native release selects independently of the subsequent SVG click;

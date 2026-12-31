@@ -40,7 +40,7 @@ with sync_playwright() as pw:
  assert 'Local files selected' in p.locator('#wasmoonAssetStatus').text_content()
  # Upload the authentic embedded assets as actual files to exercise the local Blob path.
  def asset(id):
-  return base64.b64decode(re.search(r'<script id="'+id+r'"[^>]*>(.*?)</script>',html,re.S).group(1),validate=True)
+  return base64.b64decode(re.search(r'<script id="'+id+r'"[^>]*>(.*?)</script>',html,re.S).group(1).strip(),validate=True)
  local_assets(asset('wasmoonEmbeddedJS'),asset('wasmoonEmbeddedWASM'))
  checkpoint('authentic local pair','local','pass',True)
  assert 'local' in p.locator('#wasmoonTestStatus').text_content()

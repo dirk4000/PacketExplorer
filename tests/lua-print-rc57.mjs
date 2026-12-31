@@ -1,5 +1,6 @@
+import { grabProductText, productLine, readProductHtml } from "./helpers/product-html.mjs";
 import fs from 'node:fs'; import vm from 'node:vm'; import assert from 'node:assert/strict';
-const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const html=readProductHtml();
 for(const id of ['core','luaIR','luaPort','jsDissectorCore']) vm.runInThisContext(html.match(new RegExp('<script id="'+id+'">([\\s\\S]*?)</script>'))[1]);
 const source=`local proto=Proto('debug57','Print example')
 local f=ProtoField.uint16('debug57.offset','Offset')
@@ -116,11 +117,10 @@ const ids=['pluginPrintEnabled','pluginPrintClear','pluginPrintSelected','plugin
 const els=Object.fromEntries(ids.map(id=>[id,{checked:false}]));
 const uiLog=psPluginPrintLog(),uiIR=psLuaCompile([{name:'debug-print.lua',code:demoSource}],{printLog:uiLog}),uiJS=psJsProject([{name:'debug-print.js',code:demoMig.code}],null,'JavaScript / Main',uiLog);
 const uiBytes=Uint8Array.of(0xab,0xcd),uiPacket={id:1,file:0,off:0,payload:0,payloadEnd:2,sp:42000,dp:32457,src:'a',dst:'b',ts:0,f:{udp:true}};
-const from=html.indexOf("$('pluginPrintEnabled').onchange="),to=html.indexOf("$('pluginDebug').addEventListener",from);
-assert.ok(from>=0&&to>from);
+const diagnostics = grabProductText(html, "$('pluginPrintEnabled').onchange=", "$('pluginDebug').addEventListener");
 let rendered=0;
 const ctx={$:id=>els[id],pluginPrintLog:uiLog,busy:false,selected:1,selectedMessage:null,packets:[uiPacket],captures:[{}],rawBytes:async()=>uiBytes,DataView,ipFragmentMeta:()=>null,luaIR:uiIR,jsProject:uiJS,psJsRoute,worker:null,renderPluginPrintLog:()=>rendered++,status:()=>{}};
-vm.runInNewContext(html.slice(from,to),ctx);
+vm.runInNewContext(diagnostics,ctx);
 els.pluginPrintEnabled.checked=true;els.pluginPrintEnabled.onchange();assert.equal(uiLog.enabled,true);
 await els.pluginPrintSelected.onclick();assert.ok(uiLog.text().includes('offset=0xABCD'));assert.ok(uiLog.text().includes('frame 1'));assert.equal(uiLog.lines.length,4);assert.ok(rendered>0);
 els.pluginPrintClear.onclick();assert.equal(uiLog.lines.length,0);

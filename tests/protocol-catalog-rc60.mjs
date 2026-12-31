@@ -1,11 +1,12 @@
+import { grabProductText, productLine, readProductHtml } from "./helpers/product-html.mjs";
 import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
-const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const html=readProductHtml();
 for(const id of ['core','luaIR','jsDissectorCore'])vm.runInThisContext(html.match(new RegExp('<script id="'+id+'">([\\s\\S]*?)</script>'))[1]);
 const module=html.split('<script type="module">')[1].split('</script>')[0];
-const takeLine=a=>{const s=module.split('\n').find(l=>l.startsWith(a));assert.ok(s,a);return s};
-const take=(a,b)=>{const i=module.indexOf(a),j=module.indexOf(b,i+1);assert.ok(i>=0&&j>i,a);return module.slice(i,j)};
+const takeLine = (anchor) => productLine(module, anchor);
+const take = (start, end) => grabProductText(module, start, end);
 const source=fs.readFileSync(new URL('../examples/integration/chunked-telemetry.lua',import.meta.url),'utf8');
 const expected=JSON.parse(fs.readFileSync(new URL('../examples/integration/expected.json',import.meta.url)));
 const mixed=source.replaceAll('ctelemetry','cTelemetry');
@@ -14,11 +15,14 @@ const entries=[{name:'chunked-telemetry.lua',code:source,kind:'lua',enabled:true
 // Run the production activation and Settings save/export/import handlers.
 const activation=takeLine('async function activateCompiled(active)');
 const compileSet=take('function compilePluginSet(active){','function decoderTable(');
-const boot=takeLine('let config=defaultConfig(),storageWarning=');
+const boot=take('let config=defaultConfig(),storageWarning=', 'setDecodeAs(config.decodeAs');
 const wsCode=takeLine('function wsValidate(w,cs){');
 const save=takeLine("$('saveSettings').onclick=");
 const exportSettings=takeLine("$('exportSettings').onclick=");
-const importSettings=takeLine("$('importSettings').onclick=");
+const importSettings=[
+  takeLine("$('importSettings').onclick="),
+  takeLine("$('settingsInput').onchange=")
+].join("\n");
 function profileWithFilters(c,proto,field=proto+'.txid'){
  c.filters.push({id:'protocolOnly',expr:proto,description:'Application protocol'});
  c.profiles[0].query='filter.id.protocolOnly';

@@ -1,3 +1,4 @@
+import { grabProductText, productLine, readProductHtml } from "./helpers/product-html.mjs";
 /** Real decoded IPv4 fragments, incremental production index vs full replay.
  * node tests/ip-live-rc115.mjs 10000 for a larger deterministic benchmark.
  */
@@ -6,10 +7,10 @@ import vm from 'node:vm';
 import assert from 'node:assert/strict';
 const count=Number(process.argv[2]??1024);
 assert.ok(Number.isInteger(count)&&count>0&&count<=30000);
-const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const html=readProductHtml();
 vm.runInThisContext(html.match(/<script id="core">([\s\S]*?)<\/script>/)[1]);
 const module=html.split('<script type="module">')[1].split('</script>')[0];
-const line=prefix=>{const x=module.split('\n').find(x=>x.startsWith(prefix));assert.ok(x,prefix);return x};
+const line = (prefix) => productLine(module, prefix);
 const frames=[],times=[],body=Buffer.from(Array.from({length:24},(_,i)=>i));
 const udp=Buffer.alloc(32);udp.writeUInt16BE(40000,0);udp.writeUInt16BE(32080,2);udp.writeUInt16BE(32,4);body.copy(udp,8);
 function checksum(a){let n=0;for(let i=0;i<a.length;i+=2)n+=a.readUInt16BE(i);while(n>>16)n=(n&65535)+(n>>16);return (~n)&65535}

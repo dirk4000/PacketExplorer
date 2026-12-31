@@ -1,8 +1,62 @@
-
-@media(min-width:701px){#lower{grid-template-columns:minmax(0,var(--detail-width,46%)) 8px minmax(0,1fr);gap:0}#detailSplit{display:grid;place-items:center;cursor:col-resize;touch-action:none;min-width:0}#detailSplit:after{content:'';width:3px;height:36px;border-radius:2px;background:#aebdcb}#detailSplit:hover:after,#detailSplit:focus-visible:after{background:#1169bd}}
-@media(max-width:700px){#detailSplit{display:none}}
-.detailToggle{display:inline-block;cursor:pointer;width:16px;text-align:center;color:#1169bd;font-weight:bold}#detailSearch[aria-invalid=true]{border:1px solid #b42318}#detailRegex[aria-pressed=true]{background:#dceeff;color:#115da7;border-color:#78a7d6}
-#detailSearch[aria-invalid=true]{border-color:#b42318;background:#fff1f0}
-#tree .detailToggle{cursor:pointer;display:inline-block;padding:0 3px;color:#1169bd;font-weight:700}
+@media (min-width: 701px) {
+  #lower {
+    grid-template-columns: minmax(0, var(--detail-width, 46%)) 8px minmax(0, 1fr);
+    gap: 0;
+  }
+  #detailSplit {
+    display: grid;
+    place-items: center;
+    cursor: col-resize;
+    touch-action: none;
+    min-width: 0;
+  }
+  #detailSplit:after {
+    content: "";
+    width: 3px;
+    height: 36px;
+    border-radius: 2px;
+    background: #aebdcb;
+  }
+  #detailSplit:hover:after,
+  #detailSplit:focus-visible:after {
+    background: #1169bd;
+  }
+}
+@media (max-width: 700px) {
+  #detailSplit {
+    display: none;
+  }
+}
+.detailToggle {
+  display: inline-block;
+  cursor: pointer;
+  width: 16px;
+  text-align: center;
+  color: #1169bd;
+  font-weight: bold;
+}
+#detailSearch[aria-invalid="true"] {
+  border: 1px solid #b42318;
+}
+#detailRegex[aria-pressed="true"] {
+  background: #dceeff;
+  color: #115da7;
+  border-color: #78a7d6;
+}
+#detailSearch[aria-invalid="true"] {
+  border-color: #b42318;
+  background: #fff1f0;
+}
+#tree .detailToggle {
+  cursor: pointer;
+  display: inline-block;
+  padding: 0 3px;
+  color: #1169bd;
+  font-weight: 700;
+}
 /* The application restores a row anchor after virtual grid updates. Do not let Chromium select a different anchor. */
-#grid_packetDetails_records,#grid_packetDetails_frecords{overflow-anchor:none;scroll-behavior:auto}
+#grid_packetDetails_records,
+#grid_packetDetails_frecords {
+  overflow-anchor: none;
+  scroll-behavior: auto;
+}

@@ -1,7 +1,9 @@
+import { grabProductText, productLine, readProductHtml } from "./helpers/product-html.mjs";
 import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
-const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8'),core=html.match(/<script id="core">([\s\S]*?)<\/script>/)[1];
+const html=readProductHtml(),core=html.match(/<script id="core">([\s\S]*?)<\/script>/)[1];
 const ctx=vm.createContext({console,TextDecoder,TextEncoder,performance,assert,setTimeout,clearTimeout});
-vm.runInContext(core,ctx);const app=html.slice(html.indexOf('async function applyFilter('),html.indexOf('// Live imports use',html.indexOf('async function applyFilter(')));
+vm.runInContext(core,ctx);
+const app = grabProductText(html, "async function applyFilter(", "async function refreshLivePacketFilter(");
 vm.runInContext(`
 const config=defaultConfig(),profile=()=>config.profiles[0],fields=[{key:'js.x.id'},{key:'js.x.v'}],keys=new Map(fields.map(f=>[f.key,'test'])),registry=compileRegistry(config,keys);
 const jsProject={active:new Map([['x',{sdus:true,fields}]])};

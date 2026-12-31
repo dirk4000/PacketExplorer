@@ -1,7 +1,8 @@
+import { grabProductText, productLine, readProductHtml } from "./helpers/product-html.mjs";
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const html=readProductHtml();
 const contracts={
  txDialog:['txGrid','txPlot','txDetail','txProtocol','txScope','txStatusFilter','txFilter','txCSV','txJSON','txClose'],
  trdpAnalysisDialog:['trdpAnalysisGrid','trdpAnalysisPlot','trdpAnalysisDetail','trdpAnalysisSearch','trdpAnalysisScope','trdpAnalysisIssues','trdpAnalysisCSV','trdpAnalysisPan','trdpAnalysisClose'],
@@ -15,9 +16,12 @@ for(const [id,ids] of Object.entries(contracts)){
  assert.ok(d,id);for(const field of ids)assert.ok(d.includes('id="'+field+'"'),field);
  if(['txDialog','trdpAnalysisDialog','unifiedDialog','timingDialog'].includes(id))assert.match(d,/class="peAnalysisBody"/);
 }
-const pairs=[...html.matchAll(/class="peCopyDetail" data-pe-copy="([^"]+)" data-pe-guard="([^"]+)"/g)].map(m=>m.slice(1));
+const pairs=[...html.matchAll(/<button\b[^>]*\bclass="peCopyDetail"[^>]*>/g)].map(([tag])=>[
+  tag.match(/\bdata-pe-copy="([^"]+)"/)?.[1],
+  tag.match(/\bdata-pe-guard="([^"]+)"/)?.[1]
+]);
 assert.deepEqual(pairs.sort(),[['tcpPerfDetails','tcpPerfCSV'],['trdpAnalysisDetail','trdpAnalysisCSV'],['txDetail','txFilter'],['unifiedDetail','unifiedFilter']].sort());
-const src=html.match(/function peBindDetailCopy\(btn\)\{[\s\S]*?\n\}/)[0];
+const src=productLine(html, "function peBindDetailCopy(btn)");
 const elements={guard:{disabled:true,hidden:false},target:{innerText:' { "frames": [1,2] } \n'}};
 const copies=[];let observed,opts,notify;
 const scope=vm.createContext({$:k=>elements[k],copyField:text=>copies.push(text),MutationObserver:class{constructor(fn){notify=fn}observe(el,o){observed=el;opts=o}}});

@@ -1,5 +1,6 @@
+import { grabProductText, productLine, readProductHtml } from "./helpers/product-html.mjs";
 import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
-const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8'),core=html.match(/<script id="core">([\s\S]*?)<\/script>/)[1];vm.runInThisContext(core);vm.runInThisContext(html.match(/<script id="luaIR">([\s\S]*?)<\/script>/)[1]);
+const html=readProductHtml(),core=html.match(/<script id="core">([\s\S]*?)<\/script>/)[1];vm.runInThisContext(core);vm.runInThisContext(html.match(/<script id="luaIR">([\s\S]*?)<\/script>/)[1]);
 const m=new LiveLatencyStats();m.receive(3,10);m.receive(5,20);assert.equal(m.oldest(30),20);m.commit(2,35,45,{totalMs:4,gridMs:2,scanMs:1,mode:'Live append'});assert.deepEqual(m.last,{records:2,queue:25,processing:10,total:35,filter:4,grid:2,scan:1,mode:'Live append'});assert.equal(m.oldest(45),35);m.commit(4,50,60);assert.equal(m.oldest(60),40);m.commit(5,65,68);assert.equal(m.oldest(70),null);assert.equal(m.summary().p95,50);assert.equal(m.summary().p99,50);assert.equal(m.summary().average,(35+50+48)/3);assert.equal(m.last.total,48);
 for(let i=1;i<=300;i++){m.receive(5+i,100*i);m.commit(5+i,100*i,100*i+i)}assert.deepEqual(((x)=>[x.samples,x.runs,x.p95,x.p99,x.max])(m.summary()),[256,303,288,298,300]);
 const burst=new LiveLatencyStats();for(let i=1;i<=8000;i++)burst.receive(i,i);assert.equal(burst.groups.length,4096);assert.equal(burst.coalesced,3904);burst.commit(7999,9000,9001);assert.equal(burst.oldest(9001),9001-4096);burst.commit(8000,9002,9003);assert.equal(burst.groups.length,0);assert.equal(burst.oldest(9003),null);
@@ -13,6 +14,7 @@ const input={value:'udp.port == 123',className:''},e={filter:input,fileFilter:{v
 let view=[],activeFilter='',filterFn=null,filterGeneration=0,frameContext=null,page=0,selected=null,selectedMessage=null,busy=false,liveLoading=false,sort=false;
 const invalidatePostings=()=>{},packetDisplayView=()=>sort?view.slice().reverse():view,packetFields=p=>p.f,fmt=String,status=()=>{},currentEmpty=()=>{},persist=()=>{},candidates=()=>null,tick=async()=>{};
 ${line('let virtualDirty=true,virtualKeys=')}
+${productLine(app,'function rebuildVirtuals(')}
 ${line('function rebuildDisplayed(')}
 ${grab('function renderPage(','async function addCaptures(')}
 function add(n){for(let j=0;j<n;j++){const i=packets.length,id=i+1,file=i%3,ts=i%17===0?null:1700000000+(i%47)*0.001,f=packetStores.fields.ref(i);for(const [k,v] of Object.entries({'frame.number':id,'frame.len':70,'frame.time_epoch':ts,udp:true,'udp.port':[123+(i%2),567]})){if(v!=null)fieldSet(f,k,v)}packets.push({id,file,ts,f})}virtualDirty=true}

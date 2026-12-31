@@ -1,6 +1,7 @@
+import { grabProductText, productLine, readProductHtml } from "./helpers/product-html.mjs";
 import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
-const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8'),mod=html.split('<script type="module">')[1].split('</script>')[0];
-const grab=(src,a,b)=>src.slice(src.indexOf(a),src.indexOf(b,src.indexOf(a)+1));
+const html=readProductHtml(),mod=html.split('<script type="module">')[1].split('</script>')[0];
+const grab = (src, a, b) => grabProductText(src, a, b);
 const core=html.match(/<script id="core">([\s\S]*?)<\/script>/)[1];
 const c=vm.createContext({assert,console});
 vm.runInContext(core+`
@@ -28,7 +29,7 @@ let e={detail:{text:'wrong'}};detailGrid.onCopy(e);assert(e.detail.text.includes
 console.log('PASS model identity, typed binary, escaped render, bounded preview, complete single/multi-select native copy');
 `,c);
 // A queued dialog close must never clear a newly opened draft.
-const closeLine=mod.split('\n').find(x=>x.startsWith("$('cancelSettings').onclick="));
+const closeLine=productLine(mod, "$('settingsDialog').onclose=");
 const ui={settingsDialog:{open:true},cancelSettings:{}},state=vm.createContext({$:id=>ui[id],draft:{open:true},draftRuntimeTrust:{js:'yes'},disposeSettingsGrid(){throw Error('must not dispose reopened settings')}});
 vm.runInContext(closeLine,state);ui.settingsDialog.onclose();assert.equal(state.draft.open,true);assert.equal(state.draftRuntimeTrust.js,'yes');
 console.log('PASS stale close event preserves reopened Settings draft');

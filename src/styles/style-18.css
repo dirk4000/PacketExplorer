@@ -1,2 +1,124 @@
-
-#anDialog{width:min(1420px,96vw);height:min(800px,95dvh);max-height:95dvh;padding:0;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 12px 60px #10263e44}#anShell{display:flex;flex-direction:column;height:100%;min-height:0;gap:0}#anShell .dashHead{padding:12px 16px;border-bottom:1px solid #dce5ef}#anShell .anBar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:9px 14px;border-bottom:1px solid #dce5ef}#anShell .anBar label{display:flex;align-items:center;gap:5px;font-size:12px}#anShell select,#anShell input{box-sizing:border-box;font:inherit;color:#23364a;border:1px solid #c5d3e2;border-radius:5px;background:white;padding:6px 8px;min-height:30px}#anShell input:focus,#anShell select:focus{outline:2px solid #8cc4f2;outline-offset:1px}#anScope{max-width:215px}#anSearch{flex:1;min-width:135px}#anMinScore,#anSigma,#anSamples,#anRelative,#anFloor,#anGap{width:64px}#anSettingsPanel{margin:0 14px;border-bottom:1px solid #dce5ef;padding:7px 0;color:#52677b}#anSettingsPanel summary{cursor:pointer;font-weight:600}#anSettingsPanel .anBar{padding:8px 0;border:0}#anSummary{padding:8px 14px;font-weight:600;font-size:12px;color:#234965}#anWork{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,25%);flex:1;min-height:0;margin:0 14px 10px;border:1px solid #d6e0ea;border-radius:6px;overflow:hidden}#anGrid{min-width:0;min-height:0}#anDetail{overflow:auto;border-left:1px solid #d6e0ea;background:#f8fafc;padding:12px;line-height:1.55;overflow-wrap:anywhere}#anStatus{flex:1;color:#52677b;font-size:12px}#anShell .anFoot{border-top:1px solid #dce5ef;border-bottom:0}#anNotice{font-size:11px;color:#52677b;padding:0 14px 8px}#anDialog .w2ui-grid{height:100%}
+#anDialog {
+  width: min(1420px, 96vw);
+  height: min(800px, 95dvh);
+  max-height: 95dvh;
+  padding: 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  box-shadow: 0 12px 60px #10263e44;
+}
+#anShell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  gap: 0;
+}
+#anShell .dashHead {
+  padding: 12px 16px;
+  border-bottom: 1px solid #dce5ef;
+}
+#anShell .anBar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 9px 14px;
+  border-bottom: 1px solid #dce5ef;
+}
+#anShell .anBar label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+}
+#anShell select,
+#anShell input {
+  box-sizing: border-box;
+  font: inherit;
+  color: #23364a;
+  border: 1px solid #c5d3e2;
+  border-radius: 5px;
+  background: white;
+  padding: 6px 8px;
+  min-height: 30px;
+}
+#anShell input:focus,
+#anShell select:focus {
+  outline: 2px solid #8cc4f2;
+  outline-offset: 1px;
+}
+#anScope {
+  max-width: 215px;
+}
+#anSearch {
+  flex: 1;
+  min-width: 135px;
+}
+#anMinScore,
+#anSigma,
+#anSamples,
+#anRelative,
+#anFloor,
+#anGap {
+  width: 64px;
+}
+#anSettingsPanel {
+  margin: 0 14px;
+  border-bottom: 1px solid #dce5ef;
+  padding: 7px 0;
+  color: #52677b;
+}
+#anSettingsPanel summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+#anSettingsPanel .anBar {
+  padding: 8px 0;
+  border: 0;
+}
+#anSummary {
+  padding: 8px 14px;
+  font-weight: 600;
+  font-size: 12px;
+  color: #234965;
+}
+#anWork {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(210px, 25%);
+  flex: 1;
+  min-height: 0;
+  margin: 0 14px 10px;
+  border: 1px solid #d6e0ea;
+  border-radius: 6px;
+  overflow: hidden;
+}
+#anGrid {
+  min-width: 0;
+  min-height: 0;
+}
+#anDetail {
+  overflow: auto;
+  border-left: 1px solid #d6e0ea;
+  background: #f8fafc;
+  padding: 12px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+#anStatus {
+  flex: 1;
+  color: #52677b;
+  font-size: 12px;
+}
+#anShell .anFoot {
+  border-top: 1px solid #dce5ef;
+  border-bottom: 0;
+}
+#anNotice {
+  font-size: 11px;
+  color: #52677b;
+  padding: 0 14px 8px;
+}
+#anDialog .w2ui-grid {
+  height: 100%;
+}

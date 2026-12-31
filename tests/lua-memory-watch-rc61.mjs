@@ -1,7 +1,8 @@
+import { grabProductText, productLine, readProductHtml } from "./helpers/product-html.mjs";
 import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
-const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const html=readProductHtml();
 for(const id of ['core','luaIR'])vm.runInThisContext(html.match(new RegExp('<script id="'+id+'">([\\s\\S]*?)</script>'))[1]);
 const script=fs.readFileSync(new URL('../examples/debugger/memory-watch.lua',import.meta.url),'utf8');
 const entries=[{name:'memory.lua',code:script}];
@@ -71,11 +72,13 @@ console.log('PASS memory snapshots: exact selected payload, large paged buffer, 
 // Exercise production controller without a browser. Real Browser DOM test is
 // separately configured; the adapter preserves rendered spans and click hooks.
 const mod=html.split('<script type="module">')[1].split('</script>')[0];
-const begin=mod.indexOf('async function psLuaDebuggerPayload('),end=mod.indexOf("$('pluginPrintEnabled').onchange=",begin);
 const stub=(tag='div',attrs={})=>({tag,...attrs,children:[],textContent:attrs.text??'',value:attrs.value??'',disabled:false,open:false,scrollTop:0,events:{},replaceChildren(...args){this.children=args;if(tag==='select')this.value=args[0]?.value??''},append(...args){this.children.push(...args)},setAttribute(k,v){this[k]=v},scrollIntoView(){},addEventListener(k,f){this.events[k]=f},showModal(){this.open=true},close(){this.open=false;this.events.close?.()}});
 const elements=new Map(),$=id=>{if(!elements.has(id))elements.set(id,stub(['luaDebuggerFile','luaDebuggerMemorySelect'].includes(id)?'select':'div'));return elements.get(id)};
 const browser={$: $,node:stub,Option:function(text,value){return {text,value}},decoderTable:(el,headers,rows,renderCell)=>{el.rows=rows;el.links=rows.map((r,i)=>renderCell?.(i,0));el.replaceChildren()},note:text=>stub('p',{text}),busy:false,selected:1,selectedMessage:null,packets:[{id:1,file:0,off:0,payload:28,payloadEnd:28+saved.length,f:{udp:true},sp:40000,dp:32081}],captures:[{}],unifiedRows:[],plugins:entries.map(x=>({...x,kind:'lua',enabled:true})),luaIR:original,worker:null,jsProject:{},psLuaDebugRun,psLuaDebugNext,psLuaMemoryWatch,psLuaMemoryOffset,psLuaMemoryWindow,PS_LUA_MEMORY_PAGE,psMessageBytes,ipFragmentMeta:()=>null,rawBytes:async()=>saved,escapeHtml:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')};
-vm.runInNewContext(mod.slice(begin,end),browser);
+vm.runInNewContext(
+  grabProductText(mod, "async function psLuaDebuggerPayload(", "$('pluginPrintEnabled').onchange="),
+  browser
+);
 await $('luaDebuggerOpen').onclick();
 assert.equal($('luaDebuggerMemorySelect').value,'payload');assert.match($('luaDebuggerMemoryLabel').textContent,/Payload · 1301 bytes/);
 assert.match($('luaDebuggerMemoryStatus').textContent,/Showing 0x0–0x1FF/);assert.ok($('luaDebuggerMemoryPrev').disabled);assert.ok(!$('luaDebuggerMemoryNext').disabled);

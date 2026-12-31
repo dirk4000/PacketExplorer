@@ -1,7 +1,8 @@
+import { grabProductText, productLine, readProductHtml } from "./helpers/product-html.mjs";
 // Actual Wasmoon 1.16.0 UMD and real WebAssembly bytes. Browser-shaped Node VM
 // adapter for importScripts, Blob URLs and message delivery, not a Lua mock.
 import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';import crypto from 'node:crypto';
-const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const html=readProductHtml();
 const get=id=>html.match(new RegExp('<script id="'+id+'"[^>]*>([\\s\\S]*?)<\\/script>'))[1];
 const js=Buffer.from(get('wasmoonEmbeddedJS'),'base64'),wasm=Buffer.from(get('wasmoonEmbeddedWASM'),'base64');
 assert.equal(crypto.createHash('sha256').update(js).digest('hex'),'dc2dcf019449008bb224370052473dc760db28b3ba14fc604e1ca3e8646af35d');
@@ -22,9 +23,11 @@ class WorkerAdapter{
  postMessage(m){Promise.resolve(this.ctx.onmessage({data:structuredClone(m)})).catch(e=>this.onerror?.({message:e.message}))}
  terminate(){terminated++}
 }
-const start=html.indexOf("let wasmoonFiles=null,wasmoonSource='bundled';"),end=html.indexOf("$('activateLua').onclick=async",start);
 const context=vm.createContext({$,Worker:WorkerAdapter,Blob:BlobAdapter,URL:URLAdapter,WebAssembly,atob,setTimeout,clearTimeout,console});
-vm.runInContext(html.slice(start,end),context);
+vm.runInContext(
+  grabProductText(html, "let wasmoonFiles=null,wasmoonSource=", "$('activateLua').onclick="),
+  context
+);
 assert.equal(await context.runWasmoonSelfTest(),true,$('wasmoonTestStatus').textContent);assert.equal($('wasmoonTestStatus').dataset.state,'pass');assert.equal(blobs.size,0);assert.equal(workers,terminated);
 mode='blocked';assert.equal(await context.runWasmoonSelfTest(),false);assert.match($('wasmoonTestStatus').textContent,/JavaScript load.*blocked/i);assert.equal(blobs.size,0);assert.equal(workers,terminated);
 mode='ok';assert.equal(await context.runWasmoonSelfTest(),true);
@@ -57,8 +60,10 @@ for(const id of ['luaDiagnostics','luaEngine','luaStatus','luaInspect','luaCode'
 $('luaEngine').value='wasm';let stops=0,active=0,compiled=0,renders=0,receivedProject=null;
 Object.assign(context,{psRuntimeConsent:()=>true,psRuntimeAllowed:()=>true,PS_OFFLINE_BUILD:false,busy:false,plugins:[],selected:null,luaIR:null,xmlProject:null,config:{knownLua:{}},jsProject:{active:new Map(),issues:new Map()},luaCompileIssues:new Map(),luaActiveFiles:new Set(),
  invalidatePluginDebug(){},setBusy(v){context.busy=v},compileXmlProjects(){return {catalog:new Map(),telegrams:new Map()}},indexXml:async()=>{},activateJs:async()=>{},refreshRegistry(){},persist(){},stopRuntime:async()=>{stops++},activateRuntime:async entries=>{active++;receivedProject=entries},activateCompiled:async()=>{compiled++},renderPlugins(){renders++},liveSocket:null,liveLoading:false,livePending:()=>false,status(){},showLuaDiagnostics(t){$('luaDiagnostics').textContent=t},confirm:()=>true});
-const reloadStart=html.indexOf('function usesWasmoonUnsupportedFraming('),reloadEnd=html.indexOf('function validatePluginLimits',reloadStart),changeStart=html.indexOf("$('luaEngine').onchange=async"),changeEnd=html.indexOf("\n",changeStart);
-vm.runInContext(html.slice(reloadStart,reloadEnd)+'\n'+html.slice(changeStart,changeEnd),context);
+const reloadController = grabProductText(
+  html, "function usesWasmoonUnsupportedFraming(", "function validatePluginLimits"
+);
+vm.runInContext(reloadController + "\n" + productLine(html, "$('luaEngine').onchange="), context);
 await $('luaEngine').onchange();assert.equal($('wasmoonTestStatus').dataset.state,'pass');assert.equal(stops,1);assert.equal(active,0);assert.equal(context.busy,false);
 context.plugins=[{kind:'lua',enabled:true,module:false,name:'main.lua',code:'-- sample'},{kind:'lua',enabled:true,module:true,name:'alarming/operational.lua',code:'return {}'},{kind:'lua',enabled:false,module:true,name:'unused.lua',code:'return {}'}];$('luaCode').value='editor draft';await $('luaEngine').onchange();assert.equal(active,1);assert.equal(receivedProject.length,2);assert.equal(receivedProject[1].name,'alarming/operational.lua');assert.equal(receivedProject[1].module,true);assert.equal($('luaCode').value,'editor draft');
 mode='blocked';await $('luaEngine').onchange();assert.equal($('wasmoonTestStatus').dataset.state,'fail');assert.equal(stops,2);assert.equal(active,1);assert.match($('luaDiagnostics').textContent,/JavaScript load/);assert.equal(context.busy,false);

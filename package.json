@@ -1,0 +1,15 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "build:check": "node tools/build.mjs --check",
+    "format": "prettier --write \"src/**/*.{js,css,html,json}\" \".github/workflows/*.yml\" docs/index.html docs/guide.css USER-GUIDE.md docs/COMMUNITY-SOURCE.md docs/PUBLISHING.md tools/build.mjs tools/render-doc-figures.mjs tests/build-single.mjs tests/row-navigation-rc127.mjs tests/trdp-detail-rc132.mjs tests/qa-detail-corpus-rc133.mjs tests/qa-analysis-corpus-rc134.mjs tests/qa-malformed-capture-rc136.mjs",
+    "format:check": "prettier --check \"src/**/*.{js,css,html,json}\" \".github/workflows/*.yml\" docs/index.html docs/guide.css USER-GUIDE.md docs/COMMUNITY-SOURCE.md docs/PUBLISHING.md tools/build.mjs tools/render-doc-figures.mjs tests/build-single.mjs tests/row-navigation-rc127.mjs tests/trdp-detail-rc132.mjs tests/qa-detail-corpus-rc133.mjs tests/qa-analysis-corpus-rc134.mjs tests/qa-malformed-capture-rc136.mjs"
+  },
+  "devDependencies": {
+    "acorn": "8.19.2",
+    "clean-css": "5.3.3",
+    "prettier": "3.6.2",
+    "terser": "5.51.4"
+  }
+}

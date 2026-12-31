@@ -1,5 +1,6 @@
+import { grabProductText, productLine, readProductHtml } from "./helpers/product-html.mjs";
 import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
-const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const html=readProductHtml();
 for(const id of ['core','luaIR','luaPort','jsDissectorCore'])vm.runInThisContext(html.match(new RegExp('<script id="'+id+'">([\\s\\S]*?)</script>'))[1]);
 const root=new URL('../examples/plugins/folder-wasmoon-demo/',import.meta.url);
 const entries=['main.lua','alarming/operational/init.lua','alarming/binary.lua'].map((name,i)=>({name,code:fs.readFileSync(new URL(name,root),'utf8'),module:i!==0}));
@@ -13,6 +14,6 @@ assert.deepEqual(entries.map(e=>context.isLuaLibrary(e)),[false,true,true]);
 assert.equal(context.usesWasmoonUnsupportedFraming(entries[0]),false);assert.equal(context.usesWasmoonUnsupportedFraming({name:'unsupported.lua',code:'goto skip; pinfo.desegment_len=2; ::skip::'}),false);
 assert.equal(context.usesWasmoonUnsupportedFraming({name:'wrapper.lua',code:'local function f(tvb,pinfo,tree) pinfo.desegment_len=2 end'}),false);
 assert.equal(context.usesWasmoonUnsupportedFraming({code:'p.packetscope_fragment = f'}),true);
-assert.match(module,/else await activateRuntime\(active\)/);
-assert.match(module,/engine==='wasm'\?\{module:!!x.module\}/);
+assert.match(module,/else\s*\{?\s*await activateRuntime\(active\)/);
+assert.match(module,/engine===(['"])wasm\1\?\{module:!!x\.module\}/);
 console.log('PASS RC80 nested project Compiled IR compatibility and actual module/framing gate, Wasmoon project activation and debugger manifest wiring');

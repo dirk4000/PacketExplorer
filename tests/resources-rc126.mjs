@@ -1,5 +1,6 @@
+import { grabProductText, productLine, readProductHtml } from "./helpers/product-html.mjs";
 import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
-const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const html=readProductHtml();
 for(const id of ['core','luaIR','jsDissectorCore'])vm.runInThisContext(html.match(new RegExp('<script id="'+id+'">([\\s\\S]*?)</script>'))[1]);
 const caches={tcp:new PsTcpReplayCache(),ip:new PsIPReplayCache(),opcua:new PsUaServiceReplayCache(),transactions:new PsTransactionReplay(),js:new PsJsReplayCache()},list=Object.values(caches);
 assert.equal(psReplayBudgetApply(list,10),2*1048576);

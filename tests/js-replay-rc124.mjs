@@ -1,5 +1,6 @@
+import { grabProductText, productLine, readProductHtml } from "./helpers/product-html.mjs";
 import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
-const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const html=readProductHtml();
 for(const id of ['core','jsDissectorCore'])vm.runInThisContext(html.match(new RegExp('<script id="'+id+'">([\\s\\S]*?)</script>'))[1]);
 globalThis.__rc124Calls=0;
 const code=`register({id:'replaytest',stateless:true,transport:'tcp',ports:[32124],framing:{type:'fixed',size:4},fields:['value','frame','time','source','dest','ports','stage'],columns:true,comments:true,expert:true,sdus:true,
@@ -42,8 +43,8 @@ console.log('PASS RC124 explicit stateless replay, exact metadata/bytes, collisi
 
 // Execute production indexUnified/extraDissection on split TCP PDUs, not an isolated mock.
 const module=html.split('<script type="module">')[1].split('</script>')[0];
-const grab=(a,b)=>{const start=module.indexOf(a),end=module.indexOf(b,start+1);assert.ok(start>=0&&end>start,a);return module.slice(start,end)};
-const lines=module.split('\n'),line=a=>{const x=lines.find(x=>x.startsWith(a));assert.ok(x,a);return x};
+const grab = (a, b) => grabProductText(module, a, b);
+const line = (prefix) => productLine(module, prefix);
 const source=[
  line('const unifiedTransport='),line('let unifiedSkipped='),line('function unifiedSet('),line('function unifiedAppend('),line('function resetUnified('),
  line('function originalIds('),line('async function extraDissection('),grab('function psReconstructedUdpApp(','function publishMessage('),line('function publishMessage('),line('function customFraming('),line('function unifiedNote('),

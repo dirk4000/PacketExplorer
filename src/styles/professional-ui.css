@@ -1,64 +1,374 @@
-
 /* Shared visual system. No row-level decoration or animated layout in analysis hot paths. */
-:root{--ink:#172b3b;--muted:#526679;--line:#d5dfe6;--accent:#176ca4;--bg:#edf2f5;--surface:#fff;--surface-subtle:#f5f8fa;--control-border:#b7c8d3;--focus:#176ca4}
-body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:13px}
-body>header{background:#142d40;min-height:44px;padding:8px 14px;gap:12px;flex-shrink:0}
-body>header strong{font-size:19px;font-weight:650;letter-spacing:-.4px}
-body>header small{font-size:11px;color:#c0d4df;font-variant-numeric:tabular-nums}
-body>header .right{font-size:12px;color:#b9cdd7}
-button,.topMenu summary{border-color:var(--control-border);border-radius:5px;font-weight:500;line-height:1.25}
-button:not(:disabled):hover,.topMenu summary:hover{background:#e8f2f8;border-color:#94b4c9}
-button.primary{background:#176ca4;border-color:#176ca4;color:#fff;font-weight:600}
-button.primary:not(:disabled):hover{background:#105983;border-color:#105983}
-button:disabled{opacity:.55}
-:where(button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-.compactToolbar{min-height:43px;padding:6px 12px;gap:6px;background:var(--surface)}
-.compactToolbar .topMenu summary{border-color:transparent;background:transparent;padding:7px 9px}
-.compactToolbar .topMenu[open] summary{background:#e4eff7;border-color:#adc8dc;color:#104e78}
-.compactToolbar .profilebar{gap:7px;padding-left:9px;border-left:1px solid var(--line)}
-#settings{font-size:19px;min-width:32px}
-.menuPanel{padding:5px;gap:1px;box-shadow:0 6px 20px #142d4026;border:1px solid var(--control-border)}
-.menuPanel button{padding:8px 9px;white-space:normal;overflow-wrap:anywhere}
-.menuGroup{min-width:0;padding:2px 0}
-.menuGroupTitle{padding:7px 9px 5px;color:var(--muted);font-size:11px;font-weight:650;border-bottom:1px solid var(--line);margin-bottom:3px}
-.fileMenu{width:248px;max-width:calc(100vw - 16px)}.fileMenu .menuGroup+.menuGroup{border-top:1px solid var(--line);margin-top:3px;padding-top:4px}.fileMenu .menuGroupTitle{border:0;margin:0;padding:5px 9px 3px}.fileMenu .menuGroup button{padding:7px 9px}
-.analyzeMenu{width:242px}
-@media(min-width:950px){.topMenu[open]>.analyzeMenu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:488px;gap:7px 9px}.analyzeMenu .menuGroup{border:1px solid var(--line);border-radius:4px;padding:3px}}
-.filterbar{background:#f8fafb;padding:7px 12px;gap:7px}
-.filterLabel{font-weight:650;color:#3e566b;white-space:nowrap}
-#filter{padding:7px 10px;border-color:var(--control-border);font-size:13px;border-radius:4px;line-height:1.4}
-#filter.valid{background:#e8f5ed;border-color:#679a7a}#filter.invalid{background:#fff0ee;border-color:#c9534d}
-#filter:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
-.workspace{padding:7px;min-width:0}
-#grid,.panel{border-color:#c2d0da;border-radius:5px;background:white}
-.panel h3{background:#eff4f7;color:#344d61;text-transform:none;font-weight:650;font-size:12px;letter-spacing:0;padding:7px 10px}
-.detailTools{background:#f8fafb;gap:5px}
-.detailTools input{border-color:var(--control-border)}
-.detailFoot{font-size:11px}
-#split{height:9px}#split:after{width:42px;height:3px;background:#95aab9}
-#split:hover:after,#split:focus-visible:after{background:var(--accent)}
-.emptyContent{max-width:85%;color:var(--muted);padding:16px;text-align:center;line-height:1.6}
-.emptyTitle{font-size:19px;color:var(--ink);font-weight:650;margin-bottom:5px}
-.emptyContent small{display:block;margin-top:8px}
-.status{background:#142d40;color:#e0eaf0;min-height:28px;padding:5px 10px;gap:9px;font-size:11px;font-variant-numeric:tabular-nums}
-#count{font-weight:650}
-.w2ui-grid .w2ui-grid-body .w2ui-grid-columns{background:#eaf1f5;color:#294458}
-.w2ui-grid .w2ui-grid-body table .w2ui-col-header{font-weight:600}
-dialog{background:var(--surface);border-color:#aabfce;border-radius:8px;box-shadow:0 18px 48px #132f4440}
-dialog::backdrop{background:#122b405c}
-dialog :is(.dashHead,.helpHead,.settingsHead){border-bottom:1px solid var(--line);padding-bottom:8px;min-width:0}
-dialog .dashHead h2{color:var(--ink);font-size:18px;font-weight:650;letter-spacing:-.25px}
-dialog :is(.analysisTools,.timelineTools,.dashControls){gap:7px 9px}
-dialog :is(input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]):not([type=file]),select,textarea){border-color:var(--control-border)}
-dialog .analysisGrid,dialog .settingsGrid,dialog .tlScroll{border-color:#c2d0da;border-radius:4px}
-#settingsDialog .settingsNav{background:#f0f5f8}
-#settingsDialog .settingsHead,#settingsDialog .settingsFoot{background:#f8fafb}
-.settingsGroup{color:#526679;font-weight:650;letter-spacing:.1px}
-.settingsTabs button[aria-selected=true]{background:#e0eef8;border-color:#a8c7dd;color:#144f7b}
-#settingsDialog .settingsContent{background:white}
-.luaDebuggerSource,.luaDebuggerVars,.luaDebuggerMemoryPanel{border-color:#c2d0da}
-.luaDebuggerToolbar{background:#f1f5f8;border-bottom:1px solid var(--line)}
-.tcpPerfStats{background:#f4f8fa}
-.tcpPerfStreams,.tcpPerfInspect{border-color:#c2d0da;box-shadow:none}
-@media(max-width:850px){.compactToolbar .profilebar{border-left:0;padding-left:0}}
-@media(max-width:700px){body>header{min-height:36px;padding:6px 10px}body>header strong{font-size:17px}body>header small{font-size:0}.compactToolbar,.filterbar{padding:5px 8px;gap:5px}.filterLabel{font-size:12px}.workspace{padding:5px}dialog .dashHead h2{font-size:16px}.emptyTitle{font-size:16px}.emptyContent{padding:6px}.status{font-size:10px}}
+:root {
+  --ink: #172b3b;
+  --muted: #526679;
+  --line: #d5dfe6;
+  --accent: #176ca4;
+  --bg: #edf2f5;
+  --surface: #fff;
+  --surface-subtle: #f5f8fa;
+  --control-border: #b7c8d3;
+  --focus: #176ca4;
+}
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+  font-size: 13px;
+}
+body > header {
+  background: #142d40;
+  min-height: 44px;
+  padding: 8px 14px;
+  gap: 12px;
+  flex-shrink: 0;
+}
+body > header strong {
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.4px;
+}
+body > header small {
+  font-size: 11px;
+  color: #c0d4df;
+  font-variant-numeric: tabular-nums;
+}
+body > header .right {
+  font-size: 12px;
+  color: #b9cdd7;
+}
+button,
+.topMenu summary {
+  border-color: var(--control-border);
+  border-radius: 5px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+button:not(:disabled):hover,
+.topMenu summary:hover {
+  background: #e8f2f8;
+  border-color: #94b4c9;
+}
+button.primary {
+  background: #176ca4;
+  border-color: #176ca4;
+  color: #fff;
+  font-weight: 600;
+}
+button.primary:not(:disabled):hover {
+  background: #105983;
+  border-color: #105983;
+}
+button:disabled {
+  opacity: 0.55;
+}
+:where(button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.compactToolbar {
+  min-height: 43px;
+  padding: 6px 12px;
+  gap: 6px;
+  background: var(--surface);
+}
+.compactToolbar .topMenu summary {
+  border-color: transparent;
+  background: transparent;
+  padding: 7px 9px;
+}
+.compactToolbar .topMenu[open] summary {
+  background: #e4eff7;
+  border-color: #adc8dc;
+  color: #104e78;
+}
+.compactToolbar .profilebar {
+  gap: 7px;
+  padding-left: 9px;
+  border-left: 1px solid var(--line);
+}
+#settings {
+  font-size: 19px;
+  min-width: 32px;
+}
+.menuPanel {
+  padding: 5px;
+  gap: 1px;
+  box-shadow: 0 6px 20px #142d4026;
+  border: 1px solid var(--control-border);
+}
+.menuPanel button {
+  padding: 8px 9px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.menuGroup {
+  min-width: 0;
+  padding: 2px 0;
+}
+.menuGroupTitle {
+  padding: 7px 9px 5px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 650;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 3px;
+}
+.fileMenu {
+  width: 248px;
+  max-width: calc(100vw - 16px);
+}
+.fileMenu .menuGroup + .menuGroup {
+  border-top: 1px solid var(--line);
+  margin-top: 3px;
+  padding-top: 4px;
+}
+.fileMenu .menuGroupTitle {
+  border: 0;
+  margin: 0;
+  padding: 5px 9px 3px;
+}
+.fileMenu .menuGroup button {
+  padding: 7px 9px;
+}
+.analyzeMenu {
+  width: 242px;
+}
+@media (min-width: 950px) {
+  .topMenu[open] > .analyzeMenu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 488px;
+    gap: 7px 9px;
+  }
+  .analyzeMenu .menuGroup {
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 3px;
+  }
+}
+.filterbar {
+  background: #f8fafb;
+  padding: 7px 12px;
+  gap: 7px;
+}
+.filterLabel {
+  font-weight: 650;
+  color: #3e566b;
+  white-space: nowrap;
+}
+#filter {
+  padding: 7px 10px;
+  border-color: var(--control-border);
+  font-size: 13px;
+  border-radius: 4px;
+  line-height: 1.4;
+}
+#filter.valid {
+  background: #e8f5ed;
+  border-color: #679a7a;
+}
+#filter.invalid {
+  background: #fff0ee;
+  border-color: #c9534d;
+}
+#filter:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.workspace {
+  padding: 7px;
+  min-width: 0;
+}
+#grid,
+.panel {
+  border-color: #c2d0da;
+  border-radius: 5px;
+  background: white;
+}
+.panel h3 {
+  background: #eff4f7;
+  color: #344d61;
+  text-transform: none;
+  font-weight: 650;
+  font-size: 12px;
+  letter-spacing: 0;
+  padding: 7px 10px;
+}
+.detailTools {
+  background: #f8fafb;
+  gap: 5px;
+}
+.detailTools input {
+  border-color: var(--control-border);
+}
+.detailFoot {
+  font-size: 11px;
+}
+#split {
+  height: 9px;
+}
+#split:after {
+  width: 42px;
+  height: 3px;
+  background: #95aab9;
+}
+#split:hover:after,
+#split:focus-visible:after {
+  background: var(--accent);
+}
+.emptyContent {
+  max-width: 85%;
+  color: var(--muted);
+  padding: 16px;
+  text-align: center;
+  line-height: 1.6;
+}
+.emptyTitle {
+  font-size: 19px;
+  color: var(--ink);
+  font-weight: 650;
+  margin-bottom: 5px;
+}
+.emptyContent small {
+  display: block;
+  margin-top: 8px;
+}
+.status {
+  background: #142d40;
+  color: #e0eaf0;
+  min-height: 28px;
+  padding: 5px 10px;
+  gap: 9px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+#count {
+  font-weight: 650;
+}
+.w2ui-grid .w2ui-grid-body .w2ui-grid-columns {
+  background: #eaf1f5;
+  color: #294458;
+}
+.w2ui-grid .w2ui-grid-body table .w2ui-col-header {
+  font-weight: 600;
+}
+dialog {
+  background: var(--surface);
+  border-color: #aabfce;
+  border-radius: 8px;
+  box-shadow: 0 18px 48px #132f4440;
+}
+dialog::backdrop {
+  background: #122b405c;
+}
+dialog :is(.dashHead, .helpHead, .settingsHead) {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+  min-width: 0;
+}
+dialog .dashHead h2 {
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.25px;
+}
+dialog :is(.analysisTools, .timelineTools, .dashControls) {
+  gap: 7px 9px;
+}
+dialog
+  :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]):not(
+        [type="file"]
+      ),
+    select,
+    textarea
+  ) {
+  border-color: var(--control-border);
+}
+dialog .analysisGrid,
+dialog .settingsGrid,
+dialog .tlScroll {
+  border-color: #c2d0da;
+  border-radius: 4px;
+}
+#settingsDialog .settingsNav {
+  background: #f0f5f8;
+}
+#settingsDialog .settingsHead,
+#settingsDialog .settingsFoot {
+  background: #f8fafb;
+}
+.settingsGroup {
+  color: #526679;
+  font-weight: 650;
+  letter-spacing: 0.1px;
+}
+.settingsTabs button[aria-selected="true"] {
+  background: #e0eef8;
+  border-color: #a8c7dd;
+  color: #144f7b;
+}
+#settingsDialog .settingsContent {
+  background: white;
+}
+.luaDebuggerSource,
+.luaDebuggerVars,
+.luaDebuggerMemoryPanel {
+  border-color: #c2d0da;
+}
+.luaDebuggerToolbar {
+  background: #f1f5f8;
+  border-bottom: 1px solid var(--line);
+}
+.tcpPerfStats {
+  background: #f4f8fa;
+}
+.tcpPerfStreams,
+.tcpPerfInspect {
+  border-color: #c2d0da;
+  box-shadow: none;
+}
+@media (max-width: 850px) {
+  .compactToolbar .profilebar {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+@media (max-width: 700px) {
+  body > header {
+    min-height: 36px;
+    padding: 6px 10px;
+  }
+  body > header strong {
+    font-size: 17px;
+  }
+  body > header small {
+    font-size: 0;
+  }
+  .compactToolbar,
+  .filterbar {
+    padding: 5px 8px;
+    gap: 5px;
+  }
+  .filterLabel {
+    font-size: 12px;
+  }
+  .workspace {
+    padding: 5px;
+  }
+  dialog .dashHead h2 {
+    font-size: 16px;
+  }
+  .emptyTitle {
+    font-size: 16px;
+  }
+  .emptyContent {
+    padding: 6px;
+  }
+  .status {
+    font-size: 10px;
+  }
+}

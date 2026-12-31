@@ -1,7 +1,8 @@
+import { grabProductText, productLine, readProductHtml } from "./helpers/product-html.mjs";
 import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
-const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const html=readProductHtml();
 for(const id of ['core','luaIR','luaPort','jsDissectorCore'])vm.runInThisContext(html.match(new RegExp('<script id="'+id+'">([\\s\\S]*?)</script>'))[1]);
 // Reproduce both phases of the exact reported JS TDZ error, intentionally, in independent plugins.
 const brokenInit={kind:'js',name:'init-failure.js',enabled:true,code:'// first line\nconst before = groups;\nconst groups = [];'};

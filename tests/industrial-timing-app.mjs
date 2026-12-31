@@ -1,8 +1,9 @@
+import { grabProductText, productLine, readProductHtml } from "./helpers/product-html.mjs";
 import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
-const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');vm.runInThisContext(html.match(/<script id="core">([\s\S]*?)<\/script>/)[1]);
+const html=readProductHtml();vm.runInThisContext(html.match(/<script id="core">([\s\S]*?)<\/script>/)[1]);
 const buf=Uint8Array.from(fs.readFileSync(new URL('./fixtures/industrial-timing.pcap',import.meta.url))).buffer,meta=[...parseCapture(buf)],packets=[],stores=newPacketStores();
 for(const m of meta){const i=packets.length,p={...m,...decode(buf,m),id:i+1,file:0};for(const [k,v] of Object.entries(p.f))stores.fields.ensure(k,v).set(i,v);p.f=stores.fields.ref(i);packets.push(p)}
-const module=html.split('<script type="module">')[1].split('</script>')[0],start=module.indexOf('// RC69 Industrial Timing snapshot controller.'),end=module.indexOf("const trdpCanvas=$('trdpAnalysisPlot');",start);assert.ok(start>=0&&end>start);const source=module.slice(start,end);
+const source = grabProductText(html, "let timingModel=null", "const trdpCanvas=$('trdpAnalysisPlot')");
 const env=`
 const packetStores=stores,xmlProject={telegrams:new Map([[1001,{cycle:1000}]])},unifiedRows=[],captures=[{name:'industrial-timing.pcap'}],config={profiles:[{id:'default',base:''}]};let view=packets.slice(),busy=false,virtualDirty=false,applied='',jumped=null,downloads=[],liveSocket=null;const ctx=new Proxy({},{get:(t,k)=>t[k]??(()=>{}),set:(t,k,v)=>(t[k]=v,true)}),elems={};
 const $=id=>elems[id]??=({value:({timingNominal:'1',timingTolerance:'10',timingProtocol:'all',timingMode:'interval',timingScope:'all'})[id]??'',open:id==='timingDialog',checked:false,disabled:false,textContent:'',clientWidth:900,clientHeight:245,replaceChildren(...a){this.children=a},append(...a){this.children=(this.children||[]).concat(a)},addEventListener(k,f){this[k]=f},getContext(){return ctx},getBoundingClientRect(){return {left:0,top:0,width:900,height:245}},showModal(){this.open=true},close(){this.open=false;this.onclose?.()},click(){return this.onclick?.()},setPointerCapture(){}});

@@ -1,11 +1,12 @@
+import { grabProductText, productLine, readProductHtml } from "./helpers/product-html.mjs";
 import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
-const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const html=readProductHtml();
 for(const id of ['core','luaIR','luaPort','jsDissectorCore'])vm.runInThisContext(html.match(new RegExp('<script id="'+id+'">([\\s\\S]*?)</script>'))[1]);
 const module=html.split('<script type="module">')[1].split('</script>')[0];
-const grab=(a,b)=>{const start=module.indexOf(a),end=module.indexOf(b,start+1);assert.ok(start>=0&&end>start,a);return module.slice(start,end)};
-const lines=module.split('\n'),line=a=>{const x=lines.find(x=>x.startsWith(a));assert.ok(x,a);return x};
+const grab = (a, b) => grabProductText(module, a, b);
+const line = (prefix) => productLine(module, prefix);
 vm.runInThisContext(line('function rc22Suggestions('));
 const luaCode=`local p=Proto('myproto','My Protocol')
 local a=ProtoField.uint8('myproto.field1','Value')

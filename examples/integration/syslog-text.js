@@ -2,11 +2,11 @@
 function checkTextRange(view,o,n) { if (n === -1) n=view.byteLength-o; if (!Number.isSafeInteger(o)||!Number.isSafeInteger(n)||o<0||n<0||o+n>view.byteLength) throw new RangeError("Invalid Lua range"); return n; }
 function readText(view,o,n,z=false) { n=checkTextRange(view,o,n); if(n>4096) throw new RangeError("String limit"); const bytes=new Uint8Array(view.buffer,view.byteOffset+o,n); if(z){ const end=bytes.indexOf(0); if(end>=0) return String.fromCharCode(...bytes.subarray(0,end)); } return String.fromCharCode(...bytes); }
 
-function psPortByteString(s){if(typeof s!=='string'||s.length>8192||/[^\x00-\xff]/.test(s))throw new RangeError("Expected bounded Lua byte string");return s;}
+function psPortByteString(s){if(typeof s!=="string"||s.length>8192||/[^\x00-\xff]/.test(s)){throw new RangeError("Expected bounded Lua byte string")}return s}
 
-function psPortStringLimit(s){if(s.length>8192)throw new RangeError("String limit");return s;}
+function psPortStringLimit(s){if(s.length>8192){throw new RangeError("String limit")}return s}
 
-function psPortReplaceCount(s,p,replacement){let count=0;const out=s.replaceAll(p,()=>{count++;return replacement;});return [psPortStringLimit(out),count];}
+function psPortReplaceCount(s,p,replacement){let count=0;const out=s.replaceAll(p,()=>{count++;return replacement});return[psPortStringLimit(out),count]}
 
 const lua_regex_1 = /[\n\r]/g;
 

@@ -1,5 +1,6 @@
+import { grabProductText, productLine, readProductHtml } from "./helpers/product-html.mjs";
 import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
-const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const html=readProductHtml();
 for(const id of ['core','luaIR','luaPort','jsDissectorCore'])vm.runInThisContext(html.match(new RegExp('<script id="'+id+'">([\\s\\S]*?)</script>'))[1]);
 const code=fs.readFileSync(new URL('../examples/plugins/field-extract.lua',import.meta.url),'utf8'),entries=[{name:'field-extract.lua',code}];
 const ir=psLuaCompile(entries);assert.deepEqual(ir.extractors,['udp.dstport','ip.src','ip.addr','tcp.dstport']);

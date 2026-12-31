@@ -1,8 +1,10 @@
+import { grabProductText, productLine, readProductHtml } from "./helpers/product-html.mjs";
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
-const lines=html.split('\n'),line=prefix=>{const s=lines.find(x=>x.startsWith(prefix));assert.ok(s,prefix);return s};
-const open=line('let streamRequest=0;async function followOpen('),bind=line("$('streamDir').onchange=");
+const html=readProductHtml();
+const line = (prefix) => productLine(html, prefix);
+const open = [line("let streamRequest=0"), line("async function followOpen(")].join("\n");
+const bind = grabProductText(html, "$('streamDir').onchange=", "function packetMenu(");
 const result=await new Function('assert',`return (async()=>{
  const events=[],s={kind:'tcp',id:0,file:0},captures=[{name:'fixture.pcap'}],transport={flows:new Map([['tcp:0',s]])},unifiedTransport=transport;
  let currentStream,streamResult;

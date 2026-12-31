@@ -1,7 +1,8 @@
+import { grabProductText, productLine, readProductHtml } from "./helpers/product-html.mjs";
 import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
-const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const html=readProductHtml();
 for(const id of ['core','jsDissectorCore'])vm.runInThisContext(html.match(new RegExp('<script id="'+id+'">([\\s\\S]*?)</script>'))[1]);
 const dir=new URL('../examples/reassembly/',import.meta.url);
 const expected=JSON.parse(fs.readFileSync(new URL('expected.json',dir)));
@@ -22,8 +23,8 @@ for(const name of ['media-udp','media-tcp']){
 function fieldSetAll(o,f,i){for(const [k,v] of Object.entries(o))f.ensure(k,v).set(i,v);return f.ref(i)}
 assert.equal(packets.length,19);
 const module=html.split('<script type="module">')[1].split('</script>')[0];
-const grab=(a,b)=>{const start=module.indexOf(a),end=module.indexOf(b,start+1);assert.ok(start>=0&&end>start,a);return module.slice(start,end)};
-const lines=module.split('\n'),line=a=>{const x=lines.find(x=>x.startsWith(a));assert.ok(x,a);return x};
+const grab = (a, b) => grabProductText(module, a, b);
+const line = (prefix) => productLine(module, prefix);
 const source=[
  line('const unifiedTransport='),line('let unifiedSkipped='),line('function unifiedSet('),line('function unifiedAppend('),line('function resetUnified('),
  line('function originalIds('),line('async function extraDissection('),grab('function psReconstructedUdpApp(','function publishMessage('),line('function publishMessage('),line('function customFraming('),line('function unifiedNote('),

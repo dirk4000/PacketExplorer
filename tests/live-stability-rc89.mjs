@@ -1,5 +1,6 @@
+import { grabProductText, productLine, readProductHtml } from "./helpers/product-html.mjs";
 import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';import crypto from 'node:crypto';
-const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8'),get=id=>html.match(new RegExp('<script id="'+id+'"[^>]*>([\\s\\S]*?)<\\/script>'))[1];
+const html=readProductHtml(),get=id=>html.match(new RegExp('<script id="'+id+'"[^>]*>([\\s\\S]*?)<\\/script>'))[1];
 for(const id of ['core','luaIR'])vm.runInThisContext(get(id));
 const src=fs.readFileSync(new URL('fixtures/preview-http.pcap',import.meta.url));
 const sha=a=>crypto.createHash('sha256').update(a).digest('hex');

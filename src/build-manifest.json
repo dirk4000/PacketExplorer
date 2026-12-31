@@ -1,67 +1,25 @@
 {
-  "style-01": [
-    "styles/style-01.css"
-  ],
-  "style-02": [
-    "styles/style-02.css"
-  ],
-  "style-03": [
-    "styles/style-03.css"
-  ],
-  "style-04": [
-    "styles/style-04.css"
-  ],
-  "style-05": [
-    "styles/style-05.css"
-  ],
-  "style-06": [
-    "styles/style-06.css"
-  ],
-  "style-07": [
-    "styles/style-07.css"
-  ],
-  "style-08": [
-    "styles/style-08.css"
-  ],
-  "style-09": [
-    "styles/professional-ui.css"
-  ],
-  "style-10": [
-    "styles/professional-analysis.css"
-  ],
-  "style-11": [
-    "styles/protocol-details.css"
-  ],
-  "style-12": [
-    "styles/style-12.css"
-  ],
-  "style-13": [
-    "styles/narrow-settings.css"
-  ],
-  "style-14": [
-    "styles/mobile.css"
-  ],
-  "style-15": [
-    "styles/style-15.css"
-  ],
-  "style-16": [
-    "styles/style-16.css"
-  ],
-  "style-17": [
-    "styles/style-17.css"
-  ],
-  "style-18": [
-    "styles/style-18.css"
-  ],
-  "style-19": [
-    "styles/style-19.css"
-  ],
-  "style-20": [
-    "styles/style-20.css"
-  ],
-  "style-21": [
-    "styles/style-21.css"
-  ],
+  "style-01": ["styles/style-01.css"],
+  "style-02": ["styles/style-02.css"],
+  "style-03": ["styles/style-03.css"],
+  "style-04": ["styles/style-04.css"],
+  "style-05": ["styles/style-05.css"],
+  "style-06": ["styles/style-06.css"],
+  "style-07": ["styles/style-07.css"],
+  "style-08": ["styles/style-08.css"],
+  "style-09": ["styles/professional-ui.css"],
+  "style-10": ["styles/professional-analysis.css"],
+  "style-11": ["styles/protocol-details.css"],
+  "style-12": ["styles/style-12.css"],
+  "style-13": ["styles/narrow-settings.css"],
+  "style-14": ["styles/mobile.css"],
+  "style-15": ["styles/style-15.css"],
+  "style-16": ["styles/style-16.css"],
+  "style-17": ["styles/style-17.css"],
+  "style-18": ["styles/style-18.css"],
+  "style-19": ["styles/style-19.css"],
+  "style-20": ["styles/style-20.css"],
+  "style-21": ["styles/style-21.css"],
   "core": [
     "core/plugin-log.js",
     "core/packet-store.js",
@@ -93,27 +51,13 @@
     "analysis/industrial-timing.js",
     "analysis/network-models.js"
   ],
-  "js-dissector-core": [
-    "plugins/js-dissector-core.js"
-  ],
-  "lua-port": [
-    "plugins/lua-port.js"
-  ],
-  "lua-ir": [
-    "plugins/lua-ir.js"
-  ],
-  "wasmoon-license": [
-    "assets/wasmoon-license.txt"
-  ],
-  "wasmoon-js-base64": [
-    "assets/wasmoon-js-base64.txt"
-  ],
-  "wasmoon-wasm-base64": [
-    "assets/wasmoon-wasm-base64.txt"
-  ],
-  "lua-worker": [
-    "workers/lua-worker.js"
-  ],
+  "js-dissector-core": ["plugins/js-dissector-core.js"],
+  "lua-port": ["plugins/lua-port.js"],
+  "lua-ir": ["plugins/lua-ir.js"],
+  "wasmoon-license": ["assets/wasmoon-license.txt"],
+  "wasmoon-js-base64": ["assets/wasmoon-js-base64.txt"],
+  "wasmoon-wasm-base64": ["assets/wasmoon-wasm-base64.txt"],
+  "lua-worker": ["workers/lua-worker.js"],
   "application": [
     "ui/bootstrap.js",
     "workers/index-and-decode.js",

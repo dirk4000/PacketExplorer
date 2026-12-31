@@ -13,10 +13,10 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: "3.12"
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: "22"
       - name: Run full Chromium coverage suite
         run: python tools/chromium_test_runner.py --full --coverage --install --reports-dir reports/release-v0.13.1 --timeout 900 --soak-seconds 45
       - name: Build and verify source package

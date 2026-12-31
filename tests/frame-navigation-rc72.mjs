@@ -1,6 +1,7 @@
+import { grabProductText, productLine, readProductHtml } from "./helpers/product-html.mjs";
 import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
-const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8'),mod=html.split('<script type="module">')[1].split('</script>')[0];
-const grab=(a,b)=>{const i=mod.indexOf(a),j=mod.indexOf(b,i+1);assert(i>=0&&j>i,a);return mod.slice(i,j)};
+const html=readProductHtml(),mod=html.split('<script type="module">')[1].split('</script>')[0];
+const grab = (a, b) => grabProductText(mod, a, b);
 const nodes=new Map(),$=id=>{if(!nodes.has(id))nodes.set(id,{hidden:true,value:'',textContent:'',style:{},close(){this.closed=true},showModal(){this.open=true},focus(){},select(){}});return nodes.get(id)};
 const packets=Array.from({length:2500},(_,i)=>({id:i+1,ts:1700000000+i/1000,file:0,f:{}})),view=packets.filter(p=>p.id%2===0).reverse();
 let renders=0,selectedId=null,scroll=null,statusText='',filters=0;
@@ -14,6 +15,9 @@ ctx.coEventFrame=packets[0];await ctx.coJump();assert.equal($('coDialog').closed
 ctx.jumpTimeline(2500);assert.equal(ctx.frameContext,null);assert.equal(selectedId,2500);
 assert.equal(ctx.jumpTimeline(0),false);assert.equal(ctx.jumpTimeline(2501),false);
 const p={ts:100,tsSec:100,tsFrac:101,tsScale:1000000000};assert.equal(ctx.coReferenceLabel(p),'+0.000000001 s from ref #5');
-assert.match(mod,/\['firstFrame','First frame'/);assert.match(mod,/\['lastFrame','Last frame'/);assert.match(mod,/\['ref','Ref Δ \(s, original\)'/);assert.match(mod,/b\.onclick=\(\)=>\{coEventFrame=p;coJump\(\)\}/);
+assert.match(mod,/\[(['"])firstFrame\1,(['"])First frame\2/);
+assert.match(mod,/\[(['"])lastFrame\1,(['"])Last frame\2/);
+assert.match(mod,/\[(['"])ref\1,(['"])Ref Δ \(s, original\)\2/);
+assert.match(mod,/b\.onclick=\(\)=>\{coEventFrame=p;coJump\(\);?\}/);
 assert.equal(filters,0);assert(renders>=4);assert(Number.isInteger(scroll));
 console.log('PASS production Go to frame and Event Correlation jump: sorted/paged grid, filtered-out context, return, boundary validation, no display-filter change, nanosecond reference label');

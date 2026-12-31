@@ -1,7 +1,8 @@
+import { grabProductText, productLine, readProductHtml } from "./helpers/product-html.mjs";
 import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
-const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const html=readProductHtml();
 for(const id of ['core','luaIR'])vm.runInThisContext(html.match(new RegExp('<script id="'+id+'">([\\s\\S]*?)</script>'))[1]);
 const source=fs.readFileSync(new URL('../examples/debugger/debug.lua',import.meta.url),'utf8');
 const helper=fs.readFileSync(new URL('../examples/debugger/dbg.helper.lua',import.meta.url),'utf8');
@@ -105,8 +106,10 @@ function stub(tag='div',attrs={}){
 }
 const elements=new Map(),$=id=>{if(!elements.has(id))elements.set(id,stub(['luaDebuggerFile','luaDebuggerMemorySelect'].includes(id)?'select':'div'));return elements.get(id)};
 const browser={$: $,node:stub,Option:function(text,value){return {text,value}},decoderTable:(el,headers,rows)=>{el.rows=rows;el.replaceChildren()},note:text=>stub('p',{text}),busy:false,selected:1,selectedMessage:null,packets:[p],captures:[{}],unifiedRows:[],plugins:entries.map(x=>({...x,kind:'lua',enabled:true})),luaIR:original,worker:null,jsProject:{},psLuaDebugRun,psLuaDebugNext,psLuaMemoryWatch,psLuaMemoryWindow,psLuaMemoryOffset,PS_LUA_MEMORY_PAGE,escapeHtml:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),psMessageBytes,ipFragmentMeta:q=>q.fragment,rawBytes:async()=>m.bytes};
-const controllerEnd=html.indexOf("$('pluginPrintEnabled').onchange=",begin);
-vm.runInNewContext(html.slice(begin,controllerEnd),browser);
+vm.runInNewContext(
+  grabProductText(html, "async function psLuaDebuggerPayload(", "$('pluginPrintEnabled').onchange="),
+  browser
+);
 await $('luaDebuggerOpen').onclick();
 assert.equal($('luaDebuggerDialog').open,true);
 assert.match($('luaDebuggerStatus').textContent,/Frame 1 · packet · dbgproto · 3 bytes · Step 1/);

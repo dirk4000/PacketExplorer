@@ -1,10 +1,11 @@
+import { grabProductText, productLine, readProductHtml } from "./helpers/product-html.mjs";
 /** Execute the real workspace restore and timeline navigation routines in a minimal DOM/storage adapter. */
 import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
-const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const html=readProductHtml();
 const core=html.match(/<script id="core">([\s\S]*?)<\/script>/)[1];
-const grab=(a,b)=>{const i=html.indexOf(a),j=html.indexOf(b,i+1);assert(i>=0&&j>i,a);return html.slice(i,j)};
+const grab = (a, b) => grabProductText(html, a, b);
 const adapter=`
 const noop=()=>{},elements=new Map(),$=id=>{if(!elements.has(id))elements.set(id,{checked:true,value:'',hidden:true,close:noop});return elements.get(id)};
 const document={querySelectorAll:()=>[]},confirm=()=>true,localStorage={setItem:noop},pluginKey='plugins',customKey='custom';

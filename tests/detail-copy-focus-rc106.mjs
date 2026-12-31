@@ -1,6 +1,7 @@
+import { grabProductText, productLine, readProductHtml } from "./helpers/product-html.mjs";
 import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
-const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
-const clip=html.slice(html.indexOf('let detailCopyOwner=false;'),html.indexOf("$('tree').addEventListener('contextmenu'"));
+const html=readProductHtml();
+const clip = grabProductText(html, 'let detailCopyOwner=false;', "$('tree').addEventListener('contextmenu'");
 const listeners={},body={},tree={closest:s=>s.includes('#tree')?tree:null},button={closest:s=>s.includes('#detailCopy')?button:null},input={closest:()=>null};
 const document={body,addEventListener:(name,fn)=>listeners[name]=fn};
 let copied=0,selection='',ids=[1],writes=[];
