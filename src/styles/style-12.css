@@ -1,21 +1,311 @@
-
-#pluginEditorDialog{width:min(1180px,96vw);height:min(820px,94dvh);max-width:96vw;max-height:94dvh;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:11px;color:var(--ink);background:var(--surface,#fff)}
-#pluginEditorDialog[open]{display:flex;flex-direction:column;gap:0}
-#pluginEditorDialog>.dashHead{padding:10px 15px;flex:none;border-bottom:1px solid var(--line);margin:0;justify-content:space-between;background:#eff4f9}
-#pluginEditorTitle{margin:0;font-size:18px}.pluginEditorHeading{display:flex;flex-direction:column;min-width:0;flex:1}
-.pluginEditorBar,.pluginEditorStatus,.pluginEditorFooter{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 12px;flex:none;border-bottom:1px solid var(--line)}
-.pluginEditorBar label,.pluginEditorStatus label{display:flex;align-items:center;gap:6px;min-width:0}.pluginEditorFile{flex:1 1 270px}.pluginEditorFile input{width:100%;min-width:0;flex:1}.pluginEditorEnable{white-space:nowrap}
-.pluginEditorPane{flex:1 1 0;min-height:84px;display:grid;grid-template-columns:66px minmax(0,1fr);overflow:hidden;background:white;position:relative}
-#pluginEditorGutter,#pluginEditorCode{font:13px/20px ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;box-sizing:border-box;padding:10px 10px 10px 0;margin:0;border:0;border-radius:0;tab-size:4}
-#pluginEditorGutter{position:relative;overflow:hidden;background:#f0f3f7;color:#718096;text-align:right;border-right:1px solid var(--line);user-select:none;white-space:pre}
-#pluginEditorGutter>div{position:absolute;left:0;right:9px;height:20px;line-height:20px}
-#pluginEditorGutter>.editorCurrentLine{color:#174a86;font-weight:700;background:#dce9f7}
-#pluginEditorCode{width:100%;height:100%;min-width:0;min-height:0;padding:10px 12px;resize:none;outline:none;overflow:auto;white-space:pre;background:#fff;color:#152237;box-shadow:none}
-#pluginEditorCode:focus{box-shadow:inset 0 0 0 1px #5a91c6}
-.pluginEditorStatus{font-size:12px;padding:4px 12px;background:#f6f8fb;color:#526579}.pluginEditorStatus input{width:72px}.pluginEditorStatus button{padding:3px 8px}#pluginEditorDirty{flex:1}
-.pluginEditorOutput{flex:0 1 29%;min-height:82px;display:flex;flex-direction:column;min-width:0;overflow:hidden;border-top:1px solid var(--line);background:#fafbfd}
-.pluginEditorOutput>header{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:none;padding:6px 12px;border-bottom:1px solid var(--line);background:#eef3f8}.pluginEditorOutput>header span{flex:1;font-size:12px;color:#526579}.pluginEditorOutput>header button{font-size:12px;padding:4px 8px}
-.pluginEditorOutputScroll{overflow:auto;min-height:0;flex:1}.pluginEditorOutput table{width:100%;border-collapse:collapse;font-size:12px;text-align:left;table-layout:fixed}.pluginEditorOutput th{position:sticky;top:0;background:#f0f3f7;z-index:1}.pluginEditorOutput th,.pluginEditorOutput td{padding:5px 8px;border-bottom:1px solid #e4e9ef;overflow-wrap:anywhere;vertical-align:top}.pluginEditorOutput th:nth-child(1){width:65px}.pluginEditorOutput th:nth-child(2){width:24%}.pluginEditorOutput th:nth-child(3){width:58px}.pluginEditorOutput tr[data-jump]{cursor:pointer}.pluginEditorOutput tr[data-jump]:hover,.pluginEditorOutput tr[data-jump]:focus{background:#e2edf9;outline:none}.pluginEditorOutput tr[data-level="Error"] td:first-child{color:#b42318;font-weight:600}.pluginEditorOutput tr[data-level="Warning"] td:first-child{color:#96620d;font-weight:600}#pluginEditorEmpty{padding:10px 12px}
-.pluginEditorFooter{border-top:1px solid var(--line);border-bottom:0;background:#fff;padding:9px 12px}.pluginEditorFooter span{flex:1 1 220px;font-size:12px;overflow-wrap:anywhere;min-width:0}.pluginEditorFooter button{min-width:90px}
-@media(max-width:700px){#pluginEditorDialog{width:calc(100vw - 12px);height:calc(100dvh - 12px);max-width:calc(100vw - 12px);max-height:calc(100dvh - 12px)}#pluginEditorDialog>.dashHead{padding:8px}.pluginEditorBar,.pluginEditorStatus,.pluginEditorFooter{padding:5px 8px;gap:5px}.pluginEditorFile{flex-basis:100%}.pluginEditorBar button{padding:5px 7px;font-size:12px}.pluginEditorPane{grid-template-columns:48px minmax(0,1fr)}#pluginEditorCode,#pluginEditorGutter{font-size:12px}.pluginEditorOutput th:nth-child(1){width:46px}.pluginEditorOutput th:nth-child(2){width:22%}.pluginEditorOutput th:nth-child(3){width:42px}.pluginEditorOutput td,.pluginEditorOutput th{padding:4px}.pluginEditorFooter span{flex-basis:100%;min-height:14px}.pluginEditorFooter button{min-width:0}.pluginEditorOutput{flex-basis:25%;min-height:84px}}
-@media(max-height:500px){#pluginEditorDialog>.dashHead{padding:5px 8px}.pluginEditorBar,.pluginEditorStatus,.pluginEditorFooter{padding:3px 8px}.pluginEditorOutput{flex-basis:23%;min-height:64px}.pluginEditorPane{min-height:65px}}
+#pluginEditorDialog {
+  width: min(1180px, 96vw);
+  height: min(820px, 94dvh);
+  max-width: 96vw;
+  max-height: 94dvh;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  color: var(--ink);
+  background: var(--surface, #fff);
+}
+#pluginEditorDialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+#pluginEditorDialog > .dashHead {
+  padding: 10px 15px;
+  flex: none;
+  border-bottom: 1px solid var(--line);
+  margin: 0;
+  justify-content: space-between;
+  background: #eff4f9;
+}
+#pluginEditorTitle {
+  margin: 0;
+  font-size: 18px;
+}
+.pluginEditorHeading {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.pluginEditorBar,
+.pluginEditorStatus,
+.pluginEditorFooter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 7px 12px;
+  flex: none;
+  border-bottom: 1px solid var(--line);
+}
+.pluginEditorBar label,
+.pluginEditorStatus label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.pluginEditorFile {
+  flex: 1 1 270px;
+}
+.pluginEditorFile input {
+  width: 100%;
+  min-width: 0;
+  flex: 1;
+}
+.pluginEditorEnable {
+  white-space: nowrap;
+}
+.pluginEditorPane {
+  flex: 1 1 0;
+  min-height: 84px;
+  display: grid;
+  grid-template-columns: 66px minmax(0, 1fr);
+  overflow: hidden;
+  background: white;
+  position: relative;
+}
+#pluginEditorGutter,
+#pluginEditorCode {
+  font:
+    13px/20px ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    "Liberation Mono",
+    monospace;
+  box-sizing: border-box;
+  padding: 10px 10px 10px 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  tab-size: 4;
+}
+#pluginEditorGutter {
+  position: relative;
+  overflow: hidden;
+  background: #f0f3f7;
+  color: #718096;
+  text-align: right;
+  border-right: 1px solid var(--line);
+  user-select: none;
+  white-space: pre;
+}
+#pluginEditorGutter > div {
+  position: absolute;
+  left: 0;
+  right: 9px;
+  height: 20px;
+  line-height: 20px;
+}
+#pluginEditorGutter > .editorCurrentLine {
+  color: #174a86;
+  font-weight: 700;
+  background: #dce9f7;
+}
+#pluginEditorCode {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 10px 12px;
+  resize: none;
+  outline: none;
+  overflow: auto;
+  white-space: pre;
+  background: #fff;
+  color: #152237;
+  box-shadow: none;
+}
+#pluginEditorCode:focus {
+  box-shadow: inset 0 0 0 1px #5a91c6;
+}
+.pluginEditorStatus {
+  font-size: 12px;
+  padding: 4px 12px;
+  background: #f6f8fb;
+  color: #526579;
+}
+.pluginEditorStatus input {
+  width: 72px;
+}
+.pluginEditorStatus button {
+  padding: 3px 8px;
+}
+#pluginEditorDirty {
+  flex: 1;
+}
+.pluginEditorOutput {
+  flex: 0 1 29%;
+  min-height: 82px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  background: #fafbfd;
+}
+.pluginEditorOutput > header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex: none;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--line);
+  background: #eef3f8;
+}
+.pluginEditorOutput > header span {
+  flex: 1;
+  font-size: 12px;
+  color: #526579;
+}
+.pluginEditorOutput > header button {
+  font-size: 12px;
+  padding: 4px 8px;
+}
+.pluginEditorOutputScroll {
+  overflow: auto;
+  min-height: 0;
+  flex: 1;
+}
+.pluginEditorOutput table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  text-align: left;
+  table-layout: fixed;
+}
+.pluginEditorOutput th {
+  position: sticky;
+  top: 0;
+  background: #f0f3f7;
+  z-index: 1;
+}
+.pluginEditorOutput th,
+.pluginEditorOutput td {
+  padding: 5px 8px;
+  border-bottom: 1px solid #e4e9ef;
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+.pluginEditorOutput th:nth-child(1) {
+  width: 65px;
+}
+.pluginEditorOutput th:nth-child(2) {
+  width: 24%;
+}
+.pluginEditorOutput th:nth-child(3) {
+  width: 58px;
+}
+.pluginEditorOutput tr[data-jump] {
+  cursor: pointer;
+}
+.pluginEditorOutput tr[data-jump]:hover,
+.pluginEditorOutput tr[data-jump]:focus {
+  background: #e2edf9;
+  outline: none;
+}
+.pluginEditorOutput tr[data-level="Error"] td:first-child {
+  color: #b42318;
+  font-weight: 600;
+}
+.pluginEditorOutput tr[data-level="Warning"] td:first-child {
+  color: #96620d;
+  font-weight: 600;
+}
+#pluginEditorEmpty {
+  padding: 10px 12px;
+}
+.pluginEditorFooter {
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+  background: #fff;
+  padding: 9px 12px;
+}
+.pluginEditorFooter span {
+  flex: 1 1 220px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.pluginEditorFooter button {
+  min-width: 90px;
+}
+@media (max-width: 700px) {
+  #pluginEditorDialog {
+    width: calc(100vw - 12px);
+    height: calc(100dvh - 12px);
+    max-width: calc(100vw - 12px);
+    max-height: calc(100dvh - 12px);
+  }
+  #pluginEditorDialog > .dashHead {
+    padding: 8px;
+  }
+  .pluginEditorBar,
+  .pluginEditorStatus,
+  .pluginEditorFooter {
+    padding: 5px 8px;
+    gap: 5px;
+  }
+  .pluginEditorFile {
+    flex-basis: 100%;
+  }
+  .pluginEditorBar button {
+    padding: 5px 7px;
+    font-size: 12px;
+  }
+  .pluginEditorPane {
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+  #pluginEditorCode,
+  #pluginEditorGutter {
+    font-size: 12px;
+  }
+  .pluginEditorOutput th:nth-child(1) {
+    width: 46px;
+  }
+  .pluginEditorOutput th:nth-child(2) {
+    width: 22%;
+  }
+  .pluginEditorOutput th:nth-child(3) {
+    width: 42px;
+  }
+  .pluginEditorOutput td,
+  .pluginEditorOutput th {
+    padding: 4px;
+  }
+  .pluginEditorFooter span {
+    flex-basis: 100%;
+    min-height: 14px;
+  }
+  .pluginEditorFooter button {
+    min-width: 0;
+  }
+  .pluginEditorOutput {
+    flex-basis: 25%;
+    min-height: 84px;
+  }
+}
+@media (max-height: 500px) {
+  #pluginEditorDialog > .dashHead {
+    padding: 5px 8px;
+  }
+  .pluginEditorBar,
+  .pluginEditorStatus,
+  .pluginEditorFooter {
+    padding: 3px 8px;
+  }
+  .pluginEditorOutput {
+    flex-basis: 23%;
+    min-height: 64px;
+  }
+  .pluginEditorPane {
+    min-height: 65px;
+  }
+}

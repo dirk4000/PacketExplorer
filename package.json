@@ -1,0 +1,14 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "build:check": "node tools/build.mjs --check",
+    "format": "prettier --write \"src/**/*.{js,css,html,json}\" \".github/workflows/*.yml\" docs/index.html docs/guide.css USER-GUIDE.md docs/COMMUNITY-SOURCE.md docs/PUBLISHING.md tools/build.mjs tests/build-single.mjs",
+    "format:check": "prettier --check \"src/**/*.{js,css,html,json}\" \".github/workflows/*.yml\" docs/index.html docs/guide.css USER-GUIDE.md docs/COMMUNITY-SOURCE.md docs/PUBLISHING.md tools/build.mjs tests/build-single.mjs"
+  },
+  "devDependencies": {
+    "clean-css": "5.3.3",
+    "prettier": "3.6.2",
+    "terser": "5.51.4"
+  }
+}

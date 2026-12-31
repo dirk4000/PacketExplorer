@@ -1,2 +1,72 @@
-
-#pdJsonPanel{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;gap:10px;overflow:hidden}#pdJsonPanel .pjActions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#pdJsonPanel .pjActions button{padding:7px 10px;font-size:12px}#pdJsonPanel .pjActions .pjSpacer{flex:1}#pdJsonPanel .pjHint{margin:0;color:#60748a;font-size:12px;line-height:1.45}#pdJsonText{display:block;width:100%;flex:1;min-height:0;resize:none;overflow:auto;white-space:pre;tab-size:2;font:13px/1.5 ui-monospace,Consolas,monospace;color:#172637;background:#fbfcfe;border:1px solid #c8d4e0;border-radius:6px;padding:12px;box-sizing:border-box}#pdJsonText:focus{outline:2px solid #438dc9;outline-offset:-2px}#pdJsonState{margin:0;min-height:34px;max-height:90px;overflow:auto;font-size:12px;line-height:1.45;overflow-wrap:anywhere;color:#536d83}#pdJsonState[data-kind=error]{color:#a82323}#pdJsonState[data-kind=success]{color:#21684b}#pdNav button:disabled{opacity:.55;cursor:not-allowed}
+#pdJsonPanel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  gap: 10px;
+  overflow: hidden;
+}
+#pdJsonPanel .pjActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+#pdJsonPanel .pjActions button {
+  padding: 7px 10px;
+  font-size: 12px;
+}
+#pdJsonPanel .pjActions .pjSpacer {
+  flex: 1;
+}
+#pdJsonPanel .pjHint {
+  margin: 0;
+  color: #60748a;
+  font-size: 12px;
+  line-height: 1.45;
+}
+#pdJsonText {
+  display: block;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  resize: none;
+  overflow: auto;
+  white-space: pre;
+  tab-size: 2;
+  font:
+    13px/1.5 ui-monospace,
+    Consolas,
+    monospace;
+  color: #172637;
+  background: #fbfcfe;
+  border: 1px solid #c8d4e0;
+  border-radius: 6px;
+  padding: 12px;
+  box-sizing: border-box;
+}
+#pdJsonText:focus {
+  outline: 2px solid #438dc9;
+  outline-offset: -2px;
+}
+#pdJsonState {
+  margin: 0;
+  min-height: 34px;
+  max-height: 90px;
+  overflow: auto;
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  color: #536d83;
+}
+#pdJsonState[data-kind="error"] {
+  color: #a82323;
+}
+#pdJsonState[data-kind="success"] {
+  color: #21684b;
+}
+#pdNav button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

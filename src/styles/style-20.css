@@ -1,1 +1,109 @@
-#syDialog{width:min(1200px,96vw);height:min(740px,94dvh);padding:0;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 12px 60px #10263e44}#syShell{height:100%;display:flex;flex-direction:column;min-height:0}#syShell .dashHead{padding:12px 16px;border-bottom:1px solid #dce5ef}#syBody{padding:14px 18px;overflow:auto;flex:1;min-height:0}#syShell .syBar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}#syShell label{display:flex;align-items:center;gap:6px;font-size:12px}#syShell select{max-width:330px}#syFilter{flex:1;min-width:180px}#syShell input[type=number]{width:115px}#syShell h3{margin:12px 0 6px;font-size:13px}#syShell table{width:100%;border-collapse:collapse;font-size:12px}#syShell th,#syShell td{padding:7px 9px;border-bottom:1px solid #e0e7ef;text-align:left;overflow-wrap:anywhere}#syShell th{background:#edf3f8;color:#314c65;position:sticky;top:0}#syTable{max-height:230px;overflow:auto;border:1px solid #d6e0ea;border-radius:6px}#syFoot{display:flex;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid #dce5ef}#syStatus{flex:1;font-size:12px;color:#52677b}#syFit{font-size:13px;font-weight:600;padding:10px 0;color:#24547d}#syShell details{border:1px solid #dce5ef;border-radius:6px;padding:9px 12px;margin:9px 0}#syShell summary{cursor:pointer;font-weight:600;color:#314c65}#syNote{font-size:12px;color:#52677b;line-height:1.5}
+#syDialog {
+  width: min(1200px, 96vw);
+  height: min(740px, 94dvh);
+  padding: 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  box-shadow: 0 12px 60px #10263e44;
+}
+#syShell {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+#syShell .dashHead {
+  padding: 12px 16px;
+  border-bottom: 1px solid #dce5ef;
+}
+#syBody {
+  padding: 14px 18px;
+  overflow: auto;
+  flex: 1;
+  min-height: 0;
+}
+#syShell .syBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+#syShell label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+#syShell select {
+  max-width: 330px;
+}
+#syFilter {
+  flex: 1;
+  min-width: 180px;
+}
+#syShell input[type="number"] {
+  width: 115px;
+}
+#syShell h3 {
+  margin: 12px 0 6px;
+  font-size: 13px;
+}
+#syShell table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+#syShell th,
+#syShell td {
+  padding: 7px 9px;
+  border-bottom: 1px solid #e0e7ef;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#syShell th {
+  background: #edf3f8;
+  color: #314c65;
+  position: sticky;
+  top: 0;
+}
+#syTable {
+  max-height: 230px;
+  overflow: auto;
+  border: 1px solid #d6e0ea;
+  border-radius: 6px;
+}
+#syFoot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid #dce5ef;
+}
+#syStatus {
+  flex: 1;
+  font-size: 12px;
+  color: #52677b;
+}
+#syFit {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 0;
+  color: #24547d;
+}
+#syShell details {
+  border: 1px solid #dce5ef;
+  border-radius: 6px;
+  padding: 9px 12px;
+  margin: 9px 0;
+}
+#syShell summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #314c65;
+}
+#syNote {
+  font-size: 12px;
+  color: #52677b;
+  line-height: 1.5;
+}
