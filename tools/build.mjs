@@ -53,7 +53,10 @@ for (const match of template.matchAll(/<!-- PE_BUILD:([a-z0-9-]+) -->/g)) {
         module: slot === "application",
         compress: false,
         mangle: false,
-        format: { comments: false, semicolons: true },
+        format: {
+          comments: false,
+          semicolons: true,
+        },
       });
       assert(result.code !== undefined, `JavaScript minification failed: ${file}`);
       parts.push(Buffer.from(result.code));
