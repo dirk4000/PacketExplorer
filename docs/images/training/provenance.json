@@ -1,0 +1,77 @@
+{
+  "build": "0.14.0",
+  "index_sha256": "5d1761dd906c5542ef105dd52b1673f7efecaa66a9599695ffef84c97783533a",
+  "browser": "Chromium",
+  "w2ui": {
+    "js_sha256": "b5c48efdc1999bb70ca9b8d7ce0b78a4f629156c029fcf7245b6e0993fdb640c",
+    "css_sha256": "b6ea6e8f2a27d069f16e85e8349919e74654d8f72d5d0b5de90dbe8517abdfad"
+  },
+  "screenshots": [
+    {
+      "file": "capture-scope.png",
+      "fixture": "examples/topology-demo.pcap",
+      "test": "tests/doc-screenshots.py",
+      "sha256": "590347cec5166f6bfb0e33a3f70db8cd572be46a9cf54880fe41fb93f6d6c9ef"
+    },
+    {
+      "file": "packet-details.png",
+      "fixture": "examples/topology-demo.pcap",
+      "test": "tests/doc-screenshots.py",
+      "sha256": "46ef49817333d1139c8ad7f01a5dcb555239e8ca762a0487a28dd31bf273a02a"
+    },
+    {
+      "file": "communication-timeline.png",
+      "fixture": "examples/topology-demo.pcap",
+      "test": "tests/doc-screenshots.py",
+      "sha256": "4cf2bdff703dcc1c0711f9ced95df045eca1248e52927f9d3292fe12c43b3f3e"
+    },
+    {
+      "file": "packet-export.png",
+      "fixture": "examples/topology-demo.pcap",
+      "test": "tests/doc-screenshots.py",
+      "sha256": "f89d7763ab7682c12b7c5dac32211b1933a719c945186b36bc57a7e708aa3974"
+    },
+    {
+      "file": "expert-overview.png",
+      "fixture": "examples/plugins/telemetry.pcap",
+      "test": "tests/doc-screenshots.py",
+      "sha256": "5080d37d6a215193c74dc6d1becd7ecc5c45bce6d748a07fc966a5f7ae02b7f5"
+    },
+    {
+      "file": "plugin-debugger.png",
+      "fixture": "examples/debugger/debug.pcap",
+      "test": "tests/doc-screenshots.py",
+      "sha256": "484932b400efab3d2fe9966ce618e86e70c6385308886246aaadae800af3195a"
+    },
+    {
+      "file": "live-capture.png",
+      "fixture": "examples/topology-demo.pcap",
+      "test": "tests/doc-screenshots.py",
+      "sha256": "9b31da5034dd41c8a65a803b857bd7f75a49db4e9cb2e74d359412363459f97e"
+    },
+    {
+      "file": "opcua-sdu.png",
+      "fixture": "tests/fixtures/rc105/opcua-sdus.pcap",
+      "test": "tests/row-type-rc116-browser.py",
+      "sha256": "842a6a7fa26506d0742d6230b5b5fb679dba84cfc5343c79478dcf69391619fa"
+    },
+    {
+      "file": "industrial-timing.png",
+      "fixture": "examples/industrial-timing.pcap",
+      "test": "tests/analysis-dialogs-rc93-browser.py",
+      "sha256": "d9d5b52b4f05d81b7338d14c4846ca0a93f942c3b50a831af1ac4eab60bd0e45"
+    },
+    {
+      "file": "s7-transactions.png",
+      "fixture": "examples/s7comm.pcap",
+      "test": "tests/analysis-dialogs-rc93-browser.py",
+      "sha256": "d5739ec2390f50fbfe548750e0e2572663332b95c807014e9e5e843dec930a08"
+    },
+    {
+      "file": "s7-transactions-mobile.png",
+      "fixture": "examples/s7comm.pcap",
+      "test": "tests/analysis-dialogs-rc93-browser.py",
+      "sha256": "2e14e215183c06ff3159fd7125a53d72cdc9f0a09120eba9d279d9805b978532"
+    }
+  ]
+}

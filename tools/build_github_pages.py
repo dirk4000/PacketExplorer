@@ -16,6 +16,10 @@ shutil.copytree(root/'docs',out/'docs');shutil.copytree(root/'docs'/'images',out
 shutil.copytree(root/'examples',out/'examples',ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
 for src in root.glob('*.md'):shutil.copy2(src,out/src.name)
 for name in ('LICENSE.txt','WASMOON-NOTICES.txt','W2UI-NOTICES.txt'):shutil.copy2(root/name,out/name)
+# The training course uses one published synthetic test fixture.
+training_capture = Path('tests/fixtures/rc105/opcua-sdus.pcap')
+(out/training_capture).parent.mkdir(parents=True,exist_ok=True)
+shutil.copy2(root/training_capture,out/training_capture)
 # Only include explicitly referenced public historical test reports.
 for name in ('rc2-node.txt','rc2-browser.txt','rc91-regression.txt','rc92-regression.txt','rc92-ui.txt','rc92-browser.txt','rc93-regression.txt','rc93-ui.txt','rc93-browser.txt','rc94-regression.txt','rc94-wire-validation.txt','rc94-reference-unavailable.json','rc95-regression.txt','rc95-filter-benchmark.txt','rc96-regression.txt','rc96-browser.txt','rc96-native-lua.txt','rc97-regression.txt','rc98-regression.txt','rc98-external-summary.txt','rc99-regression.txt','rc99-external-summary.txt','rc100-external-summary.txt','rc100-regression.txt','rc101-regression.txt'):
     dst=out/'tests'/'results'/name; dst.parent.mkdir(parents=True,exist_ok=True)

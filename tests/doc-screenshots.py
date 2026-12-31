@@ -7,6 +7,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 from websockets.sync.server import serve
 from threading import Thread, Event
+from tempfile import TemporaryDirectory
 import argparse, hashlib, json, re, struct
 root=Path(__file__).resolve().parents[1]
 a=argparse.ArgumentParser();a.add_argument('--assets',type=Path,required=True);a.add_argument('--out',type=Path,required=True);a.add_argument('--browser',choices=['chromium','chrome','msedge'],default='chromium');a.add_argument('--executable');args=a.parse_args()
@@ -37,7 +38,12 @@ with sync_playwright() as pw:
         p.evaluate('document.fonts.ready');p.wait_for_function('!docSmoke.busy')
         p.screenshot(path=str(args.out/(name+'.png')),animations='disabled');data=(args.out/(name+'.png')).read_bytes();assert data.startswith(b'\x89PNG\r\n\x1a\n')
         manifest.append({'file':name+'.png','fixture':str(fixture.relative_to(root)),'caption':caption,'sha256':hashlib.sha256(data).hexdigest()})
-    p=page();load(p,capture,440)
+    p=page()
+    p.locator('#captureInput').set_input_files(str(capture))
+    p.wait_for_function('!document.getElementById("scopeLoad").disabled')
+    snap(p,'capture-scope',capture,'Time Explorer before loading the synthetic capture.','#scopeDialog')
+    p.locator('#scopeLoad').click()
+    p.wait_for_function('!docSmoke.busy&&docSmoke.packets.length===440',timeout=60000)
     # The actual W2UI table must render visible rows, not just model data.
     p.locator('#grid tr[recid]:visible, #grid tr[id*="_rec_"]:visible').first.wait_for()
     p.locator('#grid_packets_rec_1 td[col="1"]').first.click()
@@ -45,7 +51,17 @@ with sync_playwright() as pw:
     snap(p,'packet-details',capture,'Packet list, native TRDP protocol details and captured bytes.')
     click(p,'#topoOpen');p.wait_for_function('docSmoke.topology?.nodes.size===9&&document.getElementById("topoCount").textContent.includes("11 directed links")');p.locator('#topoSvg g[aria-label="PLC-A"]').click();snap(p,'network-topology-ui',capture,'Observed communication graph, selected PLC-A and actual device detail panel.','#topoDialog');p.locator('#topoClose').click()
     p.evaluate('docSmoke.analysisFilter("trdp")');p.wait_for_function('docSmoke.view.length===416');click(p,'#topoOpen');p.wait_for_function('docSmoke.topology?.nodes.size===7');snap(p,'topology-filtered-ui',capture,'The same capture restricted to TRDP display-filter matches.','#topoDialog');p.locator('#topoClose').click()
-    click(p,'#ctOpen');p.wait_for_function('docSmoke.ct?.matched===416 && docSmoke.ct.lanes.length>1&&!document.getElementById("ctApply").disabled');snap(p,'communication-timeline',capture,'TRDP ComID tracks from the demo capture.','#ctDialog');p.locator('#ctClose').click();p.close()
+    click(p,'#ctOpen');p.wait_for_function('docSmoke.ct?.matched===416 && docSmoke.ct.lanes.length>1&&!document.getElementById("ctApply").disabled');snap(p,'communication-timeline',capture,'TRDP ComID tracks from the demo capture.','#ctDialog');p.locator('#ctClose').click()
+    click(p,'#exportPcap');p.wait_for_function('document.getElementById("pxInfo").textContent.includes("416")')
+    snap(p,'packet-export',capture,'PCAPNG export scoped to the 416 displayed TRDP packets.','#packetExportDialog')
+    p.locator('#pxDirect').uncheck()
+    with p.expect_download() as exported:
+        p.locator('#pxStart').click()
+    with TemporaryDirectory() as work:
+        subset=Path(work)/'training-trdp.pcapng'
+        exported.value.save_as(subset)
+        reopened=page();load(reopened,subset,416);reopened.close()
+    p.close()
     # Expert overview from the public annotation demo.
     p=page();click(p,'#settings');p.locator('[data-tab="plugins"]').click();plugin=root/'examples/plugins/packet-comments.lua';p.locator('#luaInput').set_input_files(str(plugin));p.wait_for_function('!docSmoke.busy&&docSmoke.plugins.length===1');p.locator('#pluginList .pluginRow').filter(has_text=plugin.name).locator('input[type=checkbox]').check();p.wait_for_function('!docSmoke.busy&&docSmoke.luaIR!==null');p.evaluate('document.getElementById("settingsDialog").close()');expertcap=root/'examples/plugins/telemetry.pcap';load(p,expertcap,10);click(p,'#expertOverviewOpen');p.wait_for_function('document.getElementById("expertSummary").innerText.includes("loaded packets scanned")');assert p.locator('#expertTable').get_by_text('Expected at least 8 bytes',exact=False).count()>0;snap(p,'expert-overview',expertcap,'Plugin-generated Expert findings in the actual overview.','#expertOverview');p.close()
     # Debugger with real compiled IR and native W2UI Watch.
@@ -60,7 +76,9 @@ with sync_playwright() as pw:
     stop=Event();data=capture.read_bytes();off=24
     for _ in range(100):off+=16+struct.unpack_from('<I',data,off+8)[0]
     def stream(ws):
-        ws.send(data[:off]);stop.wait(35);ws.send(data[off:]);ws.close()
+        ws.send(data[:off])
+        if not stop.wait(35):ws.send(data[off:])
+        ws.close()
     with serve(stream,'127.0.0.1',0) as server:
         Thread(target=server.serve_forever,daemon=True).start();p=page()
         try:

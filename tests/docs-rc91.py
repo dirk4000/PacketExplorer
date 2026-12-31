@@ -2,7 +2,7 @@
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
-import argparse, json, struct
+import argparse, hashlib, json, struct
 root = Path(__file__).resolve().parents[1]
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('site', type=Path)
@@ -50,4 +50,18 @@ for f in data['figures']:
         if suffix == '.png':
             assert original[:8] == b'\x89PNG\r\n\x1a\n'
             assert struct.unpack('>II', original[16:24]) == (1840,1060)
+course, user_guide = pages[site/'TRAINING.html'], pages[site/'USER-GUIDE.html']
+labs = {i for i in course.ids if i.startswith('lab-')}
+assert labs == {'lab-capture','lab-topology','lab-timing','lab-transactions','lab-opcua','lab-export','lab-plugins','lab-live'}
+assert all(f'TRAINING.html#{lab}' in user_guide.links for lab in labs)
+assert 'USER-GUIDE-HISTORY.html' in user_guide.links
+training_images = site/'docs/images/training'
+training_provenance = json.loads((training_images/'provenance.json').read_text(encoding='utf-8'))
+assert len(training_provenance['screenshots']) == 11
+for record in training_provenance['screenshots']:
+    image = training_images/record['file']
+    assert f"docs/images/training/{image.name}" in course.links
+    assert hashlib.sha256(image.read_bytes()).hexdigest() == record['sha256']
+training_capture = Path('tests/fixtures/rc105/opcua-sdus.pcap')
+assert (site/training_capture).read_bytes() == (root/training_capture).read_bytes()
 print(f'Validated {len(pages)} documentation pages, {count} local links, exact app/demo bytes, two graph exports and Pages metadata.')

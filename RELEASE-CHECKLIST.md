@@ -1,3 +1,10 @@
+# v0.14.0 - community development
+
+- [x] Portable build assembles the community source tree.
+- [ ] Review the illustrated training and documentation Pages artifact.
+- [ ] Qualify the exact v0.14.0 build before publication.
+- [ ] Obtain explicit publication approval.
+
 # v0.13.1 - current publication gates
 
 - [x] v0.13.0 remains published as a separate development preview.

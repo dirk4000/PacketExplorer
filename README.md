@@ -4,7 +4,7 @@
 
 PacketExplorer is a portable, browser-based alternative to desktop packet analyzers such as Wireshark, with a special focus on **industrial Ethernet, embedded-system troubleshooting and custom protocol development**. Open a PCAP or PCAPNG file, explore communication, inspect timing and extend the analyzer using Lua or JavaScript — without installing a native desktop analyzer on the analysis workstation.
 
-[Open the illustrated project page](docs/index.html) · [Quick start](#quick-start) · [User guide](USER-GUIDE.md) · [Performance](PERFORMANCE.md) · [Plugin validation](PLUGIN-VALIDATION.md) · [Known limitations](#scope-and-limitations)
+[Open the illustrated project page](docs/index.html) · [Quick start](#quick-start) · [User guide](USER-GUIDE.md) | [Practical training](TRAINING.md) · [Performance](PERFORMANCE.md) · [Plugin validation](PLUGIN-VALIDATION.md) · [Known limitations](#scope-and-limitations)
 
 **Current development build: v0.14.0.** The portable application is built from the community source tree. The published v0.13.1 preview remains available as a [single-file HTML download](dist/PacketExplorer-v0.13.1.html) and [hosted synthetic demo](https://dirk4000.github.io/PacketExplorer/).
 

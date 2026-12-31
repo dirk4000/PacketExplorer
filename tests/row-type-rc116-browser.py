@@ -3,7 +3,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 import argparse
 root=Path(__file__).resolve().parents[1]
-a=argparse.ArgumentParser();a.add_argument('--assets',type=Path,required=True);args=a.parse_args()
+a=argparse.ArgumentParser();a.add_argument('--assets',type=Path,required=True);a.add_argument('--screenshot',type=Path);args=a.parse_args()
 source=(root/'index.html').read_text(encoding='utf-8').replace('https://cdn.jsdelivr.net/npm/w2ui@2.0.0/','http://localhost/w2ui/')
 source=source.replace('</script></body></html>',"""
 window.sduTest={get context(){return frameContext!==null},get selectedRecord(){return psSelectionRecordId(selected,selectedMessage,selectedSduIndex)},get gridSelection(){return grid.getSelection()},async selectRow(id){grid.selectNone();grid.select(id);return onPacketGridClick({recid:id})},async rawExpected(text){const needle=new TextEncoder().encode(text),out=[];for(const r of unifiedRows){if(r.kind!=="TCP PDU")continue;const a=await unifiedBinary(r);if(a.some((_,i)=>i+needle.length<=a.length&&needle.every((v,j)=>a[i+j]===v)))out.push(psMessageRecordId(r.id))}return out},get packets(){return packets},get busy(){return busy},get view(){return view.map(p=>p.id)},get messages(){return unifiedRows.filter(r=>r.kind==='OPC UA Message').map(r=>({id:r.id,frame:r.frame,scopes:uaSduScopes(r).map(x=>x.fields)}))},get pdus(){return unifiedRows.filter(psIsApplicationMessage).map(r=>({id:r.id,kind:r.kind,frame:r.frame}))},get rows(){return grid.records.map(r=>({id:r.recid,number:grid.columns[0].render(r)}))}, types:()=>{profile().columns=[{field:'frame.type',label:'Type',width:100},{field:'frame.virtual',label:'Virtual',width:100}];syncColumns();renderPage();return grid.records.map(r=>grid.columns.map(c=>c.render(r)))}, visibility:async(pdu,sdu)=>{config.messageRows=pdu;config.sduRows=sdu;refreshSelectors();await applyFilter(false,false)},setModes:async(scope,rows)=>{config.sduScope=scope;config.sduRows=rows;await applyFilter(false,false)},analysisFilter,get detailGroups(){return detailGroups.map(g=>g.name)},get ranges(){return $('hex').psMarkedRanges}};
@@ -67,6 +67,9 @@ with sync_playwright() as pw:
         target=m[1]+'_sdu_0';assert filt(q+' && frame.type == "sdu"')==[target]
         p.evaluate('(id)=>sduTest.selectRow(id)',target)
         assert p.evaluate('sduTest.selectedRecord')==target
+        if args.screenshot:
+            p.locator('#tree tr[recid]:visible').first.wait_for()
+            p.screenshot(path=str(args.screenshot),animations='disabled')
         original=p.locator('#filter').input_value()
         p.locator('#gotoFrame').click();p.locator('#gotoFrameNumber').fill('3');p.locator('#gotoFrameSubmit').click()
         p.wait_for_function('sduTest.context && sduTest.selectedRecord===3')
