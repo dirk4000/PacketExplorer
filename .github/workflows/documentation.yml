@@ -13,6 +13,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node tools/build.mjs --check
       - run: sudo apt-get update && sudo apt-get install -y pandoc
       - run: python tests/generate_topology_demo.py
       - run: node tools/render-doc-figures.mjs --check

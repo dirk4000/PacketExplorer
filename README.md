@@ -12,6 +12,18 @@ PacketExplorer is a portable, browser-based alternative to desktop packet analyz
 
 *Actual PacketExplorer topology graph, exported from the production graph renderer using the included [synthetic 440-packet demo](examples/topology-demo.pcap). Nine endpoints, eleven directed communication links. Aliases were assigned for readability. Arrow direction represents observed traffic; width represents captured byte volume; labels show directional packet counts. This is an observed logical communication graph, not physical cabling or a browser screenshot.*
 
+## Community contributions
+
+Build the portable application from the source files with Node.js:
+
+```sh
+node tools/build.mjs --target single --out reports/build/review/index.html
+node tools/build.mjs --check
+```
+
+Open the generated file in a supported browser with access to the pinned W2UI CDN.
+See [Contributing](CONTRIBUTING.md) for the source layout, local HTTP setup, offline build and tests.
+
 ## Why PacketExplorer exists
 
 Network troubleshooting often combines Windows workstations, Linux servers, long-lived embedded or industrial targets and remote captures. Maintaining a native analyzer on each machine is inconvenient, particularly when installations are restricted or software support changes. For example, the Wireshark User's Guide identifies Wireshark 3.2 as the last branch officially supporting Windows 7 ([official system requirements](https://www.wireshark.org/docs/wsug_html_chunked/ChIntroPlatforms.html)). A browser-based approach separates **where packets are captured** from **where they are analyzed**.

@@ -9,8 +9,8 @@ IGNORE_DIRS = {'.git','__pycache__','.venv','.chromium-venv','node_modules','rep
 def sha(data): return hashlib.sha256(data).hexdigest()
 
 def suite_digest(root=ROOT):
-    paths = [root/'.github/workflows/test.yml', root/'shim.lua', root/'PacketExplorer-WebSocket-Server.py']
-    for sub in ('tests','examples','tools','src'):
+    paths = [root/'.gitattributes', root/'shim.lua', root/'PacketExplorer-WebSocket-Server.py']
+    for sub in ('tests','examples','tools','src','.github/workflows'):
         paths.extend(p for p in (root/sub).rglob('*') if p.is_file() and not p.is_symlink() and not set(p.relative_to(root).parts)&IGNORE_DIRS and not p.is_relative_to(root/'tests/results') and p.suffix not in {'.pyc','.log'})
     h=hashlib.sha256()
     for p in sorted(paths, key=lambda x:x.relative_to(root).as_posix()):
