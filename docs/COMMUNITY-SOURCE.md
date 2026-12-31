@@ -78,7 +78,30 @@ node --expose-gc tests/sdu-performance-rc108.mjs 100000 4
 python tests/sdu-performance-rc108-browser.py --assets upstream-w2ui --counts 10000 --sdus 4
 ```
 
-The first two rows are engine measurements. Browser load includes the
+The first four rows are engine measurements. Browser load includes the
 test workflow with real W2UI. Full performance acceptance still requires
 controlled A/B runs for the future web artifact, representative large
 capture imports, UI interactions and sustained live resource measurements.
+
+## Byte-identical build comparison
+
+The existing root HTML and the rebuilt HTML were alternated in a second
+series with the same Chromium and W2UI assets. The warm-up pair was excluded
+from the following five measurements per artifact.
+
+| Artifact | Median load | Min to max |
+| --- | ---: | ---: |
+| Release HTML | 1,302.93 ms | 964.30 to 1,847.84 ms |
+| Rebuilt HTML | 1,275.24 ms | 1,011.77 to 1,636.09 ms |
+
+The artifacts are byte-identical and the timings overlap. These measurements
+do not establish a performance improvement. The browser test checks scoped
+results and worker use. The targeted Chromium run passed Mobile, Reassembly,
+the real-W2UI detail corpus and the 45-second live soak. This evidence does
+not replace full release qualification.
+
+The debugger controller and named CSS overrides now have separate source
+files. The manifest preserves their position in the original runtime module
+and style cascade. A future web entry point must explicitly preserve classic
+script global bindings, module initialization and independent worker
+programs before the external three-file build can be accepted.
