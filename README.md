@@ -6,7 +6,7 @@ PacketExplorer is a portable, browser-based alternative to desktop packet analyz
 
 [Open the illustrated project page](docs/index.html) · [Quick start](#quick-start) · [User guide](USER-GUIDE.md) · [Performance](PERFORMANCE.md) · [Plugin validation](PLUGIN-VALIDATION.md) · [Known limitations](#scope-and-limitations)
 
-**Current build: v0.13.1 - Development preview.** The exact-build normal and coverage suites passed, reference validation passed on GitHub Actions, and the synthetic demo is live on [GitHub Pages](https://dirk4000.github.io/PacketExplorer/). Download the [single-file HTML application](dist/PacketExplorer-v0.13.1.html).
+**Current development build: v0.14.0.** The portable application is built from the community source tree. The published v0.13.1 preview remains available as a [single-file HTML download](dist/PacketExplorer-v0.13.1.html) and [hosted synthetic demo](https://dirk4000.github.io/PacketExplorer/).
 
 [![Observed synthetic industrial network topology: PLC-A communicates with PLC-B, Remote I/O, HMI, Historian, Syslog, Time server, Engineering and a multicast process-data group](docs/images/network-topology.png)](docs/images/network-topology.png)
 
