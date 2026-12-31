@@ -3,8 +3,8 @@
   "scripts": {
     "build": "node tools/build.mjs",
     "build:check": "node tools/build.mjs --check",
-    "format": "prettier --write \"src/**/*.{js,css,html,json}\" \".github/workflows/*.yml\" docs/index.html docs/guide.css USER-GUIDE.md docs/COMMUNITY-SOURCE.md docs/PUBLISHING.md tools/build.mjs tools/render-doc-figures.mjs tests/build-single.mjs tests/row-navigation-rc127.mjs tests/trdp-detail-rc132.mjs",
-    "format:check": "prettier --check \"src/**/*.{js,css,html,json}\" \".github/workflows/*.yml\" docs/index.html docs/guide.css USER-GUIDE.md docs/COMMUNITY-SOURCE.md docs/PUBLISHING.md tools/build.mjs tools/render-doc-figures.mjs tests/build-single.mjs tests/row-navigation-rc127.mjs tests/trdp-detail-rc132.mjs"
+    "format": "prettier --write \"src/**/*.{js,css,html,json}\" \".github/workflows/*.yml\" docs/index.html docs/guide.css USER-GUIDE.md docs/COMMUNITY-SOURCE.md docs/PUBLISHING.md tools/build.mjs tools/render-doc-figures.mjs tests/build-single.mjs tests/row-navigation-rc127.mjs tests/trdp-detail-rc132.mjs tests/qa-detail-corpus-rc133.mjs",
+    "format:check": "prettier --check \"src/**/*.{js,css,html,json}\" \".github/workflows/*.yml\" docs/index.html docs/guide.css USER-GUIDE.md docs/COMMUNITY-SOURCE.md docs/PUBLISHING.md tools/build.mjs tools/render-doc-figures.mjs tests/build-single.mjs tests/row-navigation-rc127.mjs tests/trdp-detail-rc132.mjs tests/qa-detail-corpus-rc133.mjs"
   },
   "devDependencies": {
     "clean-css": "5.3.3",
