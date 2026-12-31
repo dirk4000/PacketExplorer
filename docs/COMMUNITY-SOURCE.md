@@ -105,3 +105,20 @@ files. The manifest preserves their position in the original runtime module
 and style cascade. A future web entry point must explicitly preserve classic
 script global bindings, module initialization and independent worker
 programs before the external three-file build can be accepted.
+
+## Community source layout checkpoint
+
+The portable target is the current deliverable. The external three-file web
+target is deferred. The source layout now separates protocol dissection,
+transport reassembly, filters, analysis, storage, debugger, live capture,
+worker plumbing and UI controls. The build reproduces the original classic
+and module script boundaries and their ordered contents.
+
+Local Chromium passed real W2UI import, filter and packet details through
+both file and localhost origins for the CDN and offline editions. The
+bundled Wasmoon test passed with network requests blocked. The targeted
+Chromium run also passed Reassembly, row scopes, both TCP replay cache
+configurations and JavaScript workers. CI definitions now check the source
+build before smoke, dependency, documentation, Pages and reference jobs.
+These checks require a fresh CI run before they can be counted as release
+evidence for the current source layout.
