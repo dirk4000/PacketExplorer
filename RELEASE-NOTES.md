@@ -1,4 +1,18 @@
-# PacketExplorer v0.13.1 - Development preview
+# PacketExplorer v0.14.0 - Community source preview
+
+This release prepares PacketExplorer's internal source structure for community contributions. The portable single-file application remains the supported build: `src/` holds ordered application fragments and `node tools/build.mjs` assembles `index.html` deterministically. This release adds contributor build documentation and an illustrated, 11-lab training course with real browser screenshots. It also prevents the Delete shortcut from opening a deletion prompt in the read-only Protocol Fields grid, preserving its rows and selected byte ranges.
+
+## Validation
+
+The exact v0.14.0 commit `ef01594b8c2e9fe287ed5663025b9e5dce1e4f59` passed the 101-command normal Chromium suite and the 101-command instrumented suite. Both included real W2UI, file and localhost workflows, the 45-second live soak, and QA detail, analysis and live corpora. GitHub Actions passed the smoke suite, real dependency checks on Linux Chromium and Windows Chrome/Edge, Pages review build and link validation, and six-capture TShark reference validation with zero unresolved differences. The local Pages build validated 71 pages and their links.
+
+The deterministic source package contains 1,048 files and passed manifest verification. The portable HTML SHA-256 is `69a2cfc3d442fd2318177eee3de8b14f83eb63ab011aeeb25cff399cc7cc6275`. The release asset checksum file records the final package and HTML hashes.
+
+## Scope and limits
+
+This release exposes the existing application structure to contributors while retaining the single-file distribution workflow. It does not claim complete protocol coverage or Wireshark parity. The hosted demo uses the bundled synthetic capture. Review [the user guide](USER-GUIDE.md), [training course](TRAINING.md), [community source guide](docs/COMMUNITY-SOURCE.md), [security notes](SECURITY.md), and [third-party notices](THIRD-PARTY.md).
+
+## v0.13.1 - Development preview
 
 This follow-up organizes qualification evidence under `docs/qualification/`, adds `dist/PacketExplorer-v0.13.1.html` as a directly downloadable single-file application, moves Windows test launchers into `tests/` and adds Bash equivalents, and prepares an interactive GitHub Pages demo that opens the bundled synthetic topology capture. It does not provide live network capture from the hosted page; live capture still requires a user-configured WebSocket source. The exact build passed 101/101 normal Chromium commands and 101/101 instrumented commands. All six TShark 4.6.4 reference captures passed with 1,210 matched comparisons, 71 documented adjudications and zero unresolved differences. The static synthetic-capture demo is live at https://dirk4000.github.io/PacketExplorer/.
 

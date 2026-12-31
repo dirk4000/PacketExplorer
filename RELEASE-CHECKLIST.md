@@ -2,8 +2,11 @@
 
 - [x] Portable build assembles the community source tree.
 - [x] Cancel W2UI Delete in the read-only Protocol Fields grid; preserve rows and byte selection.
-- [ ] Review the illustrated training and documentation Pages artifact.
-- [ ] Qualify the exact v0.14.0 build before publication.
+- [x] Review the 11-lab illustrated training course and Pages review build; validate 71 pages and 1,525 local links.
+- [x] Exact-build local Chromium normal and coverage suites: 101/101 each. Real W2UI, file and localhost, both cache modes, QA corpora, and 45-second live soak passed.
+- [x] GitHub smoke, three-platform real dependency, documentation and reference workflows passed for `ef01594b8c2e9fe287ed5663025b9e5dce1e4f59`.
+- [x] TShark reference comparison: six bundled captures, zero unresolved differences.
+- [x] Deterministic 1,048-file source package built and verified; portable HTML and package digests recorded in the release notes.
 - [ ] Obtain explicit publication approval.
 
 # v0.13.1 - current publication gates
